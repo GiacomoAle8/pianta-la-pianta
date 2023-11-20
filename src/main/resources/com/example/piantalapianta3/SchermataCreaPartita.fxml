@@ -3,16 +3,17 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.text.Text?>
 
-
-<AnchorPane prefHeight="374.0" prefWidth="599.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/21" fx:controller="com.example.piantalapianta3.SchermataCreaPartitaController">
+<AnchorPane prefHeight="374.0" prefWidth="599.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.SchermataCreaPartitaController">
+   <style>
+      -fx-background-image: url('https://source.unsplash.com/featured/?garden,illustration');
+      -fx-background-size: cover;
+   </style>
    <children>
-      <Text layoutX="83.0" layoutY="83.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Codice Partita:" />
-      <TextField layoutX="82.0" layoutY="87.0" prefHeight="26.0" prefWidth="154.0" />
+      <TextField fx:id="codicePartitaField" layoutX="185.0" layoutY="92.0" prefHeight="26.0" prefWidth="154.0" />
       <Button layoutX="82.0" layoutY="272.0" mnemonicParsing="false" text="Crea Partita" />
-      <Button layoutX="456.0" layoutY="272.0" mnemonicParsing="false" text="Logout" />
+      <Button fx:id="logoutButton" layoutX="456.0" layoutY="272.0" mnemonicParsing="false" onAction="#handleLogoutButtonClick" text="Logout" />
       <Button onAction="#handleCreaPartitaButtonClick" text="Crea Partita" />
-
+      <Button fx:id="GeneraCodice" layoutX="217.0" layoutY="52.0" mnemonicParsing="false" onAction="#generaCodice" text="GeneraCodice" />
    </children>
 </AnchorPane>
