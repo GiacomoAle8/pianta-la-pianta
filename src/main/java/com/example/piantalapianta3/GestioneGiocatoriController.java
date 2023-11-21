@@ -1,23 +1,46 @@
 package com.example.piantalapianta3;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
+
+import java.net.URL;
 import java.util.Random;
 
 import java.io.IOException;
+import java.util.ResourceBundle;
 
-public class SchermataCreaPartitaController {
+public class GestioneGiocatoriController implements Initializable {
 
     @FXML
     private TextField codicePartitaField;
 
+    @FXML
     private Button GeneraCodice;
 
     @FXML
-    private Button creaPartitaButton;
+    private Button logoutButton;
 
     @FXML
-    private Button logoutButton;
+    private ChoiceBox<Integer> numeroGiocatori;
+
+    private Integer[] n_Partecipanti = {1,2,3};
+
+    public void initialize(URL arg0, ResourceBundle arg1){
+        numeroGiocatori.getItems().addAll(n_Partecipanti);
+
+    }
+
+
+
+
 
     @FXML
     private void handleCreaPartitaButtonClick() {
@@ -26,20 +49,38 @@ public class SchermataCreaPartitaController {
         System.out.println("Crea Partita: " + codicePartita);
         // Cambia la scena alla nuova schermata
         try {
-            HelloApplication.changeScene("SchermataCreaPartita.fxml");
+            HelloApplication.changeScene("GestioneGiocatori.fxml");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
         // Puoi aggiungere ulteriore logica qui
     }
 
+
     @FXML
-    private void handleLogoutButtonClick() {
-        // Logica da eseguire quando viene premuto il pulsante "Logout"
-        System.out.println("Logout");
-        // Chiudi l'applicazione
-        System.exit(0);
-        // Puoi aggiungere ulteriore logica qui
+    private void logOut(ActionEvent event) {
+        // Ottieni il riferimento al pulsante premuto
+        Node sourceNode = (Node) event.getSource();
+
+        // Ottieni il riferimento alla finestra principale (Stage)
+        Stage stage = (Stage) sourceNode.getScene().getWindow();
+
+        // Carica il file FXML della nuova scena (RegistrazioniGiocatori.fxml)
+        Parent root = null;
+        String fxmlFileName = "RegistrazioneGiocatori.fxml";
+
+        try {
+            // Utilizza il percorso relativo al file FXML rispetto al file del controller
+            root = FXMLLoader.load(getClass().getResource(fxmlFileName));
+        } catch (IOException e) {
+            e.printStackTrace();
+            // Gestisci eventuali eccezioni durante il caricamento del nuovo file FXML
+        }
+
+        // Crea una nuova scena con il nuovo layout e la imposta sulla finestra principale
+        Scene scene = new Scene(root);
+        stage.setScene(scene);
+        stage.show();
     }
 
 
