@@ -13,7 +13,7 @@ public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         primaryStage = stage; // Assegna il riferimento della primaryStage
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("hello-view.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("SchermataLogin.fxml"));
         scene = new Scene(loader.load());
         stage.setScene(scene);
         stage.show();

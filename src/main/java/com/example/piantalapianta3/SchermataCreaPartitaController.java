@@ -23,7 +23,7 @@ public class SchermataCreaPartitaController {
         System.out.println("Crea Partita: " + codicePartita);
         // Cambia la scena alla nuova schermata
         try {
-            HelloApplication.changeScene("SchermataCreaPartita.fxml");
+            HelloApplication.changeScene("GestioneGiocatori.fxml");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

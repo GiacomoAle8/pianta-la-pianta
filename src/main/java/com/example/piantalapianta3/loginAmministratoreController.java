@@ -48,7 +48,7 @@ public class loginAmministratoreController {
 
     private void loadNewScreen() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("SchermataCreaPartita.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("GestioneGiocatori.fxml"));
             Scene newScene = new Scene(loader.load());
             Stage currentStage = (Stage) enterButton.getScene().getWindow();
             currentStage.setScene(newScene);
