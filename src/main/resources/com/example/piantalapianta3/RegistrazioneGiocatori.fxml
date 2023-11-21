@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.RegistrazioneGiocatoriController">
+   <children>
+      <Label layoutX="51.0" layoutY="65.0" text="Username:" />
+      <Label layoutX="51.0" layoutY="111.0" text="Inserisci il codice:" />
+      <PasswordField layoutX="33.0" layoutY="142.0" />
+      <TextField layoutX="34.0" layoutY="83.0" />
+      <Button layoutX="196.0" layoutY="244.0" mnemonicParsing="false" text="Aggiungi" />
+      <Button layoutX="399.0" layoutY="244.0" mnemonicParsing="false" text="IniziaPartita" />
+   </children>
+</AnchorPane>

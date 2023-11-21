@@ -25,7 +25,7 @@ public class HelloApplication extends Application {
 
     // Metodo per cambiare alla nuova schermata
     public static void changeScene(String fxml) throws IOException {
-        FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource(fxml));
+        FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("SchermataLogin.fxml"));
         scene = new Scene(loader.load());
         primaryStage.setScene(scene);
         primaryStage.show();
