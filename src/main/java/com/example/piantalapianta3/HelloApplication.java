@@ -5,6 +5,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.io.IOException;
+import javafx.scene.Parent;
 
 public class HelloApplication extends Application {
     private static Scene scene;
@@ -12,9 +13,9 @@ public class HelloApplication extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        primaryStage = stage; // Assegna il riferimento della primaryStage
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("SchermataLogin.fxml"));
-        scene = new Scene(loader.load());
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("PrimaPagina.fxml"));
+        Parent root = loader.load();
+        Scene scene = new Scene(root);
         stage.setScene(scene);
         stage.show();
     }
@@ -25,7 +26,7 @@ public class HelloApplication extends Application {
 
     // Metodo per cambiare alla nuova schermata
     public static void changeScene(String fxml) throws IOException {
-        FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("SchermataLogin.fxml"));
+        FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("PrimaPagina.fxml"));
         scene = new Scene(loader.load());
         primaryStage.setScene(scene);
         primaryStage.show();

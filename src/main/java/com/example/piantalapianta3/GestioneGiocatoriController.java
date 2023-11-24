@@ -67,7 +67,7 @@ public class GestioneGiocatoriController implements Initializable {
 
         // Carica il file FXML della nuova scena (RegistrazioniGiocatori.fxml)
         Parent root = null;
-        String fxmlFileName = "RegistrazioneGiocatori.fxml";
+        String fxmlFileName = "PrimaPagina.fxml";
 
         try {
             // Utilizza il percorso relativo al file FXML rispetto al file del controller

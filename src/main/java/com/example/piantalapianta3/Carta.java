@@ -6,6 +6,7 @@ public class Carta {
     public Carta(TipoCarta tipo) {
         this.tipo = tipo;
         this.imprevisto=creaImprevisto();
+
     }
     private Imprevisto creaImprevisto() {
         switch (tipo) {
@@ -21,31 +22,22 @@ public class Carta {
     public TipoCarta getTipo() {
         return tipo;
     }
-    public void usaCarta() {
+    public void usaCarta(Giocatore giocatore) {
         if (imprevisto != null) {
-            imprevisto.usaCartaImprevisto();
+            imprevisto.usaCartaImprevisto(giocatore);
         } else {
-            usaCartaNormale();
+            usaCartaNormale(giocatore);
         }
     }
 
-    private void usaCartaNormale() {
-        switch (tipo) {
-            case ACQUA:
-                System.out.println("Usa la carta Acqua");
-                break;
-            case LUCE:
-                System.out.println("Usa la carta Luce");
-                break;
-            case SEME:
-                System.out.println("Usa la carta Seme");
-                break;
-            // Aggiungi altri casi per le carte non imprevisto
-            default:
-                System.out.println("Questa carta non ha un'azione specifica.");
-        }
+    private void usaCartaNormale(Giocatore giocatore) {
+        System.out.println(giocatore.getUsername() + " usa la carta " + tipo);
+
+        // Esegui le azioni specifiche della carta normale
+        // Inserisci la TIPOcarta (non l'oggetto Carta) nel giardino del giocatore
+        giocatore.getGiardino().inserisciCarta(tipo);
     }
 
-// Altri metodi possono essere aggiunti a questa classe per gestire le azioni delle carte.
+
+    // Altri metodi della classe, se necessario
 }
-
