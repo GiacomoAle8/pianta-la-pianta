@@ -2,5 +2,5 @@ package com.example.piantalapianta3;
 
 
 public interface Imprevisto {
-    void usaCartaImprevisto();
+    void usaCartaImprevisto(Giocatore giocatore);
 }
