@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+
+<AnchorPane prefHeight="604.0" prefWidth="852.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.CampoGioco">
+   <children>
+      <GridPane gridLinesVisible="true" layoutX="29.0" layoutY="354.0" prefHeight="74.0" prefWidth="214.0" AnchorPane.bottomAnchor="175.60000000000002">
+        <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="1" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="2" />
+            <ImageView fx:id="imageView" fitHeight="67.0" fitWidth="67.0" onMousePressed="#mousePressed" pickOnBounds="true" preserveRatio="true" />
+         </children>
+      </GridPane>
+      <GridPane gridLinesVisible="true" layoutX="5.0" layoutY="491.0" prefHeight="74.0" prefWidth="258.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="50.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="50.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="50.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="50.0" prefHeight="50.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <Button mnemonicParsing="false" text="Button" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="1" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="2" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="3" />
+         </children>
+      </GridPane>
+      <Separator layoutX="270.0" layoutY="15.0" orientation="VERTICAL" prefHeight="574.0" prefWidth="0.0" />
+      <Separator layoutX="557.0" layoutY="11.0" orientation="VERTICAL" prefHeight="580.0" prefWidth="6.0" />
+      <GridPane gridLinesVisible="true" layoutX="29.0" layoutY="280.0" prefHeight="74.0" prefWidth="214.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+         <children>
+            <Button mnemonicParsing="false" text="Button" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="2" />
+            <ImageView fitHeight="67.0" fitWidth="67.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" />
+         </children>
+      </GridPane>
+      <GridPane gridLinesVisible="true" layoutX="29.0" layoutY="205.0" prefHeight="74.0" prefWidth="214.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+         <children>
+            <Button mnemonicParsing="false" text="Button" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="1" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="2" />
+         </children>
+      </GridPane>
+      <GridPane gridLinesVisible="true" layoutX="29.0" layoutY="130.0" prefHeight="74.0" prefWidth="214.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+         <children>
+            <Button mnemonicParsing="false" text="Button" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="2" />
+            <ImageView fitHeight="77.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" />
+         </children>
+      </GridPane>
+      <Separator layoutX="-1.0" layoutY="92.0" prefHeight="3.0" prefWidth="830.0" />
+      <Button layoutX="379.0" layoutY="14.0" mnemonicParsing="false" prefHeight="73.0" prefWidth="69.0" text="MAZZO" textAlignment="CENTER" />
+      <Button layoutX="571.0" layoutY="62.0" mnemonicParsing="false" text="SCARTA" />
+      <GridPane gridLinesVisible="true" layoutX="307.0" layoutY="130.0" prefHeight="74.0" prefWidth="214.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+         <children>
+            <Button mnemonicParsing="false" text="Button" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="2" />
+            <ImageView fitHeight="77.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" />
+         </children>
+      </GridPane>
+      <GridPane gridLinesVisible="true" layoutX="307.0" layoutY="205.0" prefHeight="74.0" prefWidth="214.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+         <children>
+            <Button mnemonicParsing="false" text="Button" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="1" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="2" />
+         </children>
+      </GridPane>
+      <GridPane gridLinesVisible="true" layoutX="307.0" layoutY="280.0" prefHeight="74.0" prefWidth="214.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+         <children>
+            <Button mnemonicParsing="false" text="Button" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="2" />
+            <ImageView fitHeight="67.0" fitWidth="67.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" />
+         </children>
+      </GridPane>
+      <GridPane gridLinesVisible="true" layoutX="307.0" layoutY="354.0" prefHeight="74.0" prefWidth="214.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+         <children>
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="1" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="2" />
+            <ImageView fx:id="imageView1" fitHeight="67.0" fitWidth="67.0" onMousePressed="#mousePressed" pickOnBounds="true" preserveRatio="true" />
+         </children>
+      </GridPane>
+      <GridPane gridLinesVisible="true" layoutX="595.0" layoutY="280.0" prefHeight="74.0" prefWidth="214.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+         <children>
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="1" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="2" />
+            <ImageView fx:id="imageView2" fitHeight="67.0" fitWidth="67.0" onMousePressed="#mousePressed" pickOnBounds="true" preserveRatio="true" />
+         </children>
+      </GridPane>
+      <GridPane gridLinesVisible="true" layoutX="595.0" layoutY="205.0" prefHeight="74.0" prefWidth="214.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+         <children>
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="1" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="2" />
+            <ImageView fx:id="imageView3" fitHeight="67.0" fitWidth="67.0" onMousePressed="#mousePressed" pickOnBounds="true" preserveRatio="true" />
+         </children>
+      </GridPane>
+      <GridPane gridLinesVisible="true" layoutX="595.0" layoutY="354.0" prefHeight="74.0" prefWidth="214.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+         <children>
+            <Button mnemonicParsing="false" text="Button" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="2" />
+            <ImageView fitHeight="77.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" />
+         </children>
+      </GridPane>
+      <GridPane gridLinesVisible="true" layoutX="595.0" layoutY="130.0" prefHeight="74.0" prefWidth="214.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+         <children>
+            <Button mnemonicParsing="false" text="Button" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="2" />
+            <ImageView fitHeight="77.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" />
+         </children>
+      </GridPane>
+      <GridPane gridLinesVisible="true" layoutX="573.0" layoutY="491.0" prefHeight="74.0" prefWidth="258.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="50.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="50.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="50.0" prefWidth="100.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="50.0" prefHeight="50.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+         <children>
+            <Button mnemonicParsing="false" text="Button" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="1" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="2" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="3" />
+         </children>
+      </GridPane>
+      <GridPane gridLinesVisible="true" layoutX="284.0" layoutY="491.0" prefHeight="74.0" prefWidth="258.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="50.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="50.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="50.0" prefWidth="100.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="50.0" prefHeight="50.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+         <children>
+            <Button mnemonicParsing="false" text="Button" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="1" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="2" />
+            <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="3" />
+         </children>
+      </GridPane>
+   </children>
+</AnchorPane>
