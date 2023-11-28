@@ -1,4 +1,5 @@
 package com.example.piantalapianta3;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -9,12 +10,16 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TextField;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
-import java.net.URL;
-import java.util.Random;
-
+import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 import java.util.ResourceBundle;
 
 public class GestioneGiocatoriController implements Initializable {
@@ -23,49 +28,74 @@ public class GestioneGiocatoriController implements Initializable {
     private TextField codicePartitaField;
 
     @FXML
-    private Button GeneraCodice;
-
-    @FXML
-    private Button logoutButton;
-
-    @FXML
     private ChoiceBox<Integer> numeroGiocatori;
 
-    private Integer[] n_Partecipanti = {1,2,3};
+    private String codicePartitaGenerato;
+    private List<String> listaGiocatori = new ArrayList<>();
 
-    public void initialize(URL arg0, ResourceBundle arg1){
-        numeroGiocatori.getItems().addAll(n_Partecipanti);
+    // Utilizziamo un Singleton per condividere il codice
+    private SharedData sharedData = SharedData.getInstance();
 
+    public void initialize(URL arg0, ResourceBundle arg1) {
+        numeroGiocatori.getItems().addAll(1, 2, 3);
     }
-
-
-
-
 
     @FXML
-    private void handleCreaPartitaButtonClick() {
-        // Logica da eseguire quando viene premuto il pulsante "Crea Partita"
-        String codicePartita = codicePartitaField.getText();
-        System.out.println("Crea Partita: " + codicePartita);
-        // Cambia la scena alla nuova schermata
-        try {
-            HelloApplication.changeScene("GestioneGiocatori.fxml");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+    private void generaCodice() {
+        // Logica per generare un codice casuale solo se non è già stato generato
+        if (codicePartitaGenerato == null) {
+            codicePartitaGenerato = generareCodiceCasuale();
+            // Imposta il codice generato nella SharedData
+            sharedData.setCodiceGenerato(codicePartitaGenerato);
+            // Imposta il codice generato nel TextField
+            codicePartitaField.setText(codicePartitaGenerato);
         }
-        // Puoi aggiungere ulteriore logica qui
     }
+
+    @FXML
+    private void aggiungiAllaPartita() {
+        // Aggiunge i giocatori alla lista solo se c'è spazio disponibile
+        int numGiocatori = numeroGiocatori.getValue();
+
+        if (listaGiocatori.size() < numGiocatori) {
+            for (int i = 0; i < numGiocatori; i++) {
+                String username = "Giocatore" + (i + 1);  // Puoi personalizzare il formato dell'username
+                listaGiocatori.add(username);
+                System.out.println("Giocatore aggiunto: " + username);
+            }
+            // Pulisce il campo username per il prossimo inserimento
+            codicePartitaField.clear();
+        } else {
+            System.out.println("Hai già aggiunto il numero massimo di giocatori.");
+        }
+    }
+
+    private String generareCodiceCasuale() {
+        // Implementazione del generatore di codici casuale
+        int lunghezzaCodice = 6;
+        String caratteriPossibili = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        Random random = new Random();
+        StringBuilder codiceCasuale = new StringBuilder();
+        for (int i = 0; i < lunghezzaCodice; i++) {
+            int index = random.nextInt(caratteriPossibili.length());
+            char carattereCasuale = caratteriPossibili.charAt(index);
+            codiceCasuale.append(carattereCasuale);
+        }
+        return codiceCasuale.toString();
+    }
+
 
 
     @FXML
     private void logOut(ActionEvent event) {
+        // Implementa la logica per il logout
         // Ottieni il riferimento al pulsante premuto
         Node sourceNode = (Node) event.getSource();
 
         // Ottieni il riferimento alla finestra principale (Stage)
         Stage stage = (Stage) sourceNode.getScene().getWindow();
 
-        // Carica il file FXML della nuova scena (RegistrazioniGiocatori.fxml)
+        // Carica il file FXML della nuova scena (PrimaPagina.fxml)
         Parent root = null;
         String fxmlFileName = "PrimaPagina.fxml";
 
@@ -82,40 +112,4 @@ public class GestioneGiocatoriController implements Initializable {
         stage.setScene(scene);
         stage.show();
     }
-
-
-
- @FXML
- private void generaCodice() {
-        // Logica per generare un codice casuale
-        String codiceGenerato = generareCodiceCasuale();
-
-        // Imposta il codice generato nel TextField
-        codicePartitaField.setText(codiceGenerato);
-    }
-
-    private String generareCodiceCasuale() {
-        // Lunghezza del codice desiderata
-        int lunghezzaCodice = 6;
-
-        // Caratteri possibili per il codice
-        String caratteriPossibili = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-
-        // Creazione del generatore di numeri casuali
-        Random random = new Random();
-
-        // Genera il codice casuale
-        StringBuilder codiceCasuale = new StringBuilder();
-        for (int i = 0; i < lunghezzaCodice; i++) {
-            int index = random.nextInt(caratteriPossibili.length());
-            char carattereCasuale = caratteriPossibili.charAt(index);
-            codiceCasuale.append(carattereCasuale);
-        }
-
-        return codiceCasuale.toString();
-    }
 }
-
-    // Altri metodi e logica del controller
-
-
