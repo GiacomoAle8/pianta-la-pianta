@@ -1,8 +1,10 @@
 package com.example.piantalapianta3;
 
 import java.util.List;
+import java.io.Serializable;
 
-public class Giocatore {
+public class Giocatore implements Serializable {
+    private static final long serialVersionUID = 1L;
     private int partiteGiocate;
     private int partiteVinte;
     private int torneiVinti;
@@ -12,10 +14,11 @@ public class Giocatore {
     public Giocatore(String username) {
         this.username = username;
         this.giardino = new Giardino();
+        this.partiteGiocate=0;
     }
 
     public void incrementaPartiteGiocate() {
-        partiteGiocate++;
+        this.partiteGiocate++;
     }
 
     public void incrementaPartiteVinte() {
@@ -33,6 +36,10 @@ public class Giocatore {
     public Giardino getGiardino() {
         return giardino;
     }
+    public int getPartiteGiocate() {
+        return partiteGiocate;
+    }
+
 
     // Altri metodi della classe, se necessario
 }

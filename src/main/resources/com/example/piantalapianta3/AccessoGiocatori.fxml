@@ -7,13 +7,11 @@
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.AccessoGiocatoriController">
    <children>
-      <Label layoutX="51.0" layoutY="65.0" text="Username:" />
-      <Label layoutX="278.0" layoutY="65.0" text="Inserisci il codice:" />
-      <TextField fx:id="usernameField" layoutX="34.0" layoutY="83.0" />
-      <Button layoutX="393.0" layoutY="314.0" mnemonicParsing="false" text="IniziaPartita" />
-      <Button fx:id="verificaCodiceButton" layoutX="464.0" layoutY="83.0" mnemonicParsing="false" onAction="#handleVerificaCodiceButtonAction" text="Verifica Codice" />
-      <Button fx:id="fineButton" layoutX="355.0" layoutY="187.0" mnemonicParsing="false" onAction="#handleFineButtonAction" text="Fine" />
-      <Button layoutX="53.0" layoutY="187.0" mnemonicParsing="false" onAction="#handleSettareUtentiButtonAction" text="SettareUtenti" />
-      <TextField fx:id="codiceField" layoutX="253.0" layoutY="82.0" onAction="#handleVerificaCodiceButtonAction" prefHeight="26.0" prefWidth="150.0" />
+      <Label layoutX="243.0" layoutY="74.0" text="Username:" />
+      <Label layoutX="14.0" layoutY="74.0" text="Inserisci il codice:" />
+      <TextField fx:id="usernameField" layoutX="243.0" layoutY="95.0" />
+      <Button layoutX="279.0" layoutY="250.0" mnemonicParsing="false" text="IniziaPartita" />
+      <TextField fx:id="codiceField" layoutX="14.0" layoutY="94.0" onAction="#handleVerificaCodiceButtonAction" prefHeight="26.0" prefWidth="150.0" />
+      <Button layoutX="253.0" layoutY="141.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="129.0" text="Aggiungi giocatore" />
    </children>
 </AnchorPane>

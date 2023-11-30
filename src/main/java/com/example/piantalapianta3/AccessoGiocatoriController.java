@@ -3,12 +3,10 @@ package com.example.piantalapianta3;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
-import javafx.stage.FileChooser;
-import javafx.stage.Stage;
 
 import java.io.*;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 public class AccessoGiocatoriController {
 
@@ -19,104 +17,63 @@ public class AccessoGiocatoriController {
     private TextField codiceField;
 
     @FXML
-    private Button verificaCodiceButton;
+    private Button aggiungiGiocatoreButton;
 
-    @FXML
-    private Button fineButton;
+    private Map<String, Giocatore> giocatori;
 
-    @FXML
-    private Button settareUtentiButton;
-
-    private SharedData sharedData = SharedData.getInstance();
-    private List<String> listaGiocatoriPartita = new ArrayList<>();
-    private int numeroMassimoGiocatori = 3;
-    private String nomeFile;  // Nome del file per salvare gli username
+    public AccessoGiocatoriController() {
+        giocatori = new HashMap<>();
+        caricaGiocatoriDaFile();
+    }
 
     @FXML
     private void handleVerificaCodiceButtonAction() {
-        // Genera un nome univoco per il file basato sulla data/ora corrente
-        String timeStamp = String.valueOf(System.currentTimeMillis());
-        nomeFile = "giocatori_" + timeStamp + ".txt";
+        // Implementa la logica per verificare il codice (se necessario)
+    }
 
+    @FXML
+    private void handleAggiungiGiocatoreButtonAction() {
         String username = usernameField.getText();
-        String codiceInserito = codiceField.getText();
+        String codice = codiceField.getText();
 
-        // Verifica se l'utente esiste nella lista e il codice è corretto
-        if (sharedData.getCodiceGenerato().equals(codiceInserito)) {
-            if (listaGiocatoriPartita.size() < numeroMassimoGiocatori) {
-                if (!listaGiocatoriPartita.contains(username)) {
-                    if (!usernameInUtilizzo(username)) {
-                        listaGiocatoriPartita.add(username);
-                        System.out.println("Utente aggiunto alla lista partita: " + username);
-                        // Salva il nome del file corrente in cui verranno scritti gli username
-                        salvaNomeFileCorrente();
-                    } else {
-                        System.out.println("L'username è già in utilizzo. Scegli un altro nome.");
-                    }
-                } else {
-                    System.out.println("L'username è già presente nella lista partita.");
-                }
-            } else {
-                System.out.println("Hai raggiunto il numero massimo di giocatori consentiti.");
-            }
+        // Verifica se l'username è già presente
+        if (giocatori.containsKey(username)) {
+            // Modifica i dati del giocatore esistente
+            Giocatore giocatore = giocatori.get(username);
+            aggiornaDatiGiocatore(giocatore);
         } else {
-            System.out.println("Accesso negato. Verifica l'username e il codice.");
+            // Crea un nuovo giocatore
+            Giocatore nuovoGiocatore = new Giocatore(username);
+            giocatori.put(username, nuovoGiocatore);
         }
-        // Non pulisce il campo username dopo la verifica
+
+        // Aggiungi i dati al file
+        salvaGiocatoriSuFile();
+
+        // Puoi implementare ulteriore logica qui
     }
 
-    @FXML
-    private void handleFineButtonAction() {
-        // Logica per salvare o elaborare la lista degli utenti della partita
-        System.out.println("Lista utenti partita: " + listaGiocatoriPartita);
-
-        // Chiudi la finestra corrente
-        fineButton.getScene().getWindow().hide();
+    private void aggiornaDatiGiocatore(Giocatore giocatore) {
+        // Implementa la logica per l'aggiornamento dei dati del giocatore
+        giocatore.incrementaPartiteGiocate();
+        // Aggiungi ulteriori logiche per aggiornare altri dati del giocatore
     }
 
-    @FXML
-    private void handleSettareUtentiButtonAction() {
-        // Aggiunge l'username al file e associa all'utente della partita
-        String username = usernameField.getText();
-        if (!username.isEmpty()) {
-            // Aggiungi l'username al file
-            aggiungiUsernameAlFile(username);
-            // Aggiungi l'username alla lista dei giocatori della partita
-            listaGiocatoriPartita.add(username);
-            System.out.println("Utente aggiunto alla lista partita: " + username);
-            // Non pulisce il campo username dopo la verifica
-        }
-    }
-
-    private void aggiungiUsernameAlFile(String username) {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(nomeFile, true))) {
-            // Aggiungi l'username al file
-            writer.write(username);
-            writer.newLine();
-        } catch (IOException e) {
+    private void caricaGiocatoriDaFile() {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("giocatori.dat"))) {
+            giocatori = (Map<String, Giocatore>) ois.readObject();
+        } catch (FileNotFoundException e) {
+            System.out.println("File dei giocatori non trovato. Verrà creato un nuovo file.");
+        } catch (IOException | ClassNotFoundException e) {
             e.printStackTrace();
         }
     }
 
-    private void salvaNomeFileCorrente() {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter("nomeFileCorrente.txt"))) {
-            writer.write(nomeFile);
+    private void salvaGiocatoriSuFile() {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("giocatori.dat"))) {
+            oos.writeObject(giocatori);
         } catch (IOException e) {
             e.printStackTrace();
         }
-    }
-
-    private boolean usernameInUtilizzo(String username) {
-        try (BufferedReader reader = new BufferedReader(new FileReader(nomeFile))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                if (line.equals(username)) {
-                    return true;
-                }
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return false;
     }
 }
