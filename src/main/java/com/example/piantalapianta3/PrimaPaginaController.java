@@ -45,7 +45,7 @@ public class PrimaPaginaController {
         // Metodo chiamato quando viene cliccato il pulsante Giocatore
         try {
             // Carica la vista del giocatore da un file FXML
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("RegistrazioneGiocatori.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("AccessoGiocatori.fxml"));
             Parent root = loader.load();
 
             // Configura la scena

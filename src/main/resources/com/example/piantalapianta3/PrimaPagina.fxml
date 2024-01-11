@@ -5,7 +5,7 @@
 
 <AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.PrimaPaginaController">
    <children>
-      <Button fx:id="amministratore0" layoutX="120.0" layoutY="114.0" mnemonicParsing="false" onAction="#handleBtnAmministratore" text="Amministratore" />
-      <Button fx:id="giocatore" layoutX="387.0" layoutY="114.0" mnemonicParsing="false" onAction="#handleBtnGiocatore" text="Giocatore" />
+      <Button fx:id="amministratore0" layoutX="54.0" layoutY="41.0" mnemonicParsing="false" onAction="#handleBtnAmministratore" text="Amministratore" />
+      <Button fx:id="giocatore" layoutX="213.0" layoutY="28.0" mnemonicParsing="false" onAction="#handleBtnGiocatore" text="Giocatore" />
    </children>
 </AnchorPane>
