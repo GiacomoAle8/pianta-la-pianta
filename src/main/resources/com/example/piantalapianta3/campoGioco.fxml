@@ -36,10 +36,6 @@
          <children>
             <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
                <children>
-                  <ImageView fitHeight="85.0" fitWidth="65.0" layoutX="149.0" layoutY="27.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../bozza1.2_mazzo_finita.png" />
-                     </image></ImageView>
                   <Text fill="#0dff00" layoutX="14.0" layoutY="45.0" stroke="#1b5913" strokeType="OUTSIDE" text="CLICCARE SUL MAZZO PER PESCARE" textAlignment="CENTER" wrappingWidth="130.337890625">
                      <font>
                         <Font name="Algerian" size="20.0" />
@@ -48,11 +44,19 @@
                         <Blend mode="COLOR_BURN" />
                      </effect>
                   </Text>
+                  <ImageView fitHeight="67.0" fitWidth="56.0" layoutX="155.0" layoutY="31.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../bozza1.2_mazzo_finita.png" />
+                     </image>
+                  </ImageView>
                </children>
             </AnchorPane>
             <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="2">
                <children>
-                  <Button layoutX="56.0" layoutY="39.0" mnemonicParsing="false" text="Passa il turno" />
+                  <Button layoutX="92.0" layoutY="40.0" mnemonicParsing="false" text="REGOLE">
+                     <font>
+                        <Font size="11.0" />
+                     </font></Button>
                   <ImageView fitHeight="78.0" fitWidth="77.0" layoutX="149.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true" />
                </children>
             </AnchorPane>
@@ -66,50 +70,39 @@
                         <Blend mode="COLOR_BURN" />
                      </effect>
                   </Text>
-                  <ImageView fitHeight="85.0" fitWidth="65.0" layoutX="14.0" layoutY="13.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="67.0" fitWidth="56.0" layoutX="25.0" layoutY="19.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../bozza1.2_mazzo_finita.png" />
                      </image>
                   </ImageView>
                </children>
             </AnchorPane>
-            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="2.0" GridPane.columnIndex="3" GridPane.rowIndex="7">
-               <children>
-                  <ImageView cache="true" fitHeight="121.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../bozza5.2_carta_finita.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView cache="true" fitHeight="121.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../bozza5.3_carta_finita.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView cache="true" fitHeight="121.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../bozza1_carta_finita.png" />
-                     </image>
-                  </ImageView>
-               </children>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="7.0" GridPane.columnIndex="3" GridPane.rowIndex="7">
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
+               <children>
+                  <ImageView fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../cassa_carta_finita.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../bozza6_carta_finita.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../pala_carta_finita.png" />
+                     </image>
+                  </ImageView>
+               </children>
+               <padding>
+                  <Insets left="54.0" />
+               </padding>
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="6">
-               <children>
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../bozza5.3_carta_finita.png" />
-                     </image></ImageView>
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../bozza1.2_mazzo_finita.png" />
-                     </image></ImageView>
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../bozza5.3_carta_finita.png" />
-                     </image></ImageView>
-               </children>
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
@@ -118,20 +111,6 @@
                </GridPane.margin>
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="6">
-               <children>
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../bozza1.2_mazzo_finita.png" />
-                     </image></ImageView>
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../bozza5.3_carta_finita.png" />
-                     </image></ImageView>
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../bozza5.3_carta_finita.png" />
-                     </image></ImageView>
-               </children>
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
@@ -140,20 +119,6 @@
                </padding>
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="3" GridPane.rowIndex="6">
-               <children>
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../bozza5.3_carta_finita.png" />
-                     </image></ImageView>
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../bozza5.2_carta_finita.png" />
-                     </image></ImageView>
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../bozza4_carta_finita.png" />
-                     </image></ImageView>
-               </children>
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
@@ -162,107 +127,66 @@
                </padding>
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="15.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
-               <children>
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true" />
-               </children>
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="15.0" GridPane.columnIndex="2" GridPane.rowIndex="4">
-               <children>
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true" />
-               </children>
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="15.0" GridPane.columnIndex="3" GridPane.rowIndex="4">
-               <children>
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true" />
-               </children>
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
-               <children>
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true" />
-               </children>
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0" GridPane.columnIndex="2" GridPane.rowIndex="5">
-               <children>
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true" />
-               </children>
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0" GridPane.columnIndex="3" GridPane.rowIndex="5">
-               <children>
-                  <ImageView cache="true" fitHeight="121.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../bozza5.2_carta_finita.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true" />
-               </children>
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0" GridPane.columnIndex="3" GridPane.rowIndex="3">
-               <children>
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true" />
-               </children>
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0" GridPane.columnIndex="2" GridPane.rowIndex="3">
-               <children>
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true" />
-               </children>
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
-               <children>
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fitHeight="85.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true" />
-               </children>
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
             </HBox>
-            <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="0.0" prefWidth="60.0" text="Regole" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="7" />
-            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0" GridPane.columnIndex="2" GridPane.rowIndex="7">
+            <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="26.0" prefWidth="82.0" text="SALVA E ESCI" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="7">
+               <font>
+                  <Font size="11.0" />
+               </font></Button>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="7.0" GridPane.columnIndex="2" GridPane.rowIndex="7">
                <children>
-                  <ImageView fitHeight="69.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../bozza6_carta_finita.png" />
+                        <Image url="@../../../seme_carta_finita.png" />
                      </image></ImageView>
-                  <ImageView fitHeight="72.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../bozza6_carta_finita.png" />
+                        <Image url="@../../../cesoie_carta_finita.png" />
                      </image>
                   </ImageView>
-                  <ImageView fitHeight="72.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../bozza6_carta_finita.png" />
                      </image>
@@ -275,15 +199,27 @@
                   <Insets left="30.0" />
                </padding>
             </HBox>
-            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="7">
-               <children>
-                  <ImageView fitHeight="72.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fitHeight="72.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fitHeight="72.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true" />
-               </children>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="7">
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
+               <children>
+                  <ImageView fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../bozza6_carta_finita.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../luce2_carta_finita.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../fertilizzante_carta_finita.png" />
+                     </image>
+                  </ImageView>
+               </children>
             </HBox>
             <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="4" GridPane.rowIndex="2">
                <children>
@@ -294,6 +230,14 @@
                   </Text>
                </children>
             </AnchorPane>
+            <Text fill="#0dff00" stroke="#208912" strokeType="OUTSIDE" strokeWidth="3.0" text="PIANTA LA PIANTA" textAlignment="CENTER" wrappingWidth="113.59999696016314" GridPane.columnIndex="4" GridPane.rowIndex="3">
+               <font>
+                  <Font name="Algerian" size="25.0" />
+               </font>
+               <effect>
+                  <Blend mode="COLOR_BURN" />
+               </effect>
+            </Text>
          </children>
       </GridPane>
    </children>
