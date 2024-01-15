@@ -8,6 +8,9 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.io.IOException;
+import javafx.event.ActionEvent;
+import javafx.scene.Parent;
+import javafx.scene.Node;
 
 
 
@@ -55,6 +58,34 @@ public class loginAmministratoreController {
         } catch (IOException e) {
             e.printStackTrace();
             System.err.println("Errore durante il caricamento della nuova schermata: " + e.getMessage());
+        }
+    }
+
+    // Metodo per gestire il clic del bottone "Indietro"
+    @FXML
+    public void handleBtnIndietro(ActionEvent event) {
+        // Recupera la finestra attuale
+        Stage stageAttuale = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+        try {
+            // Carica la schermata precedente
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("PrimaPagina.fxml"));
+            Parent root = loader.load();
+
+            // Crea una nuova scena
+            Scene scene = new Scene(root);
+
+            // Ottieni la finestra della schermata precedente dal loader
+            Stage stagePrecedente = new Stage();
+            stagePrecedente.setScene(scene);
+
+            // Chiudi la finestra attuale
+            stageAttuale.close();
+
+            // Mostra la finestra della schermata precedente
+            stagePrecedente.show();
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 }

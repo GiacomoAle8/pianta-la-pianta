@@ -30,7 +30,7 @@ public class GestioneGiocatoriController implements Initializable {
     @FXML
     private ChoiceBox<Integer> numeroGiocatori;
 
-    private String codicePartitaGenerato;
+    private static String codicePartitaGenerato;
     private List<String> listaGiocatori = new ArrayList<>();
 
     // Utilizziamo un Singleton per condividere il codice
@@ -43,14 +43,17 @@ public class GestioneGiocatoriController implements Initializable {
     @FXML
     private void generaCodice() {
         // Logica per generare un codice casuale solo se non è già stato generato
-        if (codicePartitaGenerato == null) {
-            codicePartitaGenerato = generareCodiceCasuale();
-            // Imposta il codice generato nella SharedData
-            sharedData.setCodiceGenerato(codicePartitaGenerato);
-            // Imposta il codice generato nel TextField
-            codicePartitaField.setText(codicePartitaGenerato);
-        }
+        codicePartitaGenerato = generareCodiceCasuale();
+        // Imposta il codice generato nella SharedData
+        sharedData.setCodiceGenerato(codicePartitaGenerato);
+        // Imposta il codice generato nel TextField
+        codicePartitaField.setText(codicePartitaGenerato);
     }
+
+    public static String getCodiceGenerato() {
+        return codicePartitaGenerato;
+    }
+
 
     @FXML
     private void aggiungiAllaPartita() {
