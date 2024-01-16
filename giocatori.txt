@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 t
 k
 l
@@ -16,3 +17,18 @@ w4
 q1
 q9
 q7
+=======
+ssss
+amministratore
+broc
+kc
+vhhubb
+edwf
+we
+kd
+cdc
+hsdh
+hsd
+vr
+r4
+>>>>>>> origin/master

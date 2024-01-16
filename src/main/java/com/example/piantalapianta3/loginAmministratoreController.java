@@ -9,11 +9,8 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.io.IOException;
 import javafx.event.ActionEvent;
-import javafx.scene.Parent;
 import javafx.scene.Node;
-
-
-
+import javafx.scene.Parent;
 
 public class loginAmministratoreController {
     @FXML
@@ -36,7 +33,7 @@ public class loginAmministratoreController {
 
         if (authenticationSuccessful) {
             // Carica la nuova schermata
-            loadNewScreen();
+            loadSceltaModalitaPartite();
         } else {
             // Mostra un messaggio di errore o gestisci diversamente l'autenticazione fallita
             System.out.println("Autenticazione fallita. Inserisci correttamente le credenziali.");
@@ -49,9 +46,9 @@ public class loginAmministratoreController {
         return username.equals("amministratore") && password.equals("Pianta");
     }
 
-    private void loadNewScreen() {
+    private void loadSceltaModalitaPartite() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("GestioneGiocatori.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("SceltaModalitaPartite.fxml"));
             Scene newScene = new Scene(loader.load());
             Stage currentStage = (Stage) enterButton.getScene().getWindow();
             currentStage.setScene(newScene);
