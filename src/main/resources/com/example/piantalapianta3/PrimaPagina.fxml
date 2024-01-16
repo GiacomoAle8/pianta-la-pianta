@@ -23,7 +23,7 @@
          <children>
             <AnchorPane prefHeight="70.0" prefWidth="310.0" GridPane.columnIndex="1">
                <children>
-                  <Text fill="#0dff00" layoutY="146.0" lineSpacing="1.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="1.5" text="SELEZIONARE TIPOLOGIA DI UTENTE PER ESEGUIRE L'ACCESSO" textAlignment="CENTER" wrappingWidth="474.4000000000001">
+                  <Text fill="#0dff00" layoutY="146.0" lineSpacing="1.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="SELEZIONARE TIPOLOGIA DI UTENTE PER ESEGUIRE L'ACCESSO" textAlignment="CENTER" wrappingWidth="474.4000000000001">
                      <font>
                         <Font name="Algerian" size="36.0" />
                      </font>
@@ -33,9 +33,21 @@
                   </Text>
                </children>
             </AnchorPane>
+            <AnchorPane prefHeight="200.0" prefWidth="200.0">
+               <children>
+                  <Text fill="#0dff00" layoutY="22.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="3.0" text="PIANTA LA PIANTA" textAlignment="CENTER" wrappingWidth="113.59999696016314">
+                     <font>
+                        <Font name="Algerian" size="25.0" />
+                     </font>
+                     <effect>
+                        <Blend mode="COLOR_BURN" />
+                     </effect>
+                  </Text>
+               </children>
+            </AnchorPane>
          </children>
       </GridPane>
-      <GridPane alignment="CENTER" gridLinesVisible="true" layoutY="302.0" prefHeight="160.0" prefWidth="811.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+      <GridPane alignment="CENTER" layoutY="302.0" prefHeight="160.0" prefWidth="811.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
          <columnConstraints>
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
