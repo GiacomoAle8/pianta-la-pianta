@@ -143,6 +143,30 @@ public class AccessoGiocatoriController {
         }
     }
 
+    @FXML
+    private void TornaIndietro(ActionEvent event) {
+        try {
+            // Carica il file FXML della nuova scena (NuovoFile.fxml)
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("PrimaPagina.fxml"));
+            Parent root = loader.load();
+
+            // Ottieni il riferimento al controller della nuova scena, se necessario
+            // Puoi accedervi tramite il loader, ad esempio: NuovoController nuovoController = loader.getController();
+
+            // Crea una nuova scena con il nuovo layout e la imposta sulla finestra principale
+            Scene nuovaScena = new Scene(root);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(nuovaScena);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            // Gestisci eventuali eccezioni durante il caricamento del nuovo file FXML
+        }
+    }
+
+
+
+
 
 
 
