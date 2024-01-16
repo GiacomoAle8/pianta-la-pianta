@@ -55,5 +55,10 @@
             <Blend mode="COLOR_BURN" />
          </effect>
       </Text>
+      <Button fx:id="enterButton1" alignment="CENTER" contentDisplay="CENTER" layoutX="468.0" layoutY="370.0" mnemonicParsing="false" onAction="#handleBtnIndietro" text="TORNA INDIETRO" textAlignment="CENTER" textFill="#0c8e19">
+         <font>
+            <Font name="Algerian" size="14.0" />
+         </font>
+      </Button>
    </children>
 </AnchorPane>

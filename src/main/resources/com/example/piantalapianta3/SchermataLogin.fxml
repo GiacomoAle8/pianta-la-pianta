@@ -59,6 +59,5 @@
             <Blend mode="COLOR_BURN" />
          </effect>
       </Text>
-      <Button layoutX="206.0" layoutY="347.0" mnemonicParsing="false" />
    </children>
 </AnchorPane>
