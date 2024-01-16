@@ -14,7 +14,7 @@
             <Font name="System Italic" size="12.0" />
          </font>
       </TextField>
-      <Button alignment="CENTER" contentDisplay="CENTER" layoutX="232.0" layoutY="332.0" mnemonicParsing="false" prefHeight="53.0" prefWidth="136.0" text="INIZIA PARTITA" textAlignment="CENTER" textFill="#0c8e19">
+      <Button alignment="CENTER" contentDisplay="CENTER" layoutX="232.0" layoutY="332.0" mnemonicParsing="false" onAction="#iniziaPartita" prefHeight="53.0" prefWidth="136.0" text="INIZIA PARTITA" textAlignment="CENTER" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="14.0" />
          </font>
@@ -24,7 +24,7 @@
             <Font name="System Italic" size="12.0" />
          </font>
       </TextField>
-      <Button alignment="CENTER" contentDisplay="CENTER" layoutX="8.0" layoutY="262.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="163.0" text="Aggiungi giocatore" textAlignment="CENTER" textFill="#0c8e19">
+      <Button alignment="CENTER" contentDisplay="CENTER" layoutX="8.0" layoutY="262.0" mnemonicParsing="false" onAction="#handleVerificaCodiceButtonAction" prefHeight="26.0" prefWidth="163.0" text="Aggiungi giocatore" textAlignment="CENTER" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="14.0" />
          </font>
