@@ -1,40 +1,61 @@
 package com.example.piantalapianta3;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.AnchorPane;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-
 import java.io.IOException;
 
 public class SceltaModalitaPartiteController {
+    @FXML
+    private AnchorPane rootPane;
 
     @FXML
-    private void cambiaScena(ActionEvent event) {
-        // Ottieni il riferimento al pulsante premuto
-        Node sourceNode = (Node) event.getSource();
+    private Label label;
 
-        // Ottieni il riferimento alla finestra principale (Stage)
-        Stage stage = (Stage) sourceNode.getScene().getWindow();
+    @FXML
+    private Button partitaClassicaButton;
 
-        // Carica il file FXML della nuova scena
-        Parent root = null;
-        String fxmlFileName = "GestioneGiocatori.fxml";
+    @FXML
+    private Button torneoButton;
 
+    @FXML
+    private void cambiaScena(javafx.event.ActionEvent event) {
         try {
-            // Utilizza il percorso relativo al file FXML rispetto al file del controller
-            root = FXMLLoader.load(getClass().getResource(fxmlFileName));
+            if (event.getSource() == partitaClassicaButton) {
+                // Carica la schermata GestioneGiocatori.fxml per la Partita Classica
+                loadGestioneGiocatori(3); // Passa il numero di giocatori desiderato
+            } else if (event.getSource() == torneoButton) {
+                // Carica la schermata simile a GestioneGiocatori.fxml per il Torneo (con 1-9 giocatori)
+                loadSchermataTorneo(9); // Passa il numero massimo di giocatori per il Torneo
+            }
         } catch (IOException e) {
             e.printStackTrace();
-            // Gestisci eventuali eccezioni durante il caricamento del nuovo file FXML
+            System.err.println("Errore durante il caricamento della nuova schermata: " + e.getMessage());
         }
+    }
 
-        // Crea una nuova scena con il nuovo layout e la imposta sulla finestra principale
-        Scene scene = new Scene(root);
-        stage.setScene(scene);
-        stage.show();
+    private void loadGestioneGiocatori(int maxGiocatori) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("GestioneGiocatori.fxml"));
+        Scene newScene = new Scene(loader.load());
+        Stage currentStage = (Stage) rootPane.getScene().getWindow();
+        currentStage.setScene(newScene);
+
+        // Passa il numero massimo di giocatori alla nuova schermata
+        GestioneGiocatoriController controller = loader.getController();
+        controller.setMaxGiocatori(maxGiocatori);
+    }
+    private void loadSchermataTorneo(int maxGiocatori) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("SchermataTorneo.fxml"));
+        Scene newScene = new Scene(loader.load());
+        Stage currentStage = (Stage) rootPane.getScene().getWindow();
+        currentStage.setScene(newScene);
+
+        // Passa il numero massimo di giocatori alla nuova schermata
+        SchermataTorneoController controller = loader.getController();
+        controller.setMaxGiocatori(maxGiocatori);
     }
 }

@@ -12,14 +12,14 @@
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" stylesheets="@../../../sfondo_pag_iniziale.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.PrimaPaginaController">
    <children>
       <GridPane alignment="CENTER" layoutX="0.8" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="314.0" prefWidth="806.0" AnchorPane.bottomAnchor="148.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-        <columnConstraints>
+         <columnConstraints>
             <ColumnConstraints hgrow="SOMETIMES" maxWidth="156.99998779296874" minWidth="10.0" prefWidth="156.99998779296874" />
-          <ColumnConstraints hgrow="SOMETIMES" maxWidth="474.4" minWidth="10.0" prefWidth="464.8000244140625" />
-          <ColumnConstraints hgrow="SOMETIMES" maxWidth="196.199951171875" minWidth="10.0" prefWidth="42.399975585937455" />
-        </columnConstraints>
-        <rowConstraints>
-          <RowConstraints maxHeight="284.00000610351566" minHeight="10.0" prefHeight="284.00000610351566" vgrow="SOMETIMES" />
-        </rowConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="474.4" minWidth="10.0" prefWidth="464.8000244140625" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="196.199951171875" minWidth="10.0" prefWidth="42.399975585937455" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints maxHeight="284.00000610351566" minHeight="10.0" prefHeight="284.00000610351566" vgrow="SOMETIMES" />
+         </rowConstraints>
          <children>
             <AnchorPane prefHeight="70.0" prefWidth="310.0" GridPane.columnIndex="1">
                <children>
@@ -36,13 +36,13 @@
          </children>
       </GridPane>
       <GridPane alignment="CENTER" gridLinesVisible="true" layoutY="302.0" prefHeight="160.0" prefWidth="811.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
-        <columnConstraints>
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-        </columnConstraints>
-        <rowConstraints>
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-        </rowConstraints>
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+         </rowConstraints>
          <children>
             <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="160.0" prefWidth="398.0">
                <children>

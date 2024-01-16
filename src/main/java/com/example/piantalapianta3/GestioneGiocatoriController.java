@@ -9,12 +9,10 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
-import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
@@ -30,14 +28,25 @@ public class GestioneGiocatoriController implements Initializable {
     @FXML
     private ChoiceBox<Integer> numeroGiocatori;
 
+    @FXML
+    private Label labelMaxGiocatori;
+
     private static String codicePartitaGenerato;
     private List<String> listaGiocatori = new ArrayList<>();
 
     // Utilizziamo un Singleton per condividere il codice
     private SharedData sharedData = SharedData.getInstance();
 
+    private int maxGiocatori;
+
+    public void setMaxGiocatori(int maxGiocatori) {
+        this.maxGiocatori = maxGiocatori;
+        labelMaxGiocatori.setText("Max Giocatori: " + maxGiocatori);
+    }
+
     public void initialize(URL arg0, ResourceBundle arg1) {
         numeroGiocatori.getItems().addAll(1, 2, 3);
+        numeroGiocatori.setValue(1); // Imposta il valore predefinito
     }
 
     @FXML
@@ -54,13 +63,12 @@ public class GestioneGiocatoriController implements Initializable {
         return codicePartitaGenerato;
     }
 
-
     @FXML
     private void aggiungiAllaPartita() {
         // Aggiunge i giocatori alla lista solo se c'è spazio disponibile
         int numGiocatori = numeroGiocatori.getValue();
 
-        if (listaGiocatori.size() < numGiocatori) {
+        if (listaGiocatori.size() + numGiocatori <= maxGiocatori) {
             for (int i = 0; i < numGiocatori; i++) {
                 String username = "Giocatore" + (i + 1);  // Puoi personalizzare il formato dell'username
                 listaGiocatori.add(username);
@@ -87,8 +95,6 @@ public class GestioneGiocatoriController implements Initializable {
         return codiceCasuale.toString();
     }
 
-
-
     @FXML
     private void logOut(ActionEvent event) {
         // Implementa la logica per il logout
@@ -109,6 +115,7 @@ public class GestioneGiocatoriController implements Initializable {
             e.printStackTrace();
             // Gestisci eventuali eccezioni durante il caricamento del nuovo file FXML
         }
+
 
         // Crea una nuova scena con il nuovo layout e la imposta sulla finestra principale
         Scene scene = new Scene(root);

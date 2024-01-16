@@ -73,4 +73,3 @@ public class Giardino {
 
     // Altri metodi della classe, se necessario
 }
-

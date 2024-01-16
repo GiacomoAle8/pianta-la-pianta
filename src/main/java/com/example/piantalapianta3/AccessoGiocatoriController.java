@@ -32,7 +32,7 @@ public class AccessoGiocatoriController {
 
 
     // Assumendo che tu abbia un'istanza di GestioneGiocatoriController chiamata gestioneGiocatoriController
-  private String codiceGenerato = GestioneGiocatoriController.getCodiceGenerato();
+    private String codiceGenerato = GestioneGiocatoriController.getCodiceGenerato();
 
 
 
@@ -62,44 +62,44 @@ public class AccessoGiocatoriController {
         return false;
     }
 
-        @FXML
-        private void handleVerificaCodiceButtonAction(ActionEvent event) {
-            String username = usernameField.getText();
-            String codiceInserito = codiceField.getText();
+    @FXML
+    private void handleVerificaCodiceButtonAction(ActionEvent event) {
+        String username = usernameField.getText();
+        String codiceInserito = codiceField.getText();
 
-            // Assicurati di avere una referenza al controller GestioneGiocatoriController
-            if (codiceInserito != null) {
-                // Ottieni il codice generato dalla classe GestioneGiocatoriController
+        // Assicurati di avere una referenza al controller GestioneGiocatoriController
+        if (codiceInserito != null) {
+            // Ottieni il codice generato dalla classe GestioneGiocatoriController
 
 
-                // Verifica se il codice inserito è corretto
-                if (codiceInserito.equals(codiceGenerato)) {
-                    // Verifica ulteriori condizioni o esegui altre azioni
-                    System.out.println("Codice corretto. Proseguire con la logica...");
-                } else {
-                    System.out.println("Codice errato. Verifica il codice e riprova.");
-                }
+            // Verifica se il codice inserito è corretto
+            if (codiceInserito.equals(codiceGenerato)) {
+                // Verifica ulteriori condizioni o esegui altre azioni
+                System.out.println("Codice corretto. Proseguire con la logica...");
+            } else {
+                System.out.println("Codice errato. Verifica il codice e riprova.");
             }
-            if (listaGiocatoriPartita.size() < numeroMassimoGiocatori) {
-                // Verifica se l'username è già presente nella lista dei giocatori della partita
-                if (!listaGiocatoriPartita.contains(username)) {
-                    // Verifica se l'username è già presente nel file giocatori.txt
-                    if (!usernameEsistente(username)) {
-                        // Aggiungi l'username al file e alla lista dei giocatori della partita
-                        aggiungiUsernameAlFile(username);
-                        listaGiocatoriPartita.add(username);
-                        System.out.println("Utente aggiunto alla lista partita: " + username);
-                    } else {
-                        System.out.println("L'username è già in utilizzo. Scegli un altro nome.");
-                    }
+        }
+        if (listaGiocatoriPartita.size() < numeroMassimoGiocatori) {
+            // Verifica se l'username è già presente nella lista dei giocatori della partita
+            if (!listaGiocatoriPartita.contains(username)) {
+                // Verifica se l'username è già presente nel file giocatori.txt
+                if (!usernameEsistente(username)) {
+                    // Aggiungi l'username al file e alla lista dei giocatori della partita
+                    aggiungiUsernameAlFile(username);
+                    listaGiocatoriPartita.add(username);
+                    System.out.println("Utente aggiunto alla lista partita: " + username);
                 } else {
-                    System.out.println("L'username è già presente nella lista partita.");
+                    System.out.println("L'username è già in utilizzo. Scegli un altro nome.");
                 }
             } else {
-                System.out.println("Hai raggiunto il numero massimo di giocatori consentiti.");
+                System.out.println("L'username è già presente nella lista partita.");
             }
-
+        } else {
+            System.out.println("Hai raggiunto il numero massimo di giocatori consentiti.");
         }
+
+    }
 
     @FXML
     private void visualizzaContenutoFile(ActionEvent event) {
@@ -119,4 +119,3 @@ public class AccessoGiocatoriController {
 
 
 }
-

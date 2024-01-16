@@ -17,6 +17,6 @@
       <Button fx:id="GeneraCodice" layoutX="217.0" layoutY="52.0" mnemonicParsing="false" onAction="#generaCodice" text="GeneraCodice" />
       <ChoiceBox fx:id="numeroGiocatori" layoutX="34.0" layoutY="136.0" prefWidth="150.0" />
       <Button layoutX="184.0" layoutY="218.0" mnemonicParsing="false" onAction="#aggiungiAllaPartita" text="Aggiungi alla Partita" />
-      <Label alignment="TOP_CENTER" layoutX="38.0" layoutY="110.0" prefHeight="18.0" prefWidth="119.0" text="Inserisci N.giocatori" />
+      <Label fx:id="labelMaxGiocatori" alignment="TOP_CENTER" layoutX="38.0" layoutY="110.0" prefHeight="18.0" prefWidth="119.0" text="Inserisci N.giocatori" />
    </children>
 </AnchorPane>
