@@ -5,6 +5,7 @@ package com.example.piantalapianta3;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -22,7 +23,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.ResourceBundle;
 
-public class SchermataTorneoController {
+public class SchermataTorneoController implements Initializable {
     @FXML
     private TextField codicePartitaField;
 
@@ -46,7 +47,7 @@ public class SchermataTorneoController {
     }
 
     public void initialize(URL arg0, ResourceBundle arg1) {
-        numeroGiocatori.getItems().addAll(1, 2, 3);
+        numeroGiocatori.getItems().addAll(1, 2, 3, 4, 5, 6, 7, 8, 9);
         numeroGiocatori.setValue(1); // Imposta il valore predefinito
     }
 
@@ -124,16 +125,4 @@ public class SchermataTorneoController {
         stage.show();
     }
 }
-
-
-    /*    @FXML
-        private AnchorPane torneoPane;
-
-        @FXML
-        private Label labelTorneo;
-
-        @FXML
-        private Button btnTorneo;
-
-        // Aggiungi qui i metodi e la logica necessari per la schermata del torneo*/
 
