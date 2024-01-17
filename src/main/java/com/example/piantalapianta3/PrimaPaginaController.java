@@ -27,6 +27,7 @@ public class PrimaPaginaController {
             Scene scene = new Scene(root);
             Stage stage = new Stage();
             stage.setScene(scene);
+            stage.setFullScreen(true);
 
             // Chiudi la finestra corrente (pagina iniziale)
             Stage currentStage = (Stage) amministratore0.getScene().getWindow();

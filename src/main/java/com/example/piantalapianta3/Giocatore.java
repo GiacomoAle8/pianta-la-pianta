@@ -1,9 +1,14 @@
 package com.example.piantalapianta3;
 
+import javafx.stage.Stage;
+
 import java.util.List;
 import java.io.Serializable;
 
 public class Giocatore implements Serializable {
+    //private Stage primaryStage;
+   // primaryStage.setFullScreen(true);
+
     private static final long serialVersionUID = 1L;
     private int partiteGiocate;
     private int partiteVinte;

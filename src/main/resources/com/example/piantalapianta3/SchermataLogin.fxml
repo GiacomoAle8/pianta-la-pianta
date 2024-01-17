@@ -8,52 +8,52 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@../../../sfondo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.loginAmministratoreController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" stylesheets="@../../../sfondo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.loginAmministratoreController">
    <children>
-      <Text fill="WHITE" layoutX="14.0" layoutY="183.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Username:">
+      <Text fill="WHITE" layoutX="17.0" layoutY="453.0" stroke="#0f5b03" strokeType="OUTSIDE" strokeWidth="1.5" text="Username:">
          <font>
-            <Font name="System Bold" size="12.0" />
+            <Font name="Algerian" size="40.0" />
          </font>
       </Text>
-      <TextField fx:id="usernameField" layoutX="15.0" layoutY="187.0" prefHeight="25.0" prefWidth="154.0" promptText="USERNAME">
+      <TextField fx:id="usernameField" layoutX="14.0" layoutY="462.0" prefHeight="78.0" prefWidth="250.0" promptText="USERNAME">
          <font>
-            <Font name="System Italic" size="12.0" />
+            <Font name="System Italic" size="36.0" />
          </font>
       </TextField>
-      <Text fill="WHITE" layoutX="15.0" layoutY="238.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Password:">
+      <Text fill="WHITE" layoutX="17.0" layoutY="645.0" stroke="#0f5b03" strokeType="OUTSIDE" strokeWidth="1.5" text="Password:">
          <font>
-            <Font name="System Bold" size="12.0" />
+            <Font name="Algerian" size="40.0" />
          </font>
       </Text>
-      <PasswordField fx:id="passwordField" layoutX="15.0" layoutY="241.0" prefHeight="17.0" prefWidth="154.0" promptText="PASSWORD">
+      <PasswordField fx:id="passwordField" layoutX="15.0" layoutY="654.0" prefHeight="78.0" prefWidth="250.0" promptText="PASSWORD">
          <font>
-            <Font name="System Italic" size="12.0" />
+            <Font name="System Italic" size="36.0" />
          </font>
       </PasswordField>
-      <Button fx:id="enterButton" alignment="TOP_CENTER" contentDisplay="CENTER" layoutX="15.0" layoutY="288.0" mnemonicParsing="false" onAction="#handleEnterButtonClick" text="LOGIN" textAlignment="CENTER" textFill="#0c8e19" underline="true">
+      <Button fx:id="enterButton" alignment="TOP_CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="844.0" mnemonicParsing="false" onAction="#handleEnterButtonClick" prefHeight="73.0" prefWidth="169.0" text="LOGIN" textAlignment="CENTER" textFill="#0c8e19" underline="true">
          <font>
-            <Font name="Algerian" size="14.0" />
+            <Font name="Algerian" size="40.0" />
          </font>
          <effect>
             <Blend />
          </effect>
       </Button>
-      <Button fx:id="enterButton1" alignment="TOP_CENTER" contentDisplay="CENTER" layoutX="458.0" layoutY="360.0" mnemonicParsing="false" onAction="#handleBtnIndietro" text="TORNA INDIETRO" textAlignment="CENTER" textFill="#0c8e19">
+      <Button fx:id="enterButton1" alignment="TOP_CENTER" contentDisplay="CENTER" layoutX="1543.0" layoutY="993.0" mnemonicParsing="false" onAction="#handleBtnIndietro" text="TORNA INDIETRO" textAlignment="CENTER" textFill="#0c8e19">
          <font>
-            <Font name="Algerian" size="14.0" />
+            <Font name="Algerian" size="40.0" />
          </font>
       </Button>
-      <Text fill="#0dff00" layoutX="232.0" layoutY="122.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="5.5" text="PIANTA LA PIANTA" textAlignment="CENTER" wrappingWidth="272.7378845214844">
+      <Text fill="#0dff00" layoutX="527.0" layoutY="384.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="8.0" text="PIANTA LA PIANTA" textAlignment="CENTER" wrappingWidth="699.9378967285156">
          <font>
-            <Font name="Algerian" size="64.0" />
+            <Font name="Algerian" size="140.0" />
          </font>
          <effect>
             <Blend mode="COLOR_BURN" />
          </effect>
       </Text>
-      <Text fill="#0dff00" layoutX="14.0" layoutY="28.0" stroke="#208912" strokeType="OUTSIDE" text="AMMINISTRATORE" textAlignment="CENTER" wrappingWidth="154.4000000000001">
+      <Text fill="#0dff00" layoutX="4.0" layoutY="35.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="2.0" text="AMMINISTRATORE" textAlignment="CENTER" wrappingWidth="217.5999999999999">
          <font>
-            <Font name="Algerian" size="16.0" />
+            <Font name="Algerian" size="24.0" />
          </font>
          <effect>
             <Blend mode="COLOR_BURN" />

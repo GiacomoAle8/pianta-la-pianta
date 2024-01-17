@@ -28,6 +28,8 @@ public class HelloApplication extends Application {
     public static void changeScene(String fxml) throws IOException {
         FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("PrimaPagina.fxml"));
         scene = new Scene(loader.load());
+
+        //primaryStage.setFullScreen(true);
         primaryStage.setScene(scene);
         primaryStage.show();
     }
