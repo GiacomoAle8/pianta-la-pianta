@@ -9,15 +9,21 @@ public class Giardino {
     private Map<Integer, List<TipoCarta>> stepGiardino;
     private int stepCorrente;
 
-    public Giardino() {
-        // Inizializza gli step del giardino
-        inizializzaStepGiardino();
-        // Inizia dal primo step
+    Giardino() {
+        // Inizializzazione del giardino vuoto
+        this.stepGiardino = new HashMap<>();
         this.stepCorrente = 1;
     }
 
+    public static Giardino creaGiardinoVuoto(){
+        Giardino giardino = new Giardino();
+        giardino.inizializzaStepGiardino();
+        return giardino;
+    }
+
+
+
     private void inizializzaStepGiardino() {
-        stepGiardino = new HashMap<>();
 
         // Primo step
         List<TipoCarta> primoStep = new ArrayList<>();

@@ -19,7 +19,6 @@ public class Giocatore implements Serializable {
     public Giocatore(String username) {
         this.username = username;
         this.giardino = new Giardino();
-        this.partiteGiocate=0;
     }
 
     public void incrementaPartiteGiocate() {
@@ -27,6 +26,7 @@ public class Giocatore implements Serializable {
     }
 
     public void incrementaPartiteVinte() {
+
         partiteVinte++;
     }
 
@@ -44,6 +44,9 @@ public class Giocatore implements Serializable {
     public int getPartiteGiocate() {
         return partiteGiocate;
     }
+
+
+
 
 
     // Altri metodi della classe, se necessario
