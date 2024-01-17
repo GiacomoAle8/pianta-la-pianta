@@ -2,8 +2,8 @@ package com.example.piantalapianta3;
 
 
 
-        import java.util.ArrayList;
-        import java.util.List;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Partita {
     private List<Giocatore> giocatori;
@@ -16,9 +16,6 @@ public class Partita {
         return giocatori;
     }
 
-    public void aggiungiGiocatore(Giocatore giocatore) {
-        giocatori.add(giocatore);
-    }
 
     public boolean verificaVittoria() {
         // Verifica se almeno un giocatore ha vinto
@@ -28,6 +25,11 @@ public class Partita {
             }
         }
         return false;
+    }
+
+    public void resettaPartita(){
+        //Resettare la lista dei giocatori prima di ogni nuova partita
+        giocatori.clear();
     }
 
     public void giocaPartita() {
@@ -41,6 +43,9 @@ public class Partita {
         } else {
             System.out.println("La partita è finita senza vincitori.");
         }
+
+        // Resettare la partita per prepararsi alla prossima
+        resettaPartita();
     }
 }
 

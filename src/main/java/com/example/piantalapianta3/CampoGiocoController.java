@@ -29,7 +29,20 @@ public class CampoGiocoController {
     private int giocatoreCorrente; // Indice del giocatore attivo
     private List<Carta> carteScartate;
 
+public CampoGiocoController() {
+    // Inizializza il mazzo
+    this.mazzo = new Mazzo();
 
+    // Inizializza la lista dei giocatori
+    this.giocatori = new ArrayList<>();
+
+    // Inizializza il giocatore corrente
+    this.giocatoreCorrente = 0;
+
+    // Inizializza la lista delle carte scartate
+    this.carteScartate = new ArrayList<>();
+
+}
 
 
 
