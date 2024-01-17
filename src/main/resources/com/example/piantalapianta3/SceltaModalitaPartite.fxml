@@ -16,7 +16,7 @@
          <font>
             <Font name="Algerian" size="14.0" />
          </font></Button>
-      <Text fill="#0dff00" layoutX="63.0" layoutY="187.0" lineSpacing="1.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="SELEZIONARE LA MODALITà DELLA PARTITA" textAlignment="CENTER" wrappingWidth="474.4000000000001">
+      <Text fill="#0dff00" layoutX="63.0" layoutY="179.0" lineSpacing="1.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="SELEZIONARE LA MODALITà DELLA PARTITA" textAlignment="CENTER" wrappingWidth="474.4000000000001">
          <font>
             <Font name="Algerian" size="36.0" />
          </font>

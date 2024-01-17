@@ -1,0 +1,27 @@
+/* STILE PER I BOTTONI */
+.btn2{
+    display:inline-block;
+    padding:0.5em 1.7em;
+    border:0.25em solid #424242;
+    margin:0.1em 0.2em;
+    border-radius:0.35em;
+    box-sizing: border-box;
+    text-decoration:none;
+    font-family:"arial";
+    font-weight:300;
+    color:#424242;
+    text-align:center;
+    transition: 0.2s;
+    background:transparent;
+    cursor:pointer;
+    font-weight:bold;
+    text-transform: uppercase;
+}
+.btn2:hover{
+    color:#171717;
+    border:0.25em solid #171717;
+    background-color:#EAEAEA;
+}
+.btn2:active, .btn2:focus{
+    background-color:#FFFFFF;
+}
