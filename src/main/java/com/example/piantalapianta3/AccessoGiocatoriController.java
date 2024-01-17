@@ -39,7 +39,7 @@ public class AccessoGiocatoriController {
 
     // Assumendo che tu abbia un'istanza di GestioneGiocatoriController chiamata gestioneGiocatoriController
     private String codiceGenerato = GestioneGiocatoriController.getCodiceGenerato();
-
+    private String codiceGeneratoTorneo = SchermataTorneoController.getCodiceGenerato();
 
 
 
@@ -79,7 +79,7 @@ public class AccessoGiocatoriController {
 
 
             // Verifica se il codice inserito è corretto
-            if (codiceInserito.equals(codiceGenerato)) {
+            if (codiceInserito.equals(codiceGenerato)|| codiceInserito.equals(codiceGeneratoTorneo)) {
                 // Verifica ulteriori condizioni o esegui altre azioni
                 System.out.println("Codice corretto. Proseguire con la logica...");
             } else {

@@ -31,6 +31,8 @@ public class GestioneGiocatoriController implements Initializable {
     @FXML
     private Label labelMaxGiocatori;
 
+    private int maxGiocatoriPerPartita;
+
     private static String codicePartitaGenerato;
     private List<String> listaGiocatori = new ArrayList<>();
 
@@ -40,9 +42,10 @@ public class GestioneGiocatoriController implements Initializable {
     private int maxGiocatori;
 
     public void setMaxGiocatori(int maxGiocatori) {
-        this.maxGiocatori = maxGiocatori;
+        this.maxGiocatoriPerPartita = maxGiocatori;
         labelMaxGiocatori.setText("Max Giocatori: " + maxGiocatori);
     }
+
 
     public void initialize(URL arg0, ResourceBundle arg1) {
         numeroGiocatori.getItems().addAll(1, 2, 3);
@@ -68,7 +71,7 @@ public class GestioneGiocatoriController implements Initializable {
         // Aggiunge i giocatori alla lista solo se c'è spazio disponibile
         int numGiocatori = numeroGiocatori.getValue();
 
-        if (listaGiocatori.size() + numGiocatori <= maxGiocatori) {
+        if (listaGiocatori.size() + numGiocatori <= maxGiocatoriPerPartita) {
             for (int i = 0; i < numGiocatori; i++) {
                 String username = "Giocatore" + (i + 1);  // Puoi personalizzare il formato dell'username
                 listaGiocatori.add(username);
@@ -77,9 +80,11 @@ public class GestioneGiocatoriController implements Initializable {
             // Pulisce il campo username per il prossimo inserimento
             codicePartitaField.clear();
         } else {
-            System.out.println("Hai già aggiunto il numero massimo di giocatori.");
+            System.out.println("Hai già aggiunto il numero massimo di giocatori per questa partita.");
         }
     }
+
+
 
     private String generareCodiceCasuale() {
         // Implementazione del generatore di codici casuale

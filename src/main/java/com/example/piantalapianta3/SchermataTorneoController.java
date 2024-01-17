@@ -24,6 +24,7 @@ import java.util.Random;
 import java.util.ResourceBundle;
 
 public class SchermataTorneoController implements Initializable {
+
     @FXML
     private TextField codicePartitaField;
 
@@ -32,6 +33,8 @@ public class SchermataTorneoController implements Initializable {
 
     @FXML
     private Label labelMaxGiocatori;
+
+    private int maxGiocatoriPerPartita;
 
     private static String codicePartitaGenerato;
     private List<String> listaGiocatori = new ArrayList<>();
@@ -42,9 +45,10 @@ public class SchermataTorneoController implements Initializable {
     private int maxGiocatori;
 
     public void setMaxGiocatori(int maxGiocatori) {
-        this.maxGiocatori = maxGiocatori;
+        this.maxGiocatoriPerPartita = maxGiocatori;
         labelMaxGiocatori.setText("Max Giocatori: " + maxGiocatori);
     }
+
 
     public void initialize(URL arg0, ResourceBundle arg1) {
         numeroGiocatori.getItems().addAll(1, 2, 3, 4, 5, 6, 7, 8, 9);
@@ -70,7 +74,7 @@ public class SchermataTorneoController implements Initializable {
         // Aggiunge i giocatori alla lista solo se c'è spazio disponibile
         int numGiocatori = numeroGiocatori.getValue();
 
-        if (listaGiocatori.size() + numGiocatori <= maxGiocatori) {
+        if (listaGiocatori.size() + numGiocatori <= maxGiocatoriPerPartita) {
             for (int i = 0; i < numGiocatori; i++) {
                 String username = "Giocatore" + (i + 1);  // Puoi personalizzare il formato dell'username
                 listaGiocatori.add(username);
@@ -79,9 +83,11 @@ public class SchermataTorneoController implements Initializable {
             // Pulisce il campo username per il prossimo inserimento
             codicePartitaField.clear();
         } else {
-            System.out.println("Hai già aggiunto il numero massimo di giocatori.");
+            System.out.println("Hai già aggiunto il numero massimo di giocatori per questa partita.");
         }
     }
+
+
 
     private String generareCodiceCasuale() {
         // Implementazione del generatore di codici casuale
@@ -125,4 +131,3 @@ public class SchermataTorneoController implements Initializable {
         stage.show();
     }
 }
-
