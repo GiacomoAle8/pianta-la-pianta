@@ -42,14 +42,16 @@ public class GestioneGiocatoriController implements Initializable {
     private int maxGiocatori;
 
     public void setMaxGiocatori(int maxGiocatori) {
-        this.maxGiocatoriPerPartita = maxGiocatori;
-        labelMaxGiocatori.setText("Max Giocatori: " + maxGiocatori);
+            this.maxGiocatoriPerPartita = maxGiocatori;
+            labelMaxGiocatori.setText("Max Giocatori: " + maxGiocatori);
     }
 
 
     public void initialize(URL arg0, ResourceBundle arg1) {
         numeroGiocatori.getItems().addAll(1, 2, 3);
         numeroGiocatori.setValue(1); // Imposta il valore predefinito
+        // Assicura che il file dei giocatori venga creato all'avvio dell'applicazione
+        //FileGiocatori.creaFile();  //serve solo se utilizzo la classe FileGiocatori
     }
 
     @FXML

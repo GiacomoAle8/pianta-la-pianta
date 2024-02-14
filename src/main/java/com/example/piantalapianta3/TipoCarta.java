@@ -22,4 +22,3 @@ public enum TipoCarta {
         return imagePath;
     }
 }
-

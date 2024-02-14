@@ -1,4 +1,4 @@
-package com.example.piantalapianta3;
+/*package com.example.piantalapianta3;
 
 import java.io.FileWriter;
 import java.io.FileReader;
@@ -14,7 +14,6 @@ public class FileGiocatori {
             // Crea un oggetto FileWriter per scrivere nel file
             FileWriter fileWriter = new FileWriter(PERCORSO_FILE);
 
-
             // Chiudi il FileWriter
             fileWriter.close();
 
@@ -23,4 +22,9 @@ public class FileGiocatori {
             e.printStackTrace();
         }
     }
+
+    public static void incrementaPartiteGiocate(String username) {
+        // Implementazione del metodo
+    }
 }
+*/
