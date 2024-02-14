@@ -13,9 +13,10 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<fx:root maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" stylesheets="@../../../sfondo_campoGioco.css" type="AnchorPane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.CampoGiocoController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="619.0" prefWidth="858.0" stylesheets="@../../../sfondo_campoGioco.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.CampoGiocoController">
    <children>
       <GridPane alignment="CENTER" gridLinesVisible="true" layoutX="14.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="619.0" prefWidth="858.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="-14.0" AnchorPane.topAnchor="0.0">
+         <fx:id>campoGiocoGridPane</fx:id>
          <columnConstraints>
             <ColumnConstraints />
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -77,22 +78,22 @@
                   </ImageView>
                </children>
             </AnchorPane>
-            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="7.0" GridPane.columnIndex="3" GridPane.rowIndex="7">
+            <HBox fx:id="manoGiocatore3HBox" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="7.0" GridPane.columnIndex="3" GridPane.rowIndex="7">
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
                <children>
-                  <ImageView fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="cassaImageView" fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../cassa_carta_finita.png" />
                      </image>
                   </ImageView>
-                  <ImageView fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="carta2ImageView" fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../acqua_carta_finita.png" />
                      </image>
                   </ImageView>
-                  <ImageView fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="palaImageView" fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../pala_carta_finita.png" />
                      </image>
@@ -178,18 +179,18 @@
                <font>
                   <Font size="11.0" />
                </font></Button>
-            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="7.0" GridPane.columnIndex="2" GridPane.rowIndex="7">
+            <HBox fx:id="manoGiocatore2HBox" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="7.0" GridPane.columnIndex="2" GridPane.rowIndex="7">
                <children>
-                  <ImageView fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="semeImageView" fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../seme_carta_finita.png" />
                      </image></ImageView>
-                  <ImageView fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="cesoieImageView" fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../cesoie_carta_finita.png" />
                      </image>
                   </ImageView>
-                  <ImageView fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="carta6ImageView" fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../acqua_carta_finita.png" />
                      </image>
@@ -202,22 +203,22 @@
                   <Insets left="30.0" />
                </padding>
             </HBox>
-            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="7">
+            <HBox fx:id="manoGiocatore1HBox" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="7.0" GridPane.columnIndex="1" GridPane.rowIndex="7">
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
                <children>
-                  <ImageView fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="acquaImageView" fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../acqua_carta_finita.png" />
                      </image>
                   </ImageView>
-                  <ImageView fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="luceImageView" fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../luce2_carta_finita.png" />
                      </image>
                   </ImageView>
-                  <ImageView fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="fertilizzanteImageView" fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../fertilizzante_carta_finita.png" />
                      </image>
@@ -241,8 +242,8 @@
                   <Blend mode="COLOR_BURN" />
                </effect>
             </Text>
-            <Button fx:id="buttonInizia" mnemonicParsing="false" onAction="#handleButtonInizia" text="IniziaPartita" GridPane.columnIndex="4" GridPane.rowIndex="4" />
+            <Button fx:id="handleButtonInizia" mnemonicParsing="false" onAction="#iniziaPartita" text="IniziaPartita" GridPane.columnIndex="4" GridPane.rowIndex="4" />
          </children>
       </GridPane>
    </children>
-</fx:root>
+</AnchorPane>

@@ -1,114 +1,99 @@
+package com.example.piantalapianta3;
 
-
-
-
-
-        package com.example.piantalapianta3;
-
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.lang.reflect.Field;
 
 public class CampoGiocoController {
+    @FXML
+    private GridPane campoGiocoGridPane;
 
     @FXML
-    private Button buttonInizia;
+    private HBox manoGiocatore1HBox;
 
     @FXML
-    private Button buttonPesca;
+    private HBox manoGiocatore2HBox;
 
-    private Mazzo mazzo;
-    private List<Giocatore> giocatori;
-    private int giocatoreCorrente; // Indice del giocatore attivo
-    private List<Carta> carteScartate;
+    @FXML
+    private HBox manoGiocatore3HBox;
+    @FXML
+    private ImageView acquaImageView;
 
-public CampoGiocoController() {
-    // Inizializza il mazzo
-    this.mazzo = new Mazzo();
+    @FXML
+    private ImageView luceImageView;
 
-    // Inizializza la lista dei giocatori
-    this.giocatori = new ArrayList<>();
+    @FXML
+    private ImageView cesoieImageView;
 
-    // Inizializza il giocatore corrente
-    this.giocatoreCorrente = 0;
+    @FXML
+    private ImageView cassaImageView;
 
-    // Inizializza la lista delle carte scartate
-    this.carteScartate = new ArrayList<>();
+    @FXML
+    private ImageView fertilizzanteImageView;
 
-}
+    @FXML
+    private ImageView semeImageView;
 
+    @FXML
+    private ImageView palaImageView;
 
 
     @FXML
-    private void handleButtonInizia(ActionEvent event) {
-        // Mescola il mazzo
-        mazzo.mescolaMazzo();
+    private void initialize() {
+        associaImageViewAlleCarte();
+    }
 
-        // Distribuisci le carte ai giocatori
-        for (Giocatore giocatore : giocatori) {
-            for (int i = 0; i < 5; i++) { // Distribuisci 5 carte a ciascun giocatore (modifica se necessario)
-                Carta carta = mazzo.pesca();
-                if (carta != null) {
-                    giocatore.aggiungiCartaInMano(carta);
+    private void associaImageViewAlleCarte() {
+        Field[] fields = this.getClass().getDeclaredFields();
+        for (Field field : fields) {
+            if (field.getType().equals(ImageView.class)) {
+                String nomeCampo = field.getName();
+                String tipoCarta = nomeCampo.substring(0, nomeCampo.indexOf("ImageView"));
+                TipoCarta carta = TipoCarta.valueOf(tipoCarta.toUpperCase());
+
+                try {
+                    field.setAccessible(true);
+                    ImageView imageView = (ImageView) field.get(this);
+                    String imagePath = carta.getImagePath();
+                    Image image = new Image(imagePath);
+                    imageView.setImage(image);
+                } catch (IllegalAccessException e) {
+                    e.printStackTrace();
                 }
             }
         }
-
-        // Inizia con il primo giocatore
-        giocatoreCorrente = 0;
-
-        // Puoi aggiungere logiche aggiuntive qui, se necessario
-
-        // Avviso di inizio partita
-        showAlert("Inizio partita", "La partita è iniziata!");
     }
-
 
     @FXML
-    private void handleButtonPesca(ActionEvent event) {
-        // Verifica se è il turno del giocatore corrente
-        Giocatore giocatoreAttuale = giocatori.get(giocatoreCorrente);
+    private void iniziaPartita(ActionEvent event) {
+        // Distribuisci le carte ai giocatori
+        distribuisciCarteAiGiocatori();
 
-        // Pesca una carta dal mazzo
-        Carta cartaPescata = mazzo.pesca();
-
-        if (cartaPescata != null) {
-            // Chiedi al giocatore se vuole giocare o scartare la carta
-            showAlert("Pesca", "Il giocatore " + giocatoreAttuale.getUsername() +
-                    " ha pescato la carta " + cartaPescata.getTipo() + ".");
-
-            // Implementa la logica per permettere al giocatore di giocare o scartare la carta
-            // Aggiungi la carta alla lista delle carte scartate se viene scartata
-
-            // Avanza al turno successivo
-            avanzareTurno();
-        } else {
-            showAlert("Mazzo vuoto", "Il mazzo è vuoto. La partita è finita!");
-        }
+        // Aggiungi le carte alle mani dei giocatori
+        aggiungiCarteAlleMani(manoGiocatore1HBox, manoGiocatore2HBox, manoGiocatore3HBox);
     }
 
-    private void avanzareTurno() {
-        // Avanza al turno del giocatore successivo
-        giocatoreCorrente = (giocatoreCorrente + 1) % giocatori.size();
 
-        // Puoi aggiungere ulteriori logiche qui, se necessario
 
-        // Avviso del turno successivo
-        showAlert("Turno successivo", "E' il turno del giocatore " + giocatori.get(giocatoreCorrente).getUsername() + ".");
-    }
 
-    private void showAlert(String title, String content) {
-        Alert alert = new Alert(AlertType.INFORMATION);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(content);
-        alert.showAndWait();
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

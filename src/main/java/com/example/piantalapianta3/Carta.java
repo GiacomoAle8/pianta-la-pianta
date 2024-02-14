@@ -5,9 +5,10 @@ public class Carta {
     private Imprevisto imprevisto;
     public Carta(TipoCarta tipo) {
         this.tipo = tipo;
-        this.imprevisto=creaImprevisto();
+     //   this.imprevisto=creaImprevisto();
 
     }
+    /**
     private Imprevisto creaImprevisto() {
         switch (tipo) {
             case IMPREVISTO1:
@@ -18,7 +19,7 @@ public class Carta {
             default:
                 return null; // Se la carta non è un imprevisto
         }
-    }
+    } */
     public TipoCarta getTipo() {
         return tipo;
     }
@@ -36,6 +37,12 @@ public class Carta {
         // Esegui le azioni specifiche della carta normale
         // Inserisci la TIPOcarta (non l'oggetto Carta) nel giardino del giocatore
         giocatore.getGiardino().inserisciCarta(tipo);
+    }
+
+    public String getUrlImmagine() {
+        String imagePath = tipo.getImagePath();
+        System.out.println("Tipo di carta: " + tipo + ", Percorso immagine: " + imagePath);
+        return imagePath;
     }
 
 

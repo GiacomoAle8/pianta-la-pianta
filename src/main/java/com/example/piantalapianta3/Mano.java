@@ -22,5 +22,9 @@ public class Mano {
         carteInMano.remove(carta);
     }
 
+    public List<Carta> getCarte() {
+        return carteInMano;
+    }
+
     // Altri metodi della classe, se necessario
 }

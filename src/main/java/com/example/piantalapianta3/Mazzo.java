@@ -11,6 +11,7 @@ public class Mazzo {
         carte = new ArrayList<>();
         aggiungiCarte();
         mescolaMazzo();
+        stampaMazzo();
     }
     private void aggiungiCarte() {
         // Aggiungi le carte con le rispettive quantità
@@ -21,8 +22,8 @@ public class Mazzo {
         aggiungiCarte(6, TipoCarta.FERTILIZZANTE);
         aggiungiCarte(6, TipoCarta.SEME);
         aggiungiCarte(6, TipoCarta.PALA);
-        aggiungiCarte(4,TipoCarta.IMPREVISTO1);
-        aggiungiCarte(3,TipoCarta.IMPREVISTO2);
+       // aggiungiCarte(4,TipoCarta.IMPREVISTO1);
+       // aggiungiCarte(3,TipoCarta.IMPREVISTO2);
         // Aggiungi altre carte con le rispettive quantità
         // Aggiungi le carte "Imprevisto" con proprietà specifiche
     }
@@ -45,5 +46,12 @@ public class Mazzo {
             return null; // Restituisci null se il mazzo è vuoto
         }
         return carte.remove(0);
+    }
+    // Metodo per stampare il contenuto del mazzo
+    public void stampaMazzo() {
+        System.out.println("Contenuto del mazzo:");
+        for (Carta carta : carte) {
+            System.out.println(carta.getTipo()+ " - Percorso immagine: " + carta.getUrlImmagine());
+        }
     }
 }

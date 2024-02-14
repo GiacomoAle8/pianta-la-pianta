@@ -14,6 +14,8 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.example.piantalapianta3.HelloApplication.primaryStage;
+
 public class AccessoGiocatoriController {
 
     @FXML
@@ -123,25 +125,23 @@ public class AccessoGiocatoriController {
     }
 
     @FXML
-    private void iniziaPartita(ActionEvent event) {
+    private void iniziaPartita() {
         try {
-            // Carica il file FXML della nuova scena (NuovoFile.fxml)
             FXMLLoader loader = new FXMLLoader(getClass().getResource("campoGioco.fxml"));
             Parent root = loader.load();
 
-            // Ottieni il riferimento al controller della nuova scena, se necessario
-            // Puoi accedervi tramite il loader, ad esempio: NuovoController nuovoController = loader.getController();
+            // Altre operazioni, se necessario, prima di setScene
 
-            // Crea una nuova scena con il nuovo layout e la imposta sulla finestra principale
-            Scene nuovaScena = new Scene(root);
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(nuovaScena);
-            stage.show();
+            // Setta la scena
+            Scene scene = new Scene(root);
+            Stage primaryStage = new Stage();
+            primaryStage.setScene(scene);
+            primaryStage.show();
         } catch (IOException e) {
             e.printStackTrace();
-            // Gestisci eventuali eccezioni durante il caricamento del nuovo file FXML
         }
     }
+
 
     @FXML
     private void TornaIndietro(ActionEvent event) {
