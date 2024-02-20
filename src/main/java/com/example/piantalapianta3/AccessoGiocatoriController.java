@@ -2,8 +2,13 @@ package com.example.piantalapianta3;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
 
 import java.util.*;
 import java.io.*;
@@ -103,4 +108,25 @@ public class AccessoGiocatoriController {
             System.out.println("Errore durante l'aggiornamento delle partite giocate per " + username);
         }
     }
+
+    // Metodo per tornare alla pagina precedente (PrimaPagina.fxml)
+    public void tornaIndietro(ActionEvent event) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("PrimaPagina.fxml"));
+        Parent root = loader.load();
+        Scene scene = new Scene(root);
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    // Metodo per iniziare una nuova partita e passare alla schermata del campo di gioco (Campo_gioco.fxml)
+    public void iniziaPartita(ActionEvent event) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("campoGioco.fxml"));
+        Parent root = loader.load();
+        Scene scene = new Scene(root);
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setScene(scene);
+        stage.show();
+    }
+
 }

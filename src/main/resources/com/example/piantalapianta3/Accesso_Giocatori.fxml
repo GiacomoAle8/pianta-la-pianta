@@ -55,7 +55,7 @@
             <Blend mode="COLOR_BURN" />
          </effect>
       </Text>
-      <Button fx:id="enterButton1" alignment="CENTER" contentDisplay="CENTER" layoutX="398.0" layoutY="359.0" mnemonicParsing="false" onAction="#TornaIndietro" prefHeight="30.0" prefWidth="187.0" text="TORNA INDIETRO" textAlignment="CENTER" textFill="#0c8e19">
+      <Button fx:id="enterButton1" alignment="CENTER" contentDisplay="CENTER" layoutX="398.0" layoutY="359.0" mnemonicParsing="false" onAction="#tornaIndietro" prefHeight="30.0" prefWidth="187.0" text="TORNA INDIETRO" textAlignment="CENTER" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="16.0" />
          </font>

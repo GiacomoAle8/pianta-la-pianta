@@ -121,3 +121,6 @@ querza
 anto
 anto2
 anto23
+thomas:1
+giacomo:1
+lorenzo:1
