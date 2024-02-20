@@ -1,5 +1,6 @@
 package com.example.piantalapianta3;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -73,27 +74,30 @@ public class CampoGiocoController {
         // Distribuisci le carte ai giocatori
         distribuisciCarteAiGiocatori();
 
-        // Aggiungi le carte alle mani dei giocatori
-        aggiungiCarteAlleMani(manoGiocatore1HBox, manoGiocatore2HBox, manoGiocatore3HBox);
+    }
+    private void distribuisciCarteAiGiocatori() {
+        // Assumi che il mazzo sia già stato mescolato
+        // Distribuisci le carte ai giocatori secondo la logica LIFO
+        Mazzo mazzo = new Mazzo();
+        for (int i = 0; i < 2; i++) {
+            Carta cartaPescataGiocatore1 = mazzo.pesca();
+            Carta cartaPescataGiocatore2 = mazzo.pesca();
+            Carta cartaPescataGiocatore3 = mazzo.pesca();
+
+            // Aggiungi le carte pescate alle mani dei giocatori
+            aggiungiCartaAlleMani(manoGiocatore1HBox, cartaPescataGiocatore1);
+            aggiungiCartaAlleMani(manoGiocatore2HBox, cartaPescataGiocatore2);
+            aggiungiCartaAlleMani(manoGiocatore3HBox, cartaPescataGiocatore3);
+        }
+    }
+
+    public ImageView aggiungiCartaAlleMani(HBox manoGiocatore, Carta carta) {
+        ImageView imageView = new ImageView(new Image(carta.getUrlImmagine()));
+        manoGiocatore.getChildren().add(imageView);
+        return imageView;
     }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    public void handleButtonPesca(ActionEvent event) {
+    }
 }
