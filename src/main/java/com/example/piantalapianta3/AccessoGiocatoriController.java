@@ -10,8 +10,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
-import java.util.*;
 import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class AccessoGiocatoriController {
 
@@ -31,7 +32,6 @@ public class AccessoGiocatoriController {
     private Button settareUtentiButton;
 
     private List<String> listaGiocatoriPartita = new ArrayList<>();
-    private int numeroMassimoGiocatori = 3;
     private static final String nomeFile = "giocatori.txt";
 
     private String codiceGenerato = GestioneGiocatoriController.getCodiceGenerato();
@@ -42,8 +42,13 @@ public class AccessoGiocatoriController {
         String username = usernameField.getText();
         String codiceInserito = codiceField.getText();
 
+        if (username.isEmpty()) {
+            System.out.println("Errore: Nome utente non può essere vuoto. Si prega di inserire un nome utente.");
+            return; //se il campo dell'username è vuoto, verrà stampato un messaggio di errore e il flusso del codice verrà interrotto,
+        }          // impedendo all'utente di procedere fino a quando non inserisce un nome utente valido.
+
         if (codiceInserito != null && (codiceInserito.equals(codiceGenerato) || codiceInserito.equals(codiceGeneratoTorneo))) {
-            System.out.println("Codice corretto. Proseguire con la logica...");
+            System.out.println("Codice Partita corretto");
 
             if (!usernameEsistente(username)) {
                 aggiungiUsernameAlFile(username);
@@ -58,6 +63,7 @@ public class AccessoGiocatoriController {
         }
     }
 
+
     private void aggiungiUsernameAlFile(String username) {
         try (PrintWriter writer = new PrintWriter(new FileWriter(nomeFile, true))) {
             writer.println(username + ":1"); // Numero di partite giocate inizializzato a 1
@@ -71,43 +77,55 @@ public class AccessoGiocatoriController {
             String line;
             while ((line = reader.readLine()) != null) {
                 if (line.startsWith(username + ":")) {
-                    return true;
+                    return true; // Restituisce true se l'username è già presente nel file
                 }
             }
         } catch (IOException e) {
             e.printStackTrace();
         }
-        return false;
+        return false; // Restituisce false se l'username non è presente nel file
     }
 
     private void incrementaPartiteGiocate(String username) {
-        try (BufferedReader reader = new BufferedReader(new FileReader(nomeFile));
-             PrintWriter writer = new PrintWriter(new FileWriter(nomeFile + ".tmp"))) {
+        // Lista per tenere traccia delle righe da scrivere nel nuovo file
+        List<String> updatedLines = new ArrayList<>();
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(nomeFile))) {
             String line;
             while ((line = reader.readLine()) != null) {
+                // Divide la riga in username e numero di partite giocate
                 String[] parts = line.split(":");
-                String currentUsername = parts[0];
-                int partiteGiocate = Integer.parseInt(parts[1]);
+                if (parts.length == 2) {
+                    String currentUsername = parts[0];
+                    int partiteGiocate = Integer.parseInt(parts[1]);
 
-                if (currentUsername.equals(username)) {
-                    partiteGiocate++;
-                    writer.println(username + ":" + partiteGiocate);
-                } else {
-                    writer.println(line);
+                    if (currentUsername.equals(username)) {
+                        // Incrementa il numero di partite giocate per l'username corrente
+                        partiteGiocate++;
+                        line = username + ":" + partiteGiocate;
+                    }
                 }
+                updatedLines.add(line);
             }
         } catch (IOException e) {
             e.printStackTrace();
+            return;
         }
 
-        File file = new File(nomeFile + ".tmp");
-        File nuovoFile = new File(nomeFile);
-        if (file.renameTo(nuovoFile)) {
-            System.out.println("Partite giocate aggiornate per " + username);
-        } else {
-            System.out.println("Errore durante l'aggiornamento delle partite giocate per " + username);
+        // Scrivi le righe aggiornate nel file principale
+        try (PrintWriter writer = new PrintWriter(new FileWriter(nomeFile))) {
+            for (String line : updatedLines) {
+                writer.println(line);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+            return;
         }
+
+        //System.out.println("Partite giocate aggiornate per " + username);
     }
+
+
 
     // Metodo per tornare alla pagina precedente (PrimaPagina.fxml)
     public void tornaIndietro(ActionEvent event) throws IOException {

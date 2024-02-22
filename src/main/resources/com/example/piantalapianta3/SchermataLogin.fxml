@@ -33,7 +33,7 @@
             <Font name="Algerian" size="16.0" />
          </font>
       </Button>
-      <Text fill="WHITE" layoutX="14.0" layoutY="192.0" stroke="#0f5b03" strokeType="OUTSIDE" strokeWidth="0.5" text="Inserisci codice partita:">
+      <Text fill="WHITE" layoutX="16.0" layoutY="191.0" stroke="#0f5b03" strokeType="OUTSIDE" strokeWidth="0.5" text="PASSWORD">
          <font>
             <Font name="Algerian" size="16.0" />
          </font>
