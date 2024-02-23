@@ -4,7 +4,11 @@
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.effect.Blend?>
+<?import javafx.scene.effect.InnerShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.paint.Color?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
@@ -33,16 +37,6 @@
             <Font name="Algerian" size="16.0" />
          </font>
       </Button>
-      <Text fill="WHITE" layoutX="16.0" layoutY="191.0" stroke="#0f5b03" strokeType="OUTSIDE" strokeWidth="0.5" text="PASSWORD">
-         <font>
-            <Font name="Algerian" size="16.0" />
-         </font>
-      </Text>
-      <Text fill="WHITE" layoutX="14.0" layoutY="100.0" stroke="#0f5b03" strokeType="OUTSIDE" strokeWidth="0.5" text="Username:">
-         <font>
-            <Font name="Algerian" size="16.0" />
-         </font>
-      </Text>
       <Text fill="#0dff00" layoutX="14.0" layoutY="29.0" stroke="#208912" strokeType="OUTSIDE" text="AMMINISTRATORE" textAlignment="CENTER" wrappingWidth="144.80002822875986">
          <font>
             <Font name="Algerian" size="16.0" />
@@ -54,6 +48,34 @@
       <Text fill="#0dff00" layoutX="262.0" layoutY="132.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="5.5" text="PIANTA LA PIANTA" textAlignment="CENTER" wrappingWidth="272.7378845214844">
          <font>
             <Font name="Algerian" size="64.0" />
+         </font>
+         <effect>
+            <Blend mode="COLOR_BURN" />
+         </effect>
+      </Text>
+      <ImageView fitHeight="76.0" fitWidth="75.0" layoutX="525.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../logo_pianta_finito.png" />
+         </image>
+         <effect>
+            <InnerShadow choke="0.1" height="30.0" radius="14.5" width="30.0">
+               <color>
+                  <Color red="0.3263157904148102" green="0.21295127272605896" blue="0.002417153911665082" />
+               </color>
+            </InnerShadow>
+         </effect>
+      </ImageView>
+      <Text fill="#0dff00" layoutX="14.0" layoutY="100.0" stroke="#208912" strokeType="OUTSIDE" text="username:" textAlignment="CENTER" wrappingWidth="90.40000381469736">
+         <font>
+            <Font name="Algerian" size="16.0" />
+         </font>
+         <effect>
+            <Blend mode="COLOR_BURN" />
+         </effect>
+      </Text>
+      <Text fill="#0dff00" layoutX="14.0" layoutY="190.0" stroke="#208912" strokeType="OUTSIDE" text="password:" textAlignment="CENTER" wrappingWidth="90.40000381469736">
+         <font>
+            <Font name="Algerian" size="16.0" />
          </font>
          <effect>
             <Blend mode="COLOR_BURN" />
