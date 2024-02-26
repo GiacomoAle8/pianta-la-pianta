@@ -8,7 +8,7 @@ thomas:1
 gino:1
 bimbolandia:1
 pischio:1
-1:2
+1:5
 2:2
 3:3
 4:1

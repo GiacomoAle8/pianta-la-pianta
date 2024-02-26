@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.TextField?>
@@ -12,22 +13,22 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" stylesheets="@../../../sfondo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.GestioneGiocatoriController">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.GestioneGiocatoriController">
    <children>
-      <TextField fx:id="codicePartitaField" alignment="CENTER" editable="false" layoutX="206.0" layoutY="128.0" onAction="#generaCodice" prefHeight="30.0" prefWidth="187.0" promptText="CODICE PARTITA">
+      <TextField fx:id="codicePartitaField" alignment="CENTER" editable="false" layoutX="206.0" layoutY="137.0" onAction="#generaCodice" prefHeight="30.0" prefWidth="187.0" promptText="CODICE PARTITA">
          <font>
             <Font name="Algerian" size="16.0" />
          </font></TextField>
-      <Button fx:id="logoutButton" layoutX="506.0" layoutY="355.0" mnemonicParsing="false" onAction="#logOut" text="Logout" textFill="#0c8e19" underline="true">
+      <Button fx:id="logoutButton" layoutX="495.0" layoutY="355.0" mnemonicParsing="false" onAction="#logOut" prefWidth="100.0" text="Logout" textFill="#0c8e19" underline="true">
          <font>
             <Font name="Algerian" size="16.0" />
          </font></Button>
-      <Button fx:id="GeneraCodice" layoutX="230.0" layoutY="90.0" mnemonicParsing="false" onAction="#generaCodice" text="Genera codice" textFill="#0c8e19">
+      <Button fx:id="GeneraCodice" layoutX="221.0" layoutY="89.0" mnemonicParsing="false" onAction="#generaCodice" text="Genera codice" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="16.0" />
          </font></Button>
       <ChoiceBox fx:id="numeroGiocatori" layoutX="224.0" layoutY="210.0" prefWidth="150.0" />
-      <Button layoutX="151.0" layoutY="294.0" mnemonicParsing="false" onAction="#aggiungiAllaPartita" text="Aggiungi giocatori alla Partita" textFill="#0c8e19">
+      <Button layoutX="143.0" layoutY="286.0" mnemonicParsing="false" onAction="#aggiungiAllaPartita" text="Aggiungi giocatori alla Partita" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="16.0" />
          </font></Button>
@@ -59,10 +60,14 @@
             <Blend mode="COLOR_BURN" />
          </effect>
       </Text>
-      <Button layoutX="14.0" layoutY="355.0" mnemonicParsing="false" text="torna indietro" textFill="#0c8e19">
+      <Button layoutX="5.0" layoutY="355.0" mnemonicParsing="false" text="torna indietro" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="16.0" />
          </font>
       </Button>
    </children>
+   <stylesheets>
+      <URL value="@../../../sfondo.css" />
+      <URL value="@../../../button.css" />
+   </stylesheets>
 </AnchorPane>

@@ -1,27 +1,27 @@
-/* STILE PER I BOTTONI */
+/* STILE PER I BOTTONI
 
-.bottone{
-    display:inline-block;
-    padding:0.5em 1.7em;
-    border:0.25em solid #424242;
-    margin:0.1em 0.2em;
-    border-radius:0.35em;
-    box-sizing: border-box;
-    text-decoration:none;
-    font-family:"Algerian";
-    color:#424242;
-    text-align:center;
-    transition: 0.2s;
-    background:transparent;
-    cursor:pointer;
-    font-weight:bold;
-    text-transform: uppercase;
+/* Stile di base per il bottone */
+.button {
+    -fx-background-color: #0c3300; /* Colore di sfondo */
+    -fx-text-fill: #0dff00; /* Colore del testo */
+    -fx-font-size: 16px; /* Dimensione del testo */
+    -fx-font-weight: bold; /* Grassetto */
+    -fx-padding: 8px 16px; /* Spaziatura interna */
+    -fx-border-width: 2px; /* Spessore del bordo */
+    -fx-border-color: #0dff00; /* Colore del bordo */
+    -fx-border-radius: 0px; /* Raggio di arrotondamento degli angoli */
+    -fx-cursor: hand; /* Cambio del cursore quando si passa sopra il bottone */
+    -fx-font-family: "Algerian"; /* Tipo di carattere del testo */
 }
-.bottone:hover{
-    color:#171717;
-    border:0.25em solid #171717;
-    background-color:#EAEAEA;
+
+/* Stile quando il cursore passa sopra il bottone */
+.button:hover {
+    -fx-background-color: #0dff00; /* Cambio di colore di sfondo */
+    -fx-text-fill: #0c3300; /* Colore del testo */
+    -fx-border-color: #0c3300; /* Colore del bordo */
 }
-.bottone:active, .bottone:focus{
-    background-color:#FFFFFF;
+
+/* Stile quando il bottone viene premuto */
+.button:pressed {
+    -fx-background-color: #367C39; /* Cambio di colore di sfondo */
 }

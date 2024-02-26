@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.effect.Blend?>
@@ -11,14 +12,14 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@../../../sfondo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.AccessoGiocatoriController">
+<AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.AccessoGiocatoriController">
    <children>
       <TextField fx:id="usernameField" alignment="CENTER" layoutX="14.0" layoutY="111.0" prefHeight="26.0" prefWidth="211.0" promptText="USERNAME">
          <font>
             <Font name="System Italic" size="12.0" />
          </font>
       </TextField>
-      <Button alignment="CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="334.0" mnemonicParsing="false" onAction="#iniziaPartita" prefHeight="40.0" prefWidth="187.0" stylesheets="@../../../button.css" text="INIZIA PARTITA" textAlignment="CENTER" textFill="#0c8e19">
+      <Button alignment="CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="334.0" mnemonicParsing="false" onAction="#iniziaPartita" prefHeight="40.0" prefWidth="202.0" text="INIZIA PARTITA" textAlignment="CENTER" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="16.0" />
          </font>
@@ -28,7 +29,7 @@
             <Font name="System Italic" size="12.0" />
          </font>
       </TextField>
-      <Button alignment="CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="259.0" mnemonicParsing="false" onAction="#handleVerificaCodiceButtonAction" prefHeight="30.0" prefWidth="187.0" text="Aggiungi giocatore" textAlignment="CENTER" textFill="#0c8e19">
+      <Button alignment="CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="259.0" mnemonicParsing="false" onAction="#handleVerificaCodiceButtonAction" prefHeight="40.0" prefWidth="202.0" text="Aggiungi giocatore" textAlignment="CENTER" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="16.0" />
          </font>
@@ -49,7 +50,7 @@
             <Blend mode="COLOR_BURN" />
          </effect>
       </Text>
-      <Button fx:id="enterButton1" alignment="CENTER" contentDisplay="CENTER" layoutX="398.0" layoutY="359.0" mnemonicParsing="false" onAction="#tornaIndietro" prefHeight="30.0" prefWidth="187.0" text="TORNA INDIETRO" textAlignment="CENTER" textFill="#0c8e19">
+      <Button fx:id="enterButton1" alignment="CENTER" contentDisplay="CENTER" layoutX="392.0" layoutY="354.0" mnemonicParsing="false" onAction="#tornaIndietro" prefHeight="40.0" prefWidth="202.0" text="TORNA INDIETRO" textAlignment="CENTER" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="16.0" />
          </font>
@@ -83,4 +84,8 @@
          </effect>
       </ImageView>
    </children>
+   <stylesheets>
+      <URL value="@../../../sfondo.css" />
+      <URL value="@../../../button.css" />
+   </stylesheets>
 </AnchorPane>
