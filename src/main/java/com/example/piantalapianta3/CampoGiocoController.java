@@ -7,7 +7,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 
-import java.lang.reflect.Field;
+import java.util.HashMap;
+import java.util.Map;
 
 public class CampoGiocoController {
     @FXML
@@ -21,6 +22,7 @@ public class CampoGiocoController {
 
     @FXML
     private HBox manoGiocatore3HBox;
+
     @FXML
     private ImageView acquaImageView;
 
@@ -42,30 +44,42 @@ public class CampoGiocoController {
     @FXML
     private ImageView palaImageView;
 
+    private Map<String, ImageView> tipoCartaToImageView;
+    private Map<String, HBox> coordinateToHBox;
 
     @FXML
     private void initialize() {
-        associaImageViewAlleCarte();
+        tipoCartaToImageView = new HashMap<String, ImageView>();
+        tipoCartaToImageView.put("ACQUA", acquaImageView);
+        tipoCartaToImageView.put("LUCE", luceImageView);
+        tipoCartaToImageView.put("CESOIE", cesoieImageView);
+        tipoCartaToImageView.put("CASSA", cassaImageView);
+        tipoCartaToImageView.put("FERTILIZZANTE", fertilizzanteImageView);
+        tipoCartaToImageView.put("SEME", semeImageView);
+        tipoCartaToImageView.put("PALA", palaImageView);
+
+        // Assicurati che i percorsi delle immagini siano corretti
+        associaImageViewAlleCarte(TipoCarta.ACQUA, "acqua_carta_finita.png");
+        associaImageViewAlleCarte(TipoCarta.LUCE, "luce_carta_finita.png");
+        associaImageViewAlleCarte(TipoCarta.CESOIE, "cesoie_carta_finita.png");
+        associaImageViewAlleCarte(TipoCarta.CASSA, "cassa_carta_finita.png");
+        associaImageViewAlleCarte(TipoCarta.FERTILIZZANTE, "fertilizzante_carta_finita.png");
+        associaImageViewAlleCarte(TipoCarta.SEME, "seme_carta_finita.png");
+        associaImageViewAlleCarte(TipoCarta.PALA, "pala_carta_finita.png");
+
+        coordinateToHBox = new HashMap<>();
+        coordinateToHBox.put("1,6", manoGiocatore1HBox);
+        coordinateToHBox.put("2,6", manoGiocatore2HBox);
+        coordinateToHBox.put("3,6", manoGiocatore3HBox);
     }
 
-    private void associaImageViewAlleCarte() {
-        Field[] fields = this.getClass().getDeclaredFields();
-        for (Field field : fields) {
-            if (field.getType().equals(ImageView.class)) {
-                String nomeCampo = field.getName();
-                String tipoCarta = nomeCampo.substring(0, nomeCampo.indexOf("ImageView"));
-                TipoCarta carta = TipoCarta.valueOf(tipoCarta.toUpperCase());
-
-                try {
-                    field.setAccessible(true);
-                    ImageView imageView = (ImageView) field.get(this);
-                    String imagePath = carta.getImagePath();
-                    Image image = new Image(imagePath);
-                    imageView.setImage(image);
-                } catch (IllegalAccessException e) {
-                    e.printStackTrace();
-                }
-            }
+    private void associaImageViewAlleCarte(TipoCarta tipoCarta, String imagePath) {
+        ImageView imageView = tipoCartaToImageView.get(tipoCarta.toString());
+        if (imageView != null) {
+            Image image = new Image(imagePath);
+            imageView.setImage(image);
+        } else {
+            System.out.println("ImageView non trovata per la carta: " + tipoCarta.toString());
         }
     }
 
@@ -73,8 +87,8 @@ public class CampoGiocoController {
     private void iniziaPartita(ActionEvent event) {
         // Distribuisci le carte ai giocatori
         distribuisciCarteAiGiocatori();
-
     }
+
     private void distribuisciCarteAiGiocatori() {
         // Assumi che il mazzo sia già stato mescolato
         // Distribuisci le carte ai giocatori secondo la logica LIFO
@@ -85,19 +99,31 @@ public class CampoGiocoController {
             Carta cartaPescataGiocatore3 = mazzo.pesca();
 
             // Aggiungi le carte pescate alle mani dei giocatori
-            aggiungiCartaAlleMani(manoGiocatore1HBox, cartaPescataGiocatore1);
-            aggiungiCartaAlleMani(manoGiocatore2HBox, cartaPescataGiocatore2);
-            aggiungiCartaAlleMani(manoGiocatore3HBox, cartaPescataGiocatore3);
+            aggiungiCartaAlleMani("1,6", cartaPescataGiocatore1);
+            aggiungiCartaAlleMani("2,6", cartaPescataGiocatore2);
+            aggiungiCartaAlleMani("3,6", cartaPescataGiocatore3);
         }
     }
 
-    public ImageView aggiungiCartaAlleMani(HBox manoGiocatore, Carta carta) {
-        ImageView imageView = new ImageView(new Image(carta.getUrlImmagine()));
-        manoGiocatore.getChildren().add(imageView);
-        return imageView;
+    private final double IMMAGINE_LARGHEZZA = 50;
+    private final double IMMAGINE_ALTEZZA = 50;
+
+    public ImageView aggiungiCartaAlleMani(String coordinate, Carta carta) {
+        HBox manoGiocatore = coordinateToHBox.get(coordinate);
+        if (manoGiocatore != null) {
+            ImageView imageView = new ImageView();
+            imageView.setFitWidth(IMMAGINE_LARGHEZZA);
+            imageView.setFitHeight(IMMAGINE_ALTEZZA);
+            Image image = new Image(carta.getUrlImmagine());
+            imageView.setImage(image);
+            manoGiocatore.getChildren().add(imageView);
+            return imageView;
+        }
+        return null;
     }
 
-
+    @FXML
     public void handleButtonPesca(ActionEvent event) {
+        // TODO: Implementazione del gestore per il pulsante di Pesca
     }
 }

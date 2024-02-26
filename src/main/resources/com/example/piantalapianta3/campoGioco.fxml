@@ -81,23 +81,6 @@
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
-               <children>
-                  <ImageView fx:id="cassaImageView" fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../cassa_carta_finita.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fx:id="carta2ImageView" fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fx:id="palaImageView" fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../pala_carta_finita.png" />
-                     </image>
-                  </ImageView>
-               </children>
                <padding>
                   <Insets left="54.0" />
                </padding>
@@ -179,22 +162,6 @@
                   <Font size="11.0" />
                </font></Button>
             <HBox fx:id="manoGiocatore2HBox" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="7.0" GridPane.columnIndex="2" GridPane.rowIndex="7">
-               <children>
-                  <ImageView fx:id="semeImageView" fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../seme_carta_finita.png" />
-                     </image></ImageView>
-                  <ImageView fx:id="cesoieImageView" fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../cesoie_carta_finita.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fx:id="carta6ImageView" fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
-                     </image>
-                  </ImageView>
-               </children>
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
@@ -206,23 +173,6 @@
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
-               <children>
-                  <ImageView fx:id="acquaImageView" fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fx:id="luceImageView" fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../luce2_carta_finita.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fx:id="fertilizzanteImageView" fitHeight="67.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../fertilizzante_carta_finita.png" />
-                     </image>
-                  </ImageView>
-               </children>
             </HBox>
             <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="4" GridPane.rowIndex="2">
                <children>
