@@ -1,5 +1,6 @@
 /* STILE PER I BOTTONI */
-.btn2{
+
+.bottone{
     display:inline-block;
     padding:0.5em 1.7em;
     border:0.25em solid #424242;
@@ -7,8 +8,7 @@
     border-radius:0.35em;
     box-sizing: border-box;
     text-decoration:none;
-    font-family:"arial";
-    font-weight:300;
+    font-family:"Algerian";
     color:#424242;
     text-align:center;
     transition: 0.2s;
@@ -17,11 +17,11 @@
     font-weight:bold;
     text-transform: uppercase;
 }
-.btn2:hover{
+.bottone:hover{
     color:#171717;
     border:0.25em solid #171717;
     background-color:#EAEAEA;
 }
-.btn2:active, .btn2:focus{
+.bottone:active, .bottone:focus{
     background-color:#FFFFFF;
 }
