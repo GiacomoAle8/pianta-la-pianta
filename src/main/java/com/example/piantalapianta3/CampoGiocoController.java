@@ -2,17 +2,28 @@ package com.example.piantalapianta3;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
-
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.VBox;
 import java.util.HashMap;
 import java.util.Map;
 
 public class CampoGiocoController {
     @FXML
     private GridPane campoGiocoGridPane;
+
+    @FXML
+    private AnchorPane schermataScelta;
+
+    @FXML
+    private Button buttonGiocare;
+
+    @FXML
+    private Button buttonScartare;
 
     @FXML
     private HBox manoGiocatore1HBox;
@@ -47,8 +58,11 @@ public class CampoGiocoController {
     private Map<String, ImageView> tipoCartaToImageView;
     private Map<String, HBox> coordinateToHBox;
 
+    private Mazzo mazzo;
+
     @FXML
     private void initialize() {
+        mazzo = new Mazzo();
         tipoCartaToImageView = new HashMap<String, ImageView>();
         tipoCartaToImageView.put("ACQUA", acquaImageView);
         tipoCartaToImageView.put("LUCE", luceImageView);
@@ -71,6 +85,8 @@ public class CampoGiocoController {
         coordinateToHBox.put("1,6", manoGiocatore1HBox);
         coordinateToHBox.put("2,6", manoGiocatore2HBox);
         coordinateToHBox.put("3,6", manoGiocatore3HBox);
+        schermataScelta.setVisible(false); // Nascondi la schermata di scelta all'inizio
+
     }
 
     private void associaImageViewAlleCarte(TipoCarta tipoCarta, String imagePath) {
@@ -92,7 +108,6 @@ public class CampoGiocoController {
     private void distribuisciCarteAiGiocatori() {
         // Assumi che il mazzo sia già stato mescolato
         // Distribuisci le carte ai giocatori secondo la logica LIFO
-        Mazzo mazzo = new Mazzo();
         for (int i = 0; i < 2; i++) {
             Carta cartaPescataGiocatore1 = mazzo.pesca();
             Carta cartaPescataGiocatore2 = mazzo.pesca();
@@ -105,8 +120,8 @@ public class CampoGiocoController {
         }
     }
 
-    private final double IMMAGINE_LARGHEZZA = 50;
-    private final double IMMAGINE_ALTEZZA = 50;
+    private final double IMMAGINE_LARGHEZZA = 70;
+    private final double IMMAGINE_ALTEZZA = 60;
 
     public ImageView aggiungiCartaAlleMani(String coordinate, Carta carta) {
         HBox manoGiocatore = coordinateToHBox.get(coordinate);
@@ -122,8 +137,71 @@ public class CampoGiocoController {
         return null;
     }
 
+    private int turnoGiocatore = 1; // Inizia con il primo giocatore
+
+    private void passaAlProssimoTurno() {
+        // Incrementa il turno al prossimo giocatore
+        turnoGiocatore++;
+        if (turnoGiocatore > 3) { // Se abbiamo 3 giocatori, torna al primo dopo il terzo
+            turnoGiocatore= 1;
+        }
+    }
+
+
+
     @FXML
     public void handleButtonPesca(ActionEvent event) {
-        // TODO: Implementazione del gestore per il pulsante di Pesca
+
+        if (turnoGiocatore == 1) {
+            Carta cartaPescata = mazzo.pesca();
+            aggiungiCartaAlleMani("1,6", cartaPescata);
+            turnoGiocatore = 2; // Passiamo al giocatore 2
+        } else if (turnoGiocatore == 2) {
+            Carta cartaPescata = mazzo.pesca();
+            aggiungiCartaAlleMani("2,6", cartaPescata);
+            turnoGiocatore = 3; // Passiamo al giocatore 3
+        } else if (turnoGiocatore == 3) {
+            Carta cartaPescata = mazzo.pesca();
+            aggiungiCartaAlleMani("3,6", cartaPescata);
+            turnoGiocatore = 1; // Ritorniamo al giocatore 1
+        }
+        schermataScelta.setVisible(true);
+    }
+
+        private boolean èTurnoGiocatoreCorrente() {
+            // Verifica se è il turno del giocatore corrente
+            return turnoGiocatore == 1; // Modifica per ogni giocatore se necessario
+        }
+
+        private String getCoordinateGiocatore(int numeroGiocatore) {
+            // Ritorna le coordinate corrispondenti all'HBox del giocatore
+            switch (numeroGiocatore) {
+                case 1:
+                    return "1,6";
+                case 2:
+                    return "2,6";
+                case 3:
+                    return "3,6";
+                default:
+                    return "1,6"; // Ritorna al primo giocatore se non è valido
+            }
+        }
+
+
+    public void handleGiocare(ActionEvent event) {
+        // Logica quando il giocatore sceglie di "Giocare"
+        System.out.println("Giocatore ha scelto di Giocare.");
+        // Esegui le azioni relative al "Giocare"
+        // Nascondi la schermata di scelta
+        schermataScelta.setVisible(false);
+    }
+
+    public void handleScartare(ActionEvent event) {
+        // Logica quando il giocatore sceglie di "Scartare"
+        System.out.println("Giocatore ha scelto di Scartare.");
+        // Esegui le azioni relative allo "Scartare"
+        // Nascondi la schermata di scelta
+        schermataScelta.setVisible(false);
     }
 }
+

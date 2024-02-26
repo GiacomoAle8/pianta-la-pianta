@@ -6,9 +6,9 @@ import java.util.Collections;
 import java.util.List;
 
 public class Mazzo {
-    private List<Carta> carte;
+    private List<Carta> mazzo;
     public Mazzo() {
-        carte = new ArrayList<>();
+        mazzo = new ArrayList<>();
         aggiungiCarte();
         mescolaMazzo();
         stampaMazzo();
@@ -30,27 +30,28 @@ public class Mazzo {
 
     public void aggiungiCarte(int quantita, TipoCarta tipo) {
         for (int i = 0; i < quantita; i++) {
-            carte.add(new Carta(tipo));
+            mazzo.add(new Carta(tipo));
         }
     }
 
     // Metodo per mescolare il mazzo
     public void mescolaMazzo() {
-        Collections.shuffle(carte);
+        Collections.shuffle(mazzo);
     }
 
     // Metodo per pescare una carta dal mazzo
     public Carta pesca() {
-        if (carte.isEmpty()) {
+        if (mazzo.isEmpty()) {
             System.out.println("Il mazzo è vuoto.");
             return null; // Restituisci null se il mazzo è vuoto
         }
-        return carte.remove(0);
+        return mazzo.remove(mazzo.size() - 1); // Preleva l'ultima carta
     }
+
     // Metodo per stampare il contenuto del mazzo
     public void stampaMazzo() {
         System.out.println("Contenuto del mazzo:");
-        for (Carta carta : carte) {
+        for (Carta carta : mazzo) {
             System.out.println(carta.getTipo()+ " - Percorso immagine: " + carta.getUrlImmagine());
         }
     }

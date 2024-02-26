@@ -13,6 +13,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
+<?import javafx.scene.layout.VBox?>
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="619.0" prefWidth="858.0" stylesheets="@../../../sfondo_campoGioco.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.CampoGiocoController">
    <children>
       <GridPane alignment="CENTER" gridLinesVisible="true" layoutX="14.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="619.0" prefWidth="858.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="-14.0" AnchorPane.topAnchor="0.0">
@@ -191,6 +192,16 @@
                   <Blend mode="COLOR_BURN" />
                </effect>
             </Text>
+            <AnchorPane fx:id="schermataScelta" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
+               <children>
+                  <VBox alignment="CENTER" layoutX="281.0" layoutY="182.0" prefHeight="200.0" prefWidth="200.0" spacing="20.0">
+                     <children>
+                        <Button fx:id="buttonGiocare" mnemonicParsing="false" onAction="#handleGiocare" text="Giocare" />
+                        <Button fx:id="buttonScartare" mnemonicParsing="false" onAction="#handleScartare" text="Scartare" />
+                     </children>
+                  </VBox>
+               </children>
+            </AnchorPane>
             <Button fx:id="handleButtonInizia" mnemonicParsing="false" onAction="#iniziaPartita" text="IniziaPartita" GridPane.columnIndex="4" GridPane.rowIndex="4" />
          </children>
       </GridPane>
