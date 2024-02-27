@@ -10,6 +10,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class CampoGiocoController {
@@ -202,6 +203,9 @@ public class CampoGiocoController {
         // Esegui le azioni relative allo "Scartare"
         // Nascondi la schermata di scelta
         schermataScelta.setVisible(false);
+    }
+
+    public void setListaGiocatori(List<String> listaGiocatoriPartita) {
     }
 }
 

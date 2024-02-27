@@ -36,6 +36,8 @@ public class AccessoGiocatoriController {
 
     private static final int MAX_GIOCATORI = 3;
 
+    private boolean partitaInCorso = false;
+
 
     private GestioneGiocatoriController gestioneGiocatoriController;
 
@@ -233,13 +235,37 @@ public class AccessoGiocatoriController {
     }
 
     // Metodo per iniziare una nuova partita e passare alla schermata del campo di gioco (Campo_gioco.fxml)
-    public void iniziaPartita(ActionEvent event) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("campoGioco.fxml"));
-        Parent root = loader.load();
-        Scene scene = new Scene(root);
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.setScene(scene);
-        stage.show();
+    @FXML
+    private void iniziaPartita(ActionEvent event) throws IOException {
+        // Verifica se la partita può iniziare
+        if (!partitaInCorso && listaGiocatoriPartita.size() == MAX_GIOCATORI) {
+            // Avvia la partita solo se ci sono 3 giocatori
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("campoGioco.fxml"));
+            Parent root = loader.load();
+            CampoGiocoController controller = loader.getController();
+            controller.setListaGiocatori(listaGiocatoriPartita); // Passa la lista dei giocatori al controller del campo di gioco
+
+            Scene scene = new Scene(root);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(scene);
+            stage.show();
+            partitaInCorso = true; // Imposta la partita come in corso
+        } else if (partitaInCorso) {
+            System.out.println("C'è già una partita in corso.");
+        } else {
+            System.out.println("La partita non può iniziare finché non ci sono tutti i giocatori.");
+        }
+    }
+    public void setListaGiocatori(List<String> listaGiocatori) {
+        this.listaGiocatoriPartita = listaGiocatori;
+        mostraListaGiocatori();
+    }
+
+    private void mostraListaGiocatori() {
+        System.out.println("Lista giocatori nella partita:");
+        for (String giocatore : listaGiocatoriPartita) {
+            System.out.println("- " + giocatore);
+        }
     }
 
 }
