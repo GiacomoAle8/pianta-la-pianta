@@ -102,6 +102,33 @@ public class GestioneGiocatoriController implements Initializable {
         return codiceCasuale.toString();
     }
 
+    public void handleBtnIndietro(ActionEvent event) {
+        // Recupera la finestra attuale
+        Stage stageAttuale = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+        try {
+            // Carica la schermata precedente
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("SceltaModalitaPartite.fxml"));
+            Parent root = loader.load();
+
+            // Crea una nuova scena
+            Scene scene = new Scene(root);
+
+            // Ottieni la finestra della schermata precedente dal loader
+            Stage stagePrecedente = new Stage();
+            stagePrecedente.setScene(scene);
+
+            // Chiudi la finestra attuale
+            stageAttuale.close();
+
+            // Mostra la finestra della schermata precedente
+            stagePrecedente.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
     @FXML
     private void logOut(ActionEvent event) {
         // Implementa la logica per il logout

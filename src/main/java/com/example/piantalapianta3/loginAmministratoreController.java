@@ -11,6 +11,11 @@ import java.io.IOException;
 import javafx.event.ActionEvent;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+//import javafx.scene.control.Alert;
+//import javafx.scene.control.Alert.AlertType;
+//import javafx.scene.control.Label;
+import javafx.scene.text.Text;
+
 
 public class loginAmministratoreController {
     @FXML
@@ -21,6 +26,12 @@ public class loginAmministratoreController {
 
     @FXML
     private Button enterButton;
+
+    /*@FXML
+    private Label errorLabel;*/
+
+    @FXML
+    private Text errorText;
 
     // Aggiungi qui i metodi e la logica necessari
     @FXML
@@ -36,9 +47,20 @@ public class loginAmministratoreController {
             loadSceltaModalitaPartite();
         } else {
             // Mostra un messaggio di errore o gestisci diversamente l'autenticazione fallita
-            System.out.println("Autenticazione fallita. Inserisci correttamente le credenziali.");
+            //System.out.println("Autenticazione fallita. Inserisci correttamente le credenziali.");
+            //showError("Errore di autenticazione", "Username o password errati. Riprova.");
+            //errorLabel.setText("Username o password errati. Riprova.");
+            errorText.setText("Username o password errati. Riprova.");
         }
     }
+
+   /* private void showError(String title, String message) {
+        Alert alert = new Alert(AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }*/
 
     private boolean authenticate(String username, String password) {
         // Aggiungi qui la tua logica di autenticazione

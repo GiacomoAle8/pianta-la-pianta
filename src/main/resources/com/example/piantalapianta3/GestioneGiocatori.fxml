@@ -60,7 +60,7 @@
             <Blend mode="COLOR_BURN" />
          </effect>
       </Text>
-      <Button layoutX="5.0" layoutY="355.0" mnemonicParsing="false" text="torna indietro" textFill="#0c8e19">
+      <Button layoutX="5.0" layoutY="355.0" mnemonicParsing="false" onAction="#handleBtnIndietro" text="torna indietro" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="16.0" />
          </font>
