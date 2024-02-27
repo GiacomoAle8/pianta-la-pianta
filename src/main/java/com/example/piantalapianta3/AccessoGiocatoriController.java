@@ -34,8 +34,103 @@ public class AccessoGiocatoriController {
     private List<String> listaGiocatoriPartita = new ArrayList<>();
     private static final String nomeFile = "giocatori.txt";
 
+    private static final int MAX_GIOCATORI = 3;
+
+
+    private GestioneGiocatoriController gestioneGiocatoriController;
+
     private String codiceGenerato = GestioneGiocatoriController.getCodiceGenerato();
     private String codiceGeneratoTorneo = SchermataTorneoController.getCodiceGenerato();
+
+    // Metodo per inizializzare il controller
+    public void initialize() {
+        gestioneGiocatoriController = new GestioneGiocatoriController();
+    }
+
+    @FXML
+    private void aggiungiGiocatore() {
+        int numGiocatoriAggiunti = listaGiocatoriPartita.size();
+
+        if (numGiocatoriAggiunti >= MAX_GIOCATORI) {
+            System.out.println("Errore: Numero massimo di giocatori superato.");
+            return;
+        }
+
+        String username = usernameField.getText().trim();
+
+        if (username.isEmpty()) {
+            System.out.println("Inserire un username valido.");
+            return;
+        }
+
+        // Verifica se l'username è già presente nel file
+        boolean usernamePresente = false;
+        String palmares = "";
+        try (BufferedReader reader = new BufferedReader(new FileReader(nomeFile))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                if (line.startsWith(username + ":")) {
+                    usernamePresente = true;
+                    palmares = line.substring(username.length() + 1); // Ottieni il palmares dall'indice successivo
+                    break;
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        if (!usernamePresente) {
+            // Nuovo username, aggiungi con palmares iniziale
+            listaGiocatoriPartita.add(username);
+            aggiungiUsernameAlFile(username + ":0,0,0,0"); // Palmares iniziale: 0 partite giocate, 0 vinte, 0 tornei giocati, 0 vinti
+            System.out.println("Nuovo utente aggiunto alla lista partita: " + username);
+        } else {
+            // Username già presente, aggiorna il palmares
+            int partiteGiocate = Integer.parseInt(palmares.split(",")[0]);
+            int partiteVinte = Integer.parseInt(palmares.split(",")[1]);
+            int torneiGiocati = Integer.parseInt(palmares.split(",")[2]);
+            int torneiVinti = Integer.parseInt(palmares.split(",")[3]);
+
+            // Aggiorna i risultati
+            partiteGiocate++;
+            // Aggiungi la logica per aggiornare anche partiteVinte, torneiGiocati, torneiVinti se necessario
+
+            String nuovoPalmares = partiteGiocate + "," + partiteVinte + "," + torneiGiocati + "," + torneiVinti;
+            aggiornaPalmares(username, nuovoPalmares);
+            System.out.println("Utente già presente. Palmares aggiornato per: " + username);
+        }
+
+        usernameField.clear();
+    }
+
+    // Metodi per aggiungere al file, verificare l'esistenza dell'username, ecc., come prima
+
+    // Metodo per aggiornare il palmares dell'username nel file
+    private void aggiornaPalmares(String username, String nuovoPalmares) {
+        List<String> updatedLines = new ArrayList<>();
+        try (BufferedReader reader = new BufferedReader(new FileReader(nomeFile))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                if (line.startsWith(username + ":")) {
+                    line = username + ":" + nuovoPalmares;
+                }
+                updatedLines.add(line);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+            return;
+        }
+
+        try (PrintWriter writer = new PrintWriter(new FileWriter(nomeFile))) {
+            for (String line : updatedLines) {
+                writer.println(line);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+            return;
+        }
+    }
+
 
     @FXML
     private void handleVerificaCodiceButtonAction(ActionEvent event) {

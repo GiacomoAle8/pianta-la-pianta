@@ -31,20 +31,16 @@ public class GestioneGiocatoriController implements Initializable {
     @FXML
     private Label labelMaxGiocatori;
 
-    private int maxGiocatoriPerPartita;
-
     private static String codicePartitaGenerato;
-    private List<String> listaGiocatori = new ArrayList<>();
+    private List<String> listaGiocatoriPartita = new ArrayList<>();
 
     // Utilizziamo un Singleton per condividere il codice
     private SharedData sharedData = SharedData.getInstance();
 
-    private int maxGiocatori;
+    public static final int MAX_GIOCATORI = 3;
 
-    public void setMaxGiocatori(int maxGiocatori) {
-            this.maxGiocatoriPerPartita = maxGiocatori;
-            labelMaxGiocatori.setText("Max Giocatori: " + maxGiocatori);
-    }
+    public static final int maxTorneoGiocatori = 9;
+
 
 
     public void initialize(URL arg0, ResourceBundle arg1) {
@@ -63,31 +59,6 @@ public class GestioneGiocatoriController implements Initializable {
         // Imposta il codice generato nel TextField
         codicePartitaField.setText(codicePartitaGenerato);
     }
-
-    public static String getCodiceGenerato() {
-        return codicePartitaGenerato;
-    }
-
-    @FXML
-    private void aggiungiAllaPartita() {
-        // Aggiunge i giocatori alla lista solo se c'è spazio disponibile
-        int numGiocatori = numeroGiocatori.getValue();
-
-        if (listaGiocatori.size() + numGiocatori <= maxGiocatoriPerPartita) {
-            for (int i = 0; i < numGiocatori; i++) {
-                String username = "Giocatore" + (i + 1);  // Puoi personalizzare il formato dell'username
-                listaGiocatori.add(username);
-                System.out.println("Giocatore aggiunto: " + username);
-            }
-            // Pulisce il campo username per il prossimo inserimento
-            codicePartitaField.clear();
-        } else {
-            System.out.println("Hai già aggiunto il numero massimo di giocatori per questa partita.");
-        }
-    }
-
-
-
     private String generareCodiceCasuale() {
         // Implementazione del generatore di codici casuale
         int lunghezzaCodice = 6;
@@ -129,6 +100,46 @@ public class GestioneGiocatoriController implements Initializable {
     }
 
 
+    public static String getCodiceGenerato() {
+        return codicePartitaGenerato;
+    }
+
+   @FXML
+    private void aggiungiAllaPartita() {
+        int numGiocatori = numeroGiocatori.getValue();
+
+        if (numGiocatori <= 0 || numGiocatori > MAX_GIOCATORI) {
+            System.out.println("Seleziona un numero valido di giocatori (da 1 a 3).");
+            return;
+        }
+
+        // Calcola quanti posti sono disponibili per giocatori umani
+        int postiDisponibili = MAX_GIOCATORI - listaGiocatoriPartita.size();
+
+        if (numGiocatori > postiDisponibili) {
+            System.out.println("Hai già aggiunto il numero massimo di giocatori per questa partita.");
+            return;
+        }
+
+        // Aggiungi giocatori umani
+        for (int i = 0; i < numGiocatori; i++) {
+            String username = "Giocatore" + (listaGiocatoriPartita.size() + 1);  // Username sequenziale
+            listaGiocatoriPartita.add(username);
+            System.out.println("Giocatore aggiunto: " + username);
+        }
+
+        // Se ci sono ancora posti disponibili e il numero selezionato è maggiore del numero di giocatori umani,
+        // aggiungi i bot fino al numero desiderato
+        int numBotDaAggiungere = MAX_GIOCATORI - listaGiocatoriPartita.size();
+        for (int i = 0; i < numBotDaAggiungere; i++) {
+            String username = "Bot" + (listaGiocatoriPartita.size() + 1);  // Username sequenziale per i bot
+            listaGiocatoriPartita.add(username);
+            System.out.println("Bot aggiunto: " + username);
+        }
+
+        codicePartitaField.clear();
+    }
+
     @FXML
     private void logOut(ActionEvent event) {
         // Implementa la logica per il logout
@@ -155,5 +166,10 @@ public class GestioneGiocatoriController implements Initializable {
         Scene scene = new Scene(root);
         stage.setScene(scene);
         stage.show();
+    }
+
+    public void setMaxGiocatori(int maxGiocatori) {
+        maxGiocatori = maxGiocatori;
+        labelMaxGiocatori.setText("Max Giocatori: " + maxGiocatori);
     }
 }

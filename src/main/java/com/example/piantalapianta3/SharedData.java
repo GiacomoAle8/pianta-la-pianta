@@ -44,7 +44,7 @@ public class SharedData {
     }
 
     private void salvaGiocatoriSuFile() {
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("giocatori.dat"))) {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("giocatori.txt"))) {
             oos.writeObject(giocatori);
         } catch (IOException e) {
             e.printStackTrace();
@@ -52,7 +52,7 @@ public class SharedData {
     }
 
     private void caricaGiocatoriDaFile() {
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("giocatori.dat"))) {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("giocatori.txt"))) {
             giocatori = (Map<String, Giocatore>) ois.readObject();
         } catch (FileNotFoundException e) {
             System.out.println("File dei giocatori non trovato. Verrà creato un nuovo file.");
