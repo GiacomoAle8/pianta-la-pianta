@@ -7,8 +7,10 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import org.controlsfx.control.action.Action;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -18,6 +20,9 @@ public class AccessoGiocatoriController {
 
     @FXML
     private TextField usernameField;
+
+    @FXML
+    private Label errorLabel;
 
     @FXML
     private TextField codiceField;
@@ -49,12 +54,19 @@ public class AccessoGiocatoriController {
         gestioneGiocatoriController = new GestioneGiocatoriController();
     }
 
-    @FXML
-    private void aggiungiGiocatore() {
-        int numGiocatoriAggiunti = listaGiocatoriPartita.size();
 
-        if (numGiocatoriAggiunti >= MAX_GIOCATORI) {
-            System.out.println("Errore: Numero massimo di giocatori superato.");
+    @FXML
+      public void aggiungiGiocatore() {
+        int numGiocatoriUmani = (int) listaGiocatoriPartita.stream().filter(username -> !username.startsWith("Bot")).count();
+        int numGiocatoriTotali = listaGiocatoriPartita.size();
+
+        if (numGiocatoriTotali >= MAX_GIOCATORI) {
+            System.out.println("Errore: Numero massimo di giocatori (" + MAX_GIOCATORI + ") raggiunto.");
+            return;
+        }
+
+        if (numGiocatoriUmani >= MAX_GIOCATORI - 1) {
+            System.out.println("Errore: Numero massimo di giocatori umani (" + (MAX_GIOCATORI - 1) + ") raggiunto.");
             return;
         }
 
@@ -88,10 +100,21 @@ public class AccessoGiocatoriController {
             System.out.println("Nuovo utente aggiunto alla lista partita: " + username);
         } else {
             // Username già presente, aggiorna il palmares
-            int partiteGiocate = Integer.parseInt(palmares.split(",")[0]);
-            int partiteVinte = Integer.parseInt(palmares.split(",")[1]);
-            int torneiGiocati = Integer.parseInt(palmares.split(",")[2]);
-            int torneiVinti = Integer.parseInt(palmares.split(",")[3]);
+            int partiteGiocate = 0;
+            int partiteVinte = 0;
+            int torneiGiocati = 0;
+            int torneiVinti = 0;
+
+            // Verifica e imposta i valori del palmares
+            if (palmares.matches("\\d+,\\d+,\\d+,\\d+")) {
+                String[] palmaresArray = palmares.split(",");
+                partiteGiocate = Integer.parseInt(palmaresArray[0]);
+                partiteVinte = Integer.parseInt(palmaresArray[1]);
+                torneiGiocati = Integer.parseInt(palmaresArray[2]);
+                torneiVinti = Integer.parseInt(palmaresArray[3]);
+            } else {
+                System.out.println("Errore nel formato del palmares per l'utente: " + username);
+            }
 
             // Aggiorna i risultati
             partiteGiocate++;
@@ -102,8 +125,23 @@ public class AccessoGiocatoriController {
             System.out.println("Utente già presente. Palmares aggiornato per: " + username);
         }
 
+        // Aggiungi i bot se necessario
+        int postiDisponibili = MAX_GIOCATORI - listaGiocatoriPartita.size();
+        int numBotDaAggiungere = Math.min(MAX_GIOCATORI - numGiocatoriTotali, postiDisponibili);
+        for (int i = 0; i < numBotDaAggiungere; i++) {
+            String botUsername = "Bot" + (listaGiocatoriPartita.size() + 1); // Username sequenziale per i bot
+            listaGiocatoriPartita.add(botUsername);
+            aggiungiUsernameAlFile(botUsername + ":0,0,0,0"); // Aggiungi bot al file con palmares iniziale
+            System.out.println("Bot aggiunto: " + botUsername);
+        }
+
         usernameField.clear();
     }
+
+
+
+
+
 
     // Metodi per aggiungere al file, verificare l'esistenza dell'username, ecc., come prima
 
@@ -235,27 +273,33 @@ public class AccessoGiocatoriController {
     }
 
     // Metodo per iniziare una nuova partita e passare alla schermata del campo di gioco (Campo_gioco.fxml)
-    @FXML
-    private void iniziaPartita(ActionEvent event) throws IOException {
-        // Verifica se la partita può iniziare
-        if (!partitaInCorso && listaGiocatoriPartita.size() == MAX_GIOCATORI) {
-            // Avvia la partita solo se ci sono 3 giocatori
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("campoGioco.fxml"));
-            Parent root = loader.load();
-            CampoGiocoController controller = loader.getController();
-            controller.setListaGiocatori(listaGiocatoriPartita); // Passa la lista dei giocatori al controller del campo di gioco
 
-            Scene scene = new Scene(root);
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(scene);
+    public void iniziaPartita(ActionEvent event) throws IOException {
+        if (listaGiocatoriPartita.isEmpty()) {
+            errorLabel.setText("Errore: Nessun giocatore presente nella partita.");
+            return;
+        }
+
+        int numGiocatoriUmani = (int) listaGiocatoriPartita.stream().filter(username -> !username.startsWith("Bot")).count();
+        int numBot = listaGiocatoriPartita.size() - numGiocatoriUmani;
+
+        if (numGiocatoriUmani + numBot >= 3) {
+            Node source = (Node) event.getSource();
+            Stage stage = (Stage) source.getScene().getWindow();
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("CampoGioco.fxml"));
+            Parent root = loader.load();
+
+            CampoGiocoController controller = loader.getController();
+            controller.setListaGiocatori(listaGiocatoriPartita);
+
+            stage.setScene(new Scene(root));
             stage.show();
-            partitaInCorso = true; // Imposta la partita come in corso
-        } else if (partitaInCorso) {
-            System.out.println("C'è già una partita in corso.");
         } else {
-            System.out.println("La partita non può iniziare finché non ci sono tutti i giocatori.");
+            errorLabel.setText("Errore: Per iniziare la partita servono almeno 3 giocatori.");
         }
     }
+
     public void setListaGiocatori(List<String> listaGiocatori) {
         this.listaGiocatoriPartita = listaGiocatori;
         mostraListaGiocatori();

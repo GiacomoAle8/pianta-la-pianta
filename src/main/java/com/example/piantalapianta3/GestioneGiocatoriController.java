@@ -49,6 +49,9 @@ public class GestioneGiocatoriController implements Initializable {
         // Assicura che il file dei giocatori venga creato all'avvio dell'applicazione
         //FileGiocatori.creaFile();  //serve solo se utilizzo la classe FileGiocatori
     }
+    public GestioneGiocatoriController() {
+        this.listaGiocatoriPartita = new ArrayList<>();
+    }
 
     @FXML
     private void generaCodice() {
