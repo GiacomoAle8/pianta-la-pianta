@@ -61,6 +61,11 @@ public class CampoGiocoController {
 
     private Mazzo mazzo;
 
+    private final double IMMAGINE_LARGHEZZA = 70;
+    private final double IMMAGINE_ALTEZZA = 60;
+
+    private ImageView cartaSelezionata;
+
     @FXML
     private void initialize() {
         mazzo = new Mazzo();
@@ -88,7 +93,37 @@ public class CampoGiocoController {
         coordinateToHBox.put("3,6", manoGiocatore3HBox);
         schermataScelta.setVisible(false); // Nascondi la schermata di scelta all'inizio
 
+        // Aggiungi il gestore dell'evento click per ogni carta
+        for (ImageView imageView : tipoCartaToImageView.values()) {
+            if (imageView != null) {
+                imageView.setOnMouseClicked(event -> selezionaCarta(imageView));
+                imageView.setOnMouseExited(event -> riduciCarta(imageView));
+            }
+        }
     }
+
+    private void selezionaCarta(ImageView carta) {
+        if (cartaSelezionata != null) {
+            cartaSelezionata.setStyle(""); // Rimuovi lo stile dalla carta precedentemente selezionata
+            riduciCarta(cartaSelezionata);
+        }
+
+        cartaSelezionata = carta;
+        cartaSelezionata.setStyle("-fx-border-color: purple; -fx-border-width: 2px;"); // Applica lo stile alla carta selezionata
+        ingrandisciCarta(carta);
+    }
+
+    private void ingrandisciCarta(ImageView carta) {
+        carta.setFitWidth(IMMAGINE_LARGHEZZA * 1.2);
+        carta.setFitHeight(IMMAGINE_ALTEZZA * 1.2);
+    }
+
+    private void riduciCarta(ImageView carta) {
+        carta.setFitWidth(IMMAGINE_LARGHEZZA);
+        carta.setFitHeight(IMMAGINE_ALTEZZA);
+    }
+
+
 
     private void associaImageViewAlleCarte(TipoCarta tipoCarta, String imagePath) {
         ImageView imageView = tipoCartaToImageView.get(tipoCarta.toString());
@@ -121,8 +156,8 @@ public class CampoGiocoController {
         }
     }
 
-    private final double IMMAGINE_LARGHEZZA = 70;
-    private final double IMMAGINE_ALTEZZA = 60;
+//private final double IMMAGINE_LARGHEZZA = 70;
+ //   private final double IMMAGINE_ALTEZZA = 60;
 
     public ImageView aggiungiCartaAlleMani(String coordinate, Carta carta) {
         HBox manoGiocatore = coordinateToHBox.get(coordinate);
@@ -132,11 +167,37 @@ public class CampoGiocoController {
             imageView.setFitHeight(IMMAGINE_ALTEZZA);
             Image image = new Image(carta.getUrlImmagine());
             imageView.setImage(image);
+
+            // Aggiungi un evento di click per selezionare la carta
+            imageView.setOnMouseClicked(event -> {
+                if (cartaSelezionata == null) {
+                    cartaSelezionata = imageView;
+                    imageView.setStyle("-fx-border-color: blue; -fx-border-width: 2px;");
+                } else {
+                    cartaSelezionata.setStyle("");
+                    cartaSelezionata = imageView;
+                    cartaSelezionata.setStyle("-fx-border-color: blue; -fx-border-width: 2px;");
+                }
+            });
+
+            // Aggiungi eventi onMouseEntered e onMouseExited per ingrandire le carte (rimangono inalterate)
+            imageView.setOnMouseEntered(event -> {
+                imageView.setFitWidth(IMMAGINE_LARGHEZZA * 1.2);
+                imageView.setFitHeight(IMMAGINE_ALTEZZA * 1.2);
+            });
+            imageView.setOnMouseExited(event -> {
+                imageView.setFitWidth(IMMAGINE_LARGHEZZA);
+                imageView.setFitHeight(IMMAGINE_ALTEZZA);
+            });
+
             manoGiocatore.getChildren().add(imageView);
             return imageView;
         }
         return null;
     }
+
+
+
 
     private int turnoGiocatore = 1; // Inizia con il primo giocatore
 
