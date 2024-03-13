@@ -165,7 +165,7 @@ public class CampoGiocoController {
             ImageView imageView = new ImageView();
             imageView.setFitWidth(IMMAGINE_LARGHEZZA);
             imageView.setFitHeight(IMMAGINE_ALTEZZA);
-            Image image = new Image(carta.getUrlImmagine());
+            Image image = new Image(imageView.getImage());
             imageView.setImage(image);
 
             // Aggiungi un evento di click per selezionare la carta

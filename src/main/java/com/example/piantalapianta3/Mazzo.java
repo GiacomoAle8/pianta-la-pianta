@@ -8,10 +8,16 @@ import java.util.List;
 public class Mazzo {
     private List<Carta> mazzo;
     public Mazzo() {
-        mazzo = new ArrayList<>();
-        aggiungiCarte();
+        mazzo = new LinkedList<Carta>();
+        aggiungiCarte(14,"ACQUA");
+        aggiungiCarte(10,"LUCE");
+        aggiungiCarte(5,"CESOIE");
+        aggiungiCarte(6,"FERTILIZZANTE");
+        aggiungiCarte(6,"SEME");
+        aggiungiCarte(6,"CARTA");
+        aggiungiCarte(6,"PALA");
+        aggiungiCarte(5,"JOLLY");
         mescolaMazzo();
-        stampaMazzo();
     }
     private void aggiungiCarte() {
         // Aggiungi le carte con le rispettive quantità
@@ -49,10 +55,10 @@ public class Mazzo {
     }
 
     // Metodo per stampare il contenuto del mazzo
-    public void stampaMazzo() {
+   /* public void stampaMazzo() {
         System.out.println("Contenuto del mazzo:");
         for (Carta carta : mazzo) {
             System.out.println(carta.getTipo()+ " - Percorso immagine: " + carta.getUrlImmagine());
         }
-    }
+    } */
 }

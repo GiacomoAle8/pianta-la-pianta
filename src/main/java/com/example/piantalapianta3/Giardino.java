@@ -1,5 +1,7 @@
 package com.example.piantalapianta3;
 
+import com.example.piantalapianta3.TipoCarta;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -9,47 +11,37 @@ public class Giardino {
     private Map<Integer, List<TipoCarta>> stepGiardino;
     private int stepCorrente;
 
+    private static final int Numero_Step = 4;
+
     Giardino() {
         // Inizializzazione del giardino vuoto
         this.stepGiardino = new HashMap<>();
         this.stepCorrente = 1;
+        inizializzaStepGiardino();
     }
 
-    public static Giardino creaGiardinoVuoto(){
-        Giardino giardino = new Giardino();
-        giardino.inizializzaStepGiardino();
-        return giardino;
+    public Giardino creaGiardinoVuoto() {
+        return new Giardino();
     }
-
-
 
     private void inizializzaStepGiardino() {
+        for (int i = 1; i <= Numero_Step; i++) {
+            stepGiardino.put(i, new ArrayList<>());
+        }
 
-        // Primo step
-        List<TipoCarta> primoStep = new ArrayList<>();
-        primoStep.add(TipoCarta.PALA);
-        primoStep.add(TipoCarta.SEME);
-        primoStep.add(TipoCarta.ACQUA);
-        stepGiardino.put(1, primoStep);
+        stepGiardino.get(1).add(TipoCarta.PALA);
+        stepGiardino.get(1).add(TipoCarta.SEME);
+        stepGiardino.get(1).add(TipoCarta.ACQUA);
 
-        // Secondo step
-        List<TipoCarta> secondoStep = new ArrayList<>();
-        secondoStep.add(TipoCarta.LUCE);
-        secondoStep.add(TipoCarta.ACQUA);
-        stepGiardino.put(2, secondoStep);
+        stepGiardino.get(2).add(TipoCarta.LUCE);
+        stepGiardino.get(2).add(TipoCarta.ACQUA);
 
-        // Terzo step
-        List<TipoCarta> terzoStep = new ArrayList<>();
-        terzoStep.add(TipoCarta.FERTILIZZANTE);
-        terzoStep.add(TipoCarta.LUCE);
-        terzoStep.add(TipoCarta.ACQUA);
-        stepGiardino.put(3, terzoStep);
+        stepGiardino.get(3).add(TipoCarta.FERTILIZZANTE);
+        stepGiardino.get(3).add(TipoCarta.LUCE);
+        stepGiardino.get(3).add(TipoCarta.ACQUA);
 
-        // Quarto step
-        List<TipoCarta> quartoStep = new ArrayList<>();
-        quartoStep.add(TipoCarta.CASSA);
-        quartoStep.add(TipoCarta.CESOIE);
-        stepGiardino.put(4, quartoStep);
+        stepGiardino.get(4).add(TipoCarta.CASSA);
+        stepGiardino.get(4).add(TipoCarta.CESOIE);
     }
 
     public boolean inserisciCarta(TipoCarta carta) {
@@ -61,7 +53,7 @@ public class Giardino {
 
             // Se tutte le carte dello step corrente sono state inserite, passa allo step successivo
             if (cartePerLoStepCorrente.isEmpty()) {
-                stepCorrente++;
+                passaAlloStepSuccessivo();
             }
 
             // Restituisci true indicando che la carta è stata inserita con successo
@@ -69,6 +61,12 @@ public class Giardino {
         } else {
             // Restituisci false se la carta non è nel giardino o se non è l'ordine corretto
             return false;
+        }
+    }
+
+    private void passaAlloStepSuccessivo() {
+        if (stepCorrente < Numero_Step) {
+            stepCorrente++;
         }
     }
 

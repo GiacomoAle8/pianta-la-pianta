@@ -1,24 +1,24 @@
 package com.example.piantalapianta3;
 
-public enum TipoCarta {
-    PALA("pala_carta_finita.png"),
-    SEME("seme_carta_finita.png"),
-    ACQUA("acqua_carta_finita.png"),
-    LUCE("luce_carta_finita.png"),
-    FERTILIZZANTE("fertilizzante_carta_finita.png"),
-    CASSA("cassa_carta_finita.png"),
-    CESOIE("cesoie_carta_finita.png");
-    /**
-     IMPREVISTO1("/path/to/cesoie_carta_finita.png"),//solo perche se non metto niente mi da errore per adesso
-     IMPREVISTO2("/path/to/cesoie_carta_finita.png");
-     **/
-    private final String imagePath;
+ import javafx.scene.image.Image;
 
-    TipoCarta(String imagePath) {
-        this.imagePath = imagePath;
+public enum TipoCarta {
+    PALA(new Image("pala_carta_finita.png")),
+    SEME(new Image("seme_carta_finita.png")),
+    ACQUA(new Image("acqua_carta_finita.png")),
+    LUCE(new Image("luce_carta_finita.png")),
+    FERTILIZZANTE(new Image("fertilizzante_carta_finita.png")),
+    CASSA(new Image("cassa_carta_finita.png")),
+    CESOIE(new Image("cesoie_carta_finita.png"));
+
+    private final Image image;
+
+    TipoCarta(Image image) {
+        this.image = image;
     }
 
-    public String getImagePath() {
-        return imagePath;
+    public Image getImage() {
+        return image;
     }
 }
+
