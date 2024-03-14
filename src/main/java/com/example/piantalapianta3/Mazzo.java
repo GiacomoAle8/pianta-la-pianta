@@ -25,6 +25,7 @@ public class Mazzo {
             mazzo.add(new Carta(tipo));
         }
     }
+    //kkkk
 
     // Metodo per mescolare il mazzo
     public void mescolaMazzo() {
