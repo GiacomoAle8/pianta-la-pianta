@@ -12,6 +12,7 @@ import javafx.scene.layout.VBox;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import javafx.scene.Node;
 
 public class CampoGiocoController {
     @FXML
@@ -67,6 +68,9 @@ public class CampoGiocoController {
     private ImageView cartaSelezionata;
 
     @FXML
+    private GridPane gridPane;
+
+    @FXML
     private void initialize() {
         mazzo = new Mazzo();
         tipoCartaToImageView = new HashMap<String, ImageView>();
@@ -77,6 +81,7 @@ public class CampoGiocoController {
         tipoCartaToImageView.put("FERTILIZZANTE", fertilizzanteImageView);
         tipoCartaToImageView.put("SEME", semeImageView);
         tipoCartaToImageView.put("PALA", palaImageView);
+        rendiCarteInvisibili();
 
         // Assicurati che i percorsi delle immagini siano corretti
         associaImageViewAlleCarte(TipoCarta.ACQUA, "acqua_carta_finita.png");
@@ -98,6 +103,17 @@ public class CampoGiocoController {
             if (imageView != null) {
                 imageView.setOnMouseClicked(event -> selezionaCarta(imageView));
                 imageView.setOnMouseExited(event -> riduciCarta(imageView));
+            }
+        }
+    }
+    private void rendiCarteInvisibili() {
+        for (Node nodo : gridPane.getChildren()) {
+            if (nodo instanceof ImageView) {
+                int riga = GridPane.getRowIndex(nodo);
+                if (riga > 1) {
+                    ImageView imageView = (ImageView) nodo;
+                    imageView.setOpacity(0.1); // Imposta un'opacità per le carte dalla riga 2 in poi
+                }
             }
         }
     }
@@ -165,8 +181,8 @@ public class CampoGiocoController {
             ImageView imageView = new ImageView();
             imageView.setFitWidth(IMMAGINE_LARGHEZZA);
             imageView.setFitHeight(IMMAGINE_ALTEZZA);
-            Image image = new Image(imageView.getImage());
-            imageView.setImage(image);
+/*            Image image = new Image(imageView.getImage());
+            imageView.setImage(image);*/
 
             // Aggiungi un evento di click per selezionare la carta
             imageView.setOnMouseClicked(event -> {

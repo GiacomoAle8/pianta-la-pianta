@@ -8,14 +8,14 @@ public class Main {
         mazzo.mescolaMazzo();
 
         // Esempio di pesca e stampa di una carta
-        for (int i = 0; i < 80; i++) {
+    /*    for (int i = 0; i < 80; i++) {
             Carta cartaPescata = mazzo.pesca();
             if (cartaPescata != null) {
                 System.out.println("Hai pescato una carta: Tipo = " + cartaPescata.getTipo());
             } else {
                 break;
             }
-        }
+        }*/
     }
 
     // Metodo per stampare il contenuto del mazzo

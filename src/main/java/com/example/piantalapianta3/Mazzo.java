@@ -20,9 +20,10 @@ public class Mazzo {
         mescolaMazzo();
     }
 
-    public void aggiungiCarte(int quantita, TipoCarta tipo) {
-        for (int i = 0; i < quantita; i++) {
-            mazzo.add(new Carta(tipo));
+    public void aggiungiCarte(int cicli, String nome, String percorsoImmagine) {
+        for (int i = 0; i < cicli; i++) {
+            Carta carta=new Carta(nome, percorsoImmagine);
+            mazzo.add(carta);
         }
     }
     //kkkk

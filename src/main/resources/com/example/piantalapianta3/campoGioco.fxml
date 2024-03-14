@@ -16,7 +16,7 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="635.0" prefWidth="849.0" stylesheets="@../../../sfondo_campoGioco.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.CampoGiocoController">
    <children>
-      <GridPane alignment="CENTER" gridLinesVisible="true" layoutX="-8.0" layoutY="-7.2" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="642.0" prefWidth="871.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <GridPane fx:id="gridPane" alignment="CENTER" gridLinesVisible="true" layoutX="-8.0" layoutY="-7.2" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="642.0" prefWidth="871.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <columnConstraints>
             <ColumnConstraints />
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -112,12 +112,12 @@
                <children>
                   <ImageView fx:id="g1_riga2_pos1" fitHeight="84.0" fitWidth="70.0" layoutX="76.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
+                        <Image url="@../../../seme_carta_finita.png" />
                      </image>
                   </ImageView>
                   <ImageView fx:id="g1_riga2_pos2" fitHeight="84.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
+                        <Image url="@../../../pala_carta_finita.png" />
                      </image>
                   </ImageView>
                   <ImageView fx:id="g1_riga2_pos3" fitHeight="84.0" fitWidth="70.0" layoutX="130.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true">
@@ -137,12 +137,12 @@
                <children>
                   <ImageView fx:id="g2_riga2_pos1" fitHeight="84.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
+                        <Image url="@../../../seme_carta_finita.png" />
                      </image>
                   </ImageView>
                   <ImageView fx:id="g2_riga2_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="94.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
+                        <Image url="@../../../pala_carta_finita.png" />
                      </image>
                   </ImageView>
                   <ImageView fx:id="g2_riga2_pos3" fitHeight="84.0" fitWidth="70.0" layoutX="130.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true">
@@ -162,12 +162,12 @@
                <children>
                   <ImageView fx:id="g3_riga2_pos1" fitHeight="84.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
+                        <Image url="@../../../seme_carta_finita.png" />
                      </image>
                   </ImageView>
                   <ImageView fx:id="g3_riga2_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="94.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
+                        <Image url="@../../../pala_carta_finita.png" />
                      </image>
                   </ImageView>
                   <ImageView fx:id="g3_riga2_pos3" fitHeight="84.0" fitWidth="70.0" layoutX="58.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true">
@@ -192,12 +192,12 @@
                <children>
                   <ImageView fx:id="g2_riga4_pos1" fitHeight="84.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
+                        <Image url="@../../../luce2_carta_finita.png" />
                      </image>
                   </ImageView>
                   <ImageView fx:id="g2_riga4_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="94.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
+                        <Image url="@../../../fertilizzante_carta_finita.png" />
                      </image>
                   </ImageView>
                   <ImageView fx:id="g2_riga4_pos3" fitHeight="84.0" fitWidth="70.0" layoutX="136.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true">
@@ -217,12 +217,12 @@
                <children>
                   <ImageView fx:id="g3_riga4_pos1" fitHeight="84.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
+                        <Image url="@../../../luce2_carta_finita.png" />
                      </image>
                   </ImageView>
                   <ImageView fx:id="g3_riga4_pos2" fitHeight="84.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
+                        <Image url="@../../../fertilizzante_carta_finita.png" />
                      </image>
                   </ImageView>
                   <ImageView fx:id="g3_riga4_pos3" fitHeight="84.0" fitWidth="70.0" layoutX="136.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true">
@@ -239,7 +239,7 @@
                <children>
                   <ImageView fx:id="g1_riga3_pos1" fitHeight="84.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
+                        <Image url="@../../../luce2_carta_finita.png" />
                      </image>
                   </ImageView>
                   <ImageView fx:id="g1_riga3_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="94.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true">
@@ -256,7 +256,7 @@
                <children>
                   <ImageView fx:id="g2_riga3_pos1" fitHeight="84.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
+                        <Image url="@../../../luce2_carta_finita.png" />
                      </image>
                   </ImageView>
                   <ImageView fx:id="g2_riga3_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="94.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true">
@@ -273,7 +273,7 @@
                <children>
                   <ImageView fx:id="g3_riga3_pos1" fitHeight="84.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
+                        <Image url="@../../../luce2_carta_finita.png" />
                      </image>
                   </ImageView>
                   <ImageView fx:id="g3_riga3_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="94.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true">
@@ -290,12 +290,12 @@
                <children>
                   <ImageView fx:id="g3_riga5_pos1" fitHeight="84.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
+                        <Image url="@../../../cesoie_carta_finita.png" />
                      </image>
                   </ImageView>
                   <ImageView fx:id="g3_riga5_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="94.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
+                        <Image url="@../../../cassa_carta_finita.png" />
                      </image>
                   </ImageView>
                </children>
@@ -307,12 +307,12 @@
                <children>
                   <ImageView fx:id="g2_riga5_pos1" fitHeight="84.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
+                        <Image url="@../../../cesoie_carta_finita.png" />
                      </image>
                   </ImageView>
                   <ImageView fx:id="g2_riga5_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="94.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
+                        <Image url="@../../../cassa_carta_finita.png" />
                      </image>
                   </ImageView>
                </children>
@@ -324,12 +324,12 @@
                <children>
                   <ImageView fx:id="g1_riga5_pos1" fitHeight="84.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
+                        <Image url="@../../../cesoie_carta_finita.png" />
                      </image>
                   </ImageView>
                   <ImageView fx:id="g1_riga5_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="94.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
+                        <Image url="@../../../cassa_carta_finita.png" />
                      </image>
                   </ImageView>
                </children>
@@ -402,12 +402,12 @@
                <children>
                   <ImageView fx:id="g1_riga4_pos1" fitHeight="84.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
+                        <Image url="@../../../luce2_carta_finita.png" />
                      </image>
                   </ImageView>
                   <ImageView fx:id="g1_riga4_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="94.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
+                        <Image url="@../../../fertilizzante_carta_finita.png" />
                      </image>
                   </ImageView>
                   <ImageView fx:id="g1_riga4_pos3" fitHeight="84.0" fitWidth="70.0" layoutX="128.0" layoutY="21.0" pickOnBounds="true" preserveRatio="true">
