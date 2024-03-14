@@ -9,29 +9,15 @@ public class Mazzo {
     private List<Carta> mazzo;
     public Mazzo() {
         mazzo = new LinkedList<Carta>();
-        aggiungiCarte(14,"ACQUA");
-        aggiungiCarte(10,"LUCE");
-        aggiungiCarte(5,"CESOIE");
-        aggiungiCarte(6,"FERTILIZZANTE");
-        aggiungiCarte(6,"SEME");
-        aggiungiCarte(6,"CARTA");
-        aggiungiCarte(6,"PALA");
-        aggiungiCarte(5,"JOLLY");
+        aggiungiCarte(14, "ACQUA", "percorso_immagine_acqua");
+        aggiungiCarte(10, "LUCE", "percorso_immagine_luce");
+        aggiungiCarte(5, "CESOIE", "percorso_immagine_cesoie");
+        aggiungiCarte(6, "FERTILIZZANTE", "percorso_immagine_fertilizzante");
+        aggiungiCarte(6, "SEME", "percorso_immagine_seme");
+        aggiungiCarte(6, "CARTA", "percorso_immagine_carta");
+        aggiungiCarte(6, "PALA", "percorso_immagine_pala");
+        // aggiungiCarte(5, "JOLLY");
         mescolaMazzo();
-    }
-    private void aggiungiCarte() {
-        // Aggiungi le carte con le rispettive quantità
-        aggiungiCarte(14,TipoCarta.ACQUA);
-        aggiungiCarte(10,TipoCarta.LUCE);
-        aggiungiCarte(5, TipoCarta.CESOIE);
-        aggiungiCarte(5, TipoCarta.CASSA);
-        aggiungiCarte(6, TipoCarta.FERTILIZZANTE);
-        aggiungiCarte(6, TipoCarta.SEME);
-        aggiungiCarte(6, TipoCarta.PALA);
-       // aggiungiCarte(4,TipoCarta.IMPREVISTO1);
-       // aggiungiCarte(3,TipoCarta.IMPREVISTO2);
-        // Aggiungi altre carte con le rispettive quantità
-        // Aggiungi le carte "Imprevisto" con proprietà specifiche
     }
 
     public void aggiungiCarte(int quantita, TipoCarta tipo) {
