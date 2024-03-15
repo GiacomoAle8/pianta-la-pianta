@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.effect.Blend?>
@@ -14,15 +15,15 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="635.0" prefWidth="849.0" stylesheets="@../../../sfondo_campoGioco.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.CampoGiocoController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="704.0" prefWidth="1206.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.CampoGiocoController">
    <children>
       <GridPane fx:id="gridPane" alignment="CENTER" gridLinesVisible="true" layoutX="-8.0" layoutY="-7.2" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="642.0" prefWidth="871.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <columnConstraints>
             <ColumnConstraints />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="10.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="10.0" prefWidth="305.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="10.0" prefWidth="505.5" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="10.0" prefWidth="256.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="143.2000488281251" minWidth="2.0" prefWidth="138.7999267578125" />
          </columnConstraints>
          <rowConstraints>
             <RowConstraints maxHeight="0.0" minHeight="0.0" prefHeight="0.0" />
@@ -54,15 +55,16 @@
             </AnchorPane>
             <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="2">
                <children>
-                  <Button layoutX="92.0" layoutY="40.0" mnemonicParsing="false" text="REGOLE">
+                  <Button layoutX="52.0" layoutY="32.0" mnemonicParsing="false" prefWidth="132.0" text="REGOLE">
                      <font>
                         <Font size="11.0" />
-                     </font></Button>
+                     </font>
+                  </Button>
                </children>
             </AnchorPane>
             <AnchorPane prefHeight="104.0" prefWidth="230.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
                <children>
-                  <Text fill="#0dff00" layoutX="79.0" layoutY="45.0" stroke="#1b5913" strokeType="OUTSIDE" text="CARTE SCARTATE" textAlignment="CENTER" wrappingWidth="107.93789672851562">
+                  <Text fill="#0dff00" layoutX="89.0" layoutY="45.0" stroke="#1b5913" strokeType="OUTSIDE" text="CARTE SCARTATE" textAlignment="CENTER" wrappingWidth="107.93789672851562">
                      <font>
                         <Font name="Algerian" size="20.0" />
                      </font>
@@ -70,7 +72,7 @@
                         <Blend mode="COLOR_BURN" />
                      </effect>
                   </Text>
-                  <ImageView fitHeight="67.0" fitWidth="56.0" layoutX="25.0" layoutY="19.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="84.0" fitWidth="70.0" layoutX="14.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../bozza1.2_mazzo_finita.png" />
                      </image>
@@ -82,21 +84,9 @@
                   <Insets />
                </opaqueInsets>
                <children>
-                  <ImageView fx:id="g3_riga1_pos1" fitHeight="84.0" fitWidth="70.0" layoutX="121.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fx:id="g3_riga1_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="84.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fx:id="g3_riga1_pos3" fitHeight="84.0" fitWidth="70.0" layoutX="133.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
-                     </image>
-                  </ImageView>
+                  <ImageView fx:id="g3_riga1_pos1" fitHeight="84.0" fitWidth="70.0" layoutX="121.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fx:id="g3_riga1_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="84.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fx:id="g3_riga1_pos3" fitHeight="84.0" fitWidth="70.0" layoutX="133.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" />
                </children>
                <padding>
                   <Insets left="3.0" />
@@ -157,7 +147,7 @@
                   <Insets />
                </opaqueInsets>
                <padding>
-                  <Insets left="3.0" />
+                  <Insets left="15.0" />
                </padding>
                <children>
                   <ImageView fx:id="g3_riga2_pos1" fitHeight="84.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
@@ -182,7 +172,7 @@
                   <Insets />
                </opaqueInsets>
                <children>
-                  <Button fx:id="buttonPesca" mnemonicParsing="false" onAction="#handleButtonPesca" text="Pesca" />
+                  <Button fx:id="buttonPesca" mnemonicParsing="false" onAction="#handleButtonPesca" prefWidth="132.0" text="Pesca" />
                </children>
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="4">
@@ -231,6 +221,9 @@
                      </image>
                   </ImageView>
                </children>
+               <GridPane.margin>
+                  <Insets left="15.0" />
+               </GridPane.margin>
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="14.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
                <opaqueInsets>
@@ -334,7 +327,7 @@
                   </ImageView>
                </children>
             </HBox>
-            <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="26.0" prefWidth="82.0" text="SALVA E ESCI" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="7">
+            <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="40.0" prefWidth="132.0" text="SALVA E ESCI" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="7">
                <font>
                   <Font size="11.0" />
                </font></Button>
@@ -343,21 +336,9 @@
                   <Insets />
                </opaqueInsets>
                <children>
-                  <ImageView fx:id="g2_riga1_pos1" fitHeight="84.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fx:id="g2_riga1_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="147.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fx:id="g2_riga1_pos3" fitHeight="84.0" fitWidth="70.0" layoutX="109.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
-                     </image>
-                  </ImageView>
+                  <ImageView fx:id="g2_riga1_pos1" fitHeight="84.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fx:id="g2_riga1_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="147.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fx:id="g2_riga1_pos3" fitHeight="84.0" fitWidth="70.0" layoutX="109.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" />
                </children>
                <padding>
                   <Insets left="4.0" />
@@ -368,28 +349,16 @@
                   <Insets />
                </opaqueInsets>
                <children>
-                  <ImageView fx:id="g1_riga1_pos1" fitHeight="84.0" fitWidth="70.0" layoutX="132.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fx:id="g1_riga1_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="96.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
-                     </image>
-                  </ImageView>
-                  <ImageView fx:id="g1_riga1_pos3" fitHeight="84.0" fitWidth="70.0" layoutX="132.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../acqua_carta_finita.png" />
-                     </image>
-                  </ImageView>
+                  <ImageView fx:id="g1_riga1_pos1" fitHeight="84.0" fitWidth="70.0" layoutX="132.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fx:id="g1_riga1_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="96.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fx:id="g1_riga1_pos3" fitHeight="84.0" fitWidth="70.0" layoutX="132.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" />
                </children>
             </HBox>
             <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="4" GridPane.rowIndex="2">
                <children>
-                  <Text fill="#0dff00" layoutX="18.0" layoutY="27.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="3.0" text="PIANTA LA PIANTA" textAlignment="CENTER" wrappingWidth="113.59999696016314">
+                  <Text fill="#0dff00" layoutX="37.0" layoutY="30.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="3.0" text="PIANTA LA PIANTA" textAlignment="CENTER" wrappingWidth="96.00002232789996">
                      <font>
-                        <Font name="Algerian" size="25.0" />
+                        <Font name="Algerian" size="22.0" />
                      </font>
                      <effect>
                         <Blend mode="COLOR_BURN" />
@@ -419,16 +388,20 @@
             </HBox>
             <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" GridPane.columnIndex="4" GridPane.rowIndex="6">
                <children>
-                  <Button fx:id="buttonGiocare" mnemonicParsing="false" onAction="#handleGiocare" text="Giocare" />
-                  <Button fx:id="buttonScartare" mnemonicParsing="false" onAction="#handleScartare" text="Scartare" />
+                  <Button fx:id="buttonGiocare" mnemonicParsing="false" onAction="#handleGiocare" prefWidth="132.0" text="Giocare" />
+                  <Button fx:id="buttonScartare" mnemonicParsing="false" onAction="#handleScartare" prefWidth="132.0" text="Scartare" />
                </children>
             </VBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="4" GridPane.rowIndex="4">
                <children>
-                  <Button fx:id="handleButtonInizia" alignment="CENTER" mnemonicParsing="false" onAction="#iniziaPartita" text="IniziaPartita" />
+                  <Button fx:id="handleButtonInizia" alignment="CENTER" mnemonicParsing="false" onAction="#iniziaPartita" prefWidth="132.0" text="Inizia Partita" />
                </children>
             </HBox>
          </children>
       </GridPane>
    </children>
+   <stylesheets>
+      <URL value="@../../../sfondo_campoGioco.css" />
+      <URL value="@../../../button_partita.css" />
+   </stylesheets>
 </AnchorPane>
