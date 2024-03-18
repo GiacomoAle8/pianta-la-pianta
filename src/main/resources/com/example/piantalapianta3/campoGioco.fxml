@@ -393,7 +393,7 @@
             </VBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="4" GridPane.rowIndex="4">
                <children>
-                  <Button fx:id="handleButtonInizia" alignment="CENTER" mnemonicParsing="false" onAction="#iniziaPartita" prefWidth="132.0" text="Inizia Partita" />
+                  <Button fx:id="handleButtonInizia" alignment="CENTER" mnemonicParsing="false" onAction="#handleiniziaPartita" prefWidth="132.0" text="Inizia Partita" />
                </children>
             </HBox>
          </children>

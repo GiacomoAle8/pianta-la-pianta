@@ -4,9 +4,44 @@ package com.example.piantalapianta3;
 
 import java.util.ArrayList;
 import java.util.List;
-
 public class Partita {
-    private List<Giocatore> giocatori;
+    public  List<Giocatore> giocatori;
+    public Mazzo mazzo;
+    private int turnoCorrente;
+
+
+    public Partita(List<Giocatore> giocatori, Mazzo mazzo) {
+        this.giocatori = giocatori;
+        this.mazzo = mazzo;
+        this.turnoCorrente = 0; // Parti dal primo giocatore
+
+
+        public void eseguiTurno() {
+            Giocatore giocatoreCorrente = giocatori.get(turnoCorrente);
+            // Permetti al giocatore corrente di giocare o scartare una carta
+            giocatoreCorrente.giocaTurno();
+
+            // Passa al giocatore successivo
+            turnoCorrente = (turnoCorrente + 1) % giocatori.size();
+        }
+
+        // Altri metodi per gestire lo stato del gioco, ad esempio per controllare la fine del gioco
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /*private List<Giocatore> giocatori;
 
     public Partita() {
         this.giocatori = new ArrayList<>();
@@ -20,7 +55,7 @@ public class Partita {
     public boolean verificaVittoria() {
         // Verifica se almeno un giocatore ha vinto
         for (Giocatore giocatore : giocatori) {
-            if (giocatore.getGiardino().haVinto()) {
+             {
                 return true;
             }
         }

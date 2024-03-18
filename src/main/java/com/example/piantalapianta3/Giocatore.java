@@ -14,11 +14,9 @@ public class Giocatore implements Serializable {
     private int partiteVinte;
     private int torneiVinti;
     private String username;
-    private Giardino giardino;
 
     public Giocatore(String username) {
         this.username = username;
-        this.giardino = new Giardino();
     }
 
     public void incrementaPartiteGiocate() {
@@ -38,9 +36,7 @@ public class Giocatore implements Serializable {
         return username;
     }
 
-    public Giardino getGiardino() {
-        return giardino;
-    }
+
     public int getPartiteGiocate() {
         return partiteGiocate;
     }
