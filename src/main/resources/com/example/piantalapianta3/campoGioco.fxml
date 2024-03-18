@@ -38,7 +38,7 @@
          <children>
             <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
                <children>
-                  <Text fill="#0dff00" layoutX="14.0" layoutY="45.0" stroke="#1b5913" strokeType="OUTSIDE" text="CLICCARE SUL MAZZO PER PESCARE" textAlignment="CENTER" wrappingWidth="130.337890625">
+                  <Text fill="#0dff00" layoutX="14.0" layoutY="32.0" stroke="#1b5913" strokeType="OUTSIDE" text="CLICCARE SUL MAZZO PER PESCARE" textAlignment="CENTER" wrappingWidth="130.337890625">
                      <font>
                         <Font name="Algerian" size="20.0" />
                      </font>
@@ -46,7 +46,7 @@
                         <Blend mode="COLOR_BURN" />
                      </effect>
                   </Text>
-                  <ImageView fitHeight="67.0" fitWidth="56.0" layoutX="155.0" layoutY="31.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="84.0" fitWidth="70.0" layoutX="152.0" layoutY="11.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../bozza1.2_mazzo_finita.png" />
                      </image>
@@ -366,7 +366,6 @@
                   </Text>
                </children>
             </AnchorPane>
-            <AnchorPane fx:id="schermataScelta" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="2" />
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
                <children>
                   <ImageView fx:id="g1_riga4_pos1" fitHeight="84.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
