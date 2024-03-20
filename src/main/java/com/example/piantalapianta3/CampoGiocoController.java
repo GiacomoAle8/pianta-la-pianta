@@ -40,6 +40,7 @@ public class CampoGiocoController implements Initializable {
     private int giocatoreCorrenteIndex = 0; // Indice del giocatore corrente nella lista dei giocatori
     private Map<ImageView, Boolean> cardStates = new HashMap<>();
     private ImageView cartaIngrandita = null;
+    private boolean haPescato = false; // Flag per indicare se il giocatore ha già pescato durante il suo turno
 
     public void handleiniziaPartita() {
         mazzo = new Mazzo(); // Inizializza il mazzo
@@ -71,14 +72,8 @@ public class CampoGiocoController implements Initializable {
     public void handleButtonPesca() {
         ImageView[] manoGiocatoreCorrente = getManoGiocatoreCorrente();
         pescaCarta(manoGiocatoreCorrente[0], manoGiocatoreCorrente[1], manoGiocatoreCorrente[2]);
-       /* if(giocatoreCorrenteIndex==0)
-            pescaCarta(g1_riga1_pos1, g1_riga1_pos2, g1_riga1_pos3);
-        else if(giocatoreCorrenteIndex==1)
-            pescaCarta(g2_riga1_pos1, g2_riga1_pos2, g2_riga1_pos3);
-        else if(giocatoreCorrenteIndex==2)
-            pescaCarta(g3_riga1_pos1, g3_riga1_pos2, g3_riga1_pos3);*/
-        //in base al turno in cui siamo passo al metodo le coordinate
-        // della mano del giocatore interessato
+        haPescato = true; // Imposta il flag a true dopo che il giocatore ha pescato durante il suo turno
+
     }
     private void pescaCarta(ImageView pos1, ImageView pos2, ImageView pos3) {
         // Pesca una carta dal mazzo
@@ -98,33 +93,53 @@ public class CampoGiocoController implements Initializable {
     Se tutte le posizioni sono occupate, la carta pescata non verrà visualizzata.*/
 
     public void handleGiocare() {
-        // Implementa la logica per permettere al giocatore corrente di giocare una carta
+        if (haPescato && cartaIngrandita != null) {
 
-        // Passa al giocatore successivo
-        passaAlProssimoGiocatore();
+            // Passa al giocatore successivo
+            passaAlProssimoGiocatore();
+        }
     }
 
-    public void handleScartare(ActionEvent actionEvent) {
-        if (cartaIngrandita != null) {
-            // Rimuovi l'immagine dalla carta selezionata
-            cartaIngrandita.setImage(null);
-            cartaIngrandita = null;
+    public void handleScartare() {
+        if (haPescato && cartaIngrandita != null) {
+                // Verifica se la carta ingrandita appartiene alla mano del giocatore corrente
+                ImageView[] manoGiocatoreCorrente = getManoGiocatoreCorrente();
+                for (ImageView carta : manoGiocatoreCorrente) {
+                    if (carta == cartaIngrandita) {
+                        // Rimuovi l'immagine dalla carta selezionata solo se è nella mano del giocatore corrente
+                        cartaIngrandita.setImage(null);
+                        cartaIngrandita = null;
+                        break; // Esci dal ciclo una volta gestita la carta
+                    }
+                }
+            // Passa al giocatore successivo
+            passaAlProssimoGiocatore();
         }
-        // Passa al giocatore successivo
-        passaAlProssimoGiocatore();
+
+
     }
 
     @FXML
     private void handleCardClicked(MouseEvent event) {
         ImageView card = (ImageView) event.getSource();
-        Boolean isEnlarged = cardStates.getOrDefault(card, false);
-
-        if (!isEnlarged) {
-            card.setFitWidth(card.getFitWidth() * 1.2);
-            card.setFitHeight(card.getFitHeight() * 1.2);
-            cardStates.put(card, true);
-            resetOtherCards(card);
-            cartaIngrandita = card; // Memorizza la carta attualmente ingrandita
+        // Ottieni la mano del giocatore corrente utilizzando l'indice
+        ImageView[] manoGiocatoreCorrente = getManoGiocatoreCorrente();
+        // Controlla se la carta cliccata è nella mano del giocatore corrente
+        for (ImageView carta : manoGiocatoreCorrente) {
+            if (carta == card) { //controlla se la carta attualmente analizzata (carta) è la stessa carta su cui è stato fatto clic (card). Se lo sono, significa che il giocatore ha selezionato una carta dalla sua mano.
+                Boolean isEnlarged = cardStates.getOrDefault(card, false);
+                //Controlla se la carta è già stata ingrandita in precedenza durante questo turno.
+                // Utilizza la mappa cardStates per ottenere lo stato di ingrandimento della carta.
+                // Se la carta non è stata ingrandita, isEnlarged sarà false, altrimenti sarà true.
+                if (!isEnlarged) {
+                    card.setFitWidth(card.getFitWidth() * 1.2);
+                    card.setFitHeight(card.getFitHeight() * 1.2);
+                    cardStates.put(card, true);
+                    resetOtherCards(card);
+                    cartaIngrandita = card; // Memorizza la carta attualmente ingrandita
+                }
+                break; // Esci dal ciclo una volta trovata la carta nella mano del giocatore corrente
+            }
         }
     }
     /*In questo modo, quando una carta viene ingrandita, memorizziamo il riferimento
@@ -138,11 +153,15 @@ public class CampoGiocoController implements Initializable {
     private void passaAlProssimoGiocatore() {
         // Incrementa l'indice del giocatore corrente e verifica se è necessario tornare al primo giocatore
         giocatoreCorrenteIndex = (giocatoreCorrenteIndex + 1) % listaGiocatoriPartita.size();
+
+        haPescato = false; // Resetta il flag dopo che il giocatore ha giocato o scartato una carta
     }
 
     public void setListaGiocatori(List<String> listaGiocatoriPartita) {
-        this.listaGiocatoriPartita = listaGiocatoriPartita;
+        this.listaGiocatoriPartita = listaGiocatoriPartita; //questo metodo direi che possiamo eliminarlo non credo serva
     }
+
+    // Metodo per ottenere la mano del giocatore corrente utilizzando l'indice del giocatore
     private ImageView[] getManoGiocatoreCorrente() {
         switch (giocatoreCorrenteIndex) {
             case 0:
