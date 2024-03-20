@@ -180,6 +180,13 @@
                <opaqueInsets>
                   <Insets />
                </opaqueInsets>
+               <children>
+                  <ImageView fitHeight="122.0" fitWidth="133.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../immagine_step2.png" />
+                     </image>
+                  </ImageView>
+               </children>
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="3" GridPane.rowIndex="4">
                <opaqueInsets>
@@ -412,8 +419,22 @@
                   <Insets left="15.0" />
                </GridPane.margin>
             </HBox>
-            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" GridPane.columnIndex="6" GridPane.rowIndex="6" />
-            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="6" GridPane.rowIndex="4" />
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" GridPane.columnIndex="6" GridPane.rowIndex="6">
+               <children>
+                  <ImageView fitHeight="122.0" fitWidth="133.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../immagine_step1.png" />
+                     </image>
+                  </ImageView>
+               </children></VBox>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="6" GridPane.rowIndex="4">
+               <children>
+                  <ImageView fitHeight="122.0" fitWidth="133.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../immagine_step3.png" />
+                     </image>
+                  </ImageView>
+               </children></HBox>
             <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="5">
                <children>
                   <Button fx:id="buttonGiocare" layoutX="5.0" layoutY="16.0" mnemonicParsing="false" onAction="#handleGiocare" prefWidth="132.0" stylesheets="@../../../button_rotondi.css" text="Gioca" />
@@ -439,7 +460,14 @@
                </children>
             </AnchorPane>
             <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="4" GridPane.rowIndex="2" />
-            <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="6" GridPane.rowIndex="3" />
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="6" GridPane.rowIndex="3">
+               <children>
+                  <ImageView fitHeight="122.0" fitWidth="133.0" layoutX="6.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../immagine_step4.png" />
+                     </image>
+                  </ImageView>
+               </children></AnchorPane>
          </children>
       </GridPane>
    </children>
