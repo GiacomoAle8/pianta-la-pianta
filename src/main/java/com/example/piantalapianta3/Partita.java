@@ -1,4 +1,4 @@
-package com.example.piantalapianta3;
+/*package com.example.piantalapianta3;
 
 
 
@@ -82,5 +82,9 @@ public class Partita {
         // Resettare la partita per prepararsi alla prossima
         resettaPartita();
     }
-}
+    */
+
+//}
+
+
 

@@ -15,6 +15,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
+
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="704.0" prefWidth="1206.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.CampoGiocoController">
    <children>
       <GridPane fx:id="gridPane" alignment="CENTER" gridLinesVisible="true" layoutX="-8.0" layoutY="-7.2" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="642.0" prefWidth="871.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
@@ -84,9 +85,9 @@
                   <Insets />
                </opaqueInsets>
                <children>
-                  <ImageView fx:id="g3_riga1_pos1" fitHeight="84.0" fitWidth="70.0" layoutX="121.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fx:id="g3_riga1_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="84.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fx:id="g3_riga1_pos3" fitHeight="84.0" fitWidth="70.0" layoutX="133.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fx:id="g3_riga1_pos1" fitHeight="84.0" fitWidth="70.0" layoutX="121.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" onMouseClicked="#handleCardClicked" />
+                  <ImageView fx:id="g3_riga1_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="84.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" onMouseClicked="#handleCardClicked" />
+                  <ImageView fx:id="g3_riga1_pos3" fitHeight="84.0" fitWidth="70.0" layoutX="133.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" onMouseClicked="#handleCardClicked" />
                </children>
                <padding>
                   <Insets left="3.0" />
@@ -336,9 +337,9 @@
                   <Insets />
                </opaqueInsets>
                <children>
-                  <ImageView fx:id="g2_riga1_pos1" fitHeight="84.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fx:id="g2_riga1_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="147.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fx:id="g2_riga1_pos3" fitHeight="84.0" fitWidth="70.0" layoutX="109.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fx:id="g2_riga1_pos1" fitHeight="84.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true"  onMouseClicked="#handleCardClicked" />
+                  <ImageView fx:id="g2_riga1_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="147.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" onMouseClicked="#handleCardClicked" />
+                  <ImageView fx:id="g2_riga1_pos3" fitHeight="84.0" fitWidth="70.0" layoutX="109.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" onMouseClicked="#handleCardClicked" />
                </children>
                <padding>
                   <Insets left="4.0" />
@@ -349,9 +350,9 @@
                   <Insets />
                </opaqueInsets>
                <children>
-                  <ImageView fx:id="g1_riga1_pos1" fitHeight="84.0" fitWidth="70.0" layoutX="132.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fx:id="g1_riga1_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="96.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fx:id="g1_riga1_pos3" fitHeight="84.0" fitWidth="70.0" layoutX="132.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fx:id="g1_riga1_pos1" fitHeight="84.0" fitWidth="70.0" layoutX="132.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" onMouseClicked="#handleCardClicked" />
+                  <ImageView fx:id="g1_riga1_pos2" fitHeight="84.0" fitWidth="70.0" layoutX="96.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" onMouseClicked="#handleCardClicked" />
+                  <ImageView fx:id="g1_riga1_pos3" fitHeight="84.0" fitWidth="70.0" layoutX="132.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" onMouseClicked="#handleCardClicked" />
                </children>
             </HBox>
             <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="4" GridPane.rowIndex="2">
