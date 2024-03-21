@@ -41,8 +41,9 @@ public class Giocatore implements Serializable {
         return partiteGiocate;
     }
 
+    public void giocaTurno() {
 
-
+    }
 
 
     // Altri metodi della classe, se necessario
