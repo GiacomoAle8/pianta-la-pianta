@@ -4,7 +4,6 @@ import javafx.stage.Stage;
 
 import java.util.List;
 import java.io.Serializable;
-
 public class Giocatore implements Serializable {
     //private Stage primaryStage;
    // primaryStage.setFullScreen(true);
@@ -41,8 +40,8 @@ public class Giocatore implements Serializable {
         return partiteGiocate;
     }
 
-
-
+    public void giocaTurno() {
+    }
 
 
     // Altri metodi della classe, se necessario

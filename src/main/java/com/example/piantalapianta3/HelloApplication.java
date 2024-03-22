@@ -24,7 +24,6 @@ public class HelloApplication extends Application {
         launch();
     }
 
-    Mazzo mazzo = new Mazzo();
 
     // Metodo per cambiare alla nuova schermata
     public static void changeScene(String fxml) throws IOException {
