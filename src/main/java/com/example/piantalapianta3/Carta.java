@@ -45,7 +45,25 @@ public class Carta {
         }
     }
 
-    public void usaCarta(Giocatore giocatore) {
-        // Implementa la logica per l'uso della carta
+
+    public static String determinaNomeCartaDaImmagine(String percorsoImmagine) {
+        switch (percorsoImmagine) {
+            case Risorse.PERCORSO_IMMAGINE_ACQUA:
+                return "ACQUA";
+            case Risorse.PERCORSO_IMMAGINE_LUCE:
+                return "LUCE";
+            case Risorse.PERCORSO_IMMAGINE_PALA:
+                return "PALA";
+            case Risorse.PERCORSO_IMMAGINE_CESOIE:
+                return "CESOIE";
+            case Risorse.PERCORSO_IMMAGINE_SEME:
+                return "SEME";
+            case Risorse.PERCORSO_IMMAGINE_FERTILIZZANTE:
+                return "FERTILIZZANTE";
+            case Risorse.PERCORSO_IMMAGINE_CASSA:
+                return "CASSA";
+            default:
+                return null;
+        }
     }
 }
