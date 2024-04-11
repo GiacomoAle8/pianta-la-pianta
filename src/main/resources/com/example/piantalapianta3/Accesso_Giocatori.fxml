@@ -25,12 +25,12 @@
             <Font name="Algerian" size="16.0" />
          </font>
       </Button>
-      <TextField fx:id="codiceField" alignment="CENTER" layoutX="14.0" layoutY="187.0" onAction="#handleVerificaCodiceButtonAction" prefHeight="26.0" prefWidth="211.0" promptText="CODICE PARTITA">
+      <TextField fx:id="codiceField" alignment="CENTER" layoutX="14.0" layoutY="187.0" prefHeight="26.0" prefWidth="211.0" promptText="CODICE PARTITA">
          <font>
             <Font name="System Italic" size="12.0" />
          </font>
       </TextField>
-      <Button alignment="CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="259.0" mnemonicParsing="false" onAction="#aggiungiGiocatore" prefHeight="40.0" prefWidth="202.0" text="Aggiungi giocatore" textAlignment="CENTER" textFill="#0c8e19">
+      <Button fx:id="AggiuntaGiocatori" alignment="CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="259.0" mnemonicParsing="false" onAction="#aggiungiGiocatori" prefHeight="40.0" prefWidth="202.0" text="Aggiungi giocatore" textAlignment="CENTER" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="16.0" />
          </font>

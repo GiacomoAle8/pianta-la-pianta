@@ -1,22 +1,37 @@
 package com.example.piantalapianta3;
 
+import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
+import java.io.*;
+import java.util.ArrayList;
 import java.util.List;
-import java.io.Serializable;
 
-public class Giocatore implements Serializable {
+
+public class Giocatore  extends Partecipante {
     //private Stage primaryStage;
    // primaryStage.setFullScreen(true);
 
-    private static final long serialVersionUID = 1L;
+
     private int partiteGiocate;
+
+    private int partitePerse;
     private int partiteVinte;
     private int torneiVinti;
-    private String username;
 
-    public Giocatore(String username) {
-        this.username = username;
+    private static final String FILE_GIOCATORI = "giocatori.txt";
+
+    public Giocatore(){
+       super("Giocatore");
+    }
+
+
+   public Giocatore(String username )    {
+       super(username);
+       this.partiteGiocate = 0;
+       this.partiteVinte = 0;
+       this.partitePerse = 0;
+
     }
 
     public void incrementaPartiteGiocate() {
@@ -32,17 +47,68 @@ public class Giocatore implements Serializable {
         torneiVinti++;
     }
 
-    public String getUsername() {
-        return username;
-    }
+
 
 
     public int getPartiteGiocate() {
         return partiteGiocate;
     }
 
+    public int getPartiteVinte() {
+        return partiteVinte;
+    }
+
+    public int getPartitePerse() {
+        return partitePerse;
+    }
+
+
+
     public void giocaTurno() {
 
+    }
+
+    public void aggiornaDatiGiocatore(String username, int partiteGiocate, int partiteVinte, int partitePerse) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(FILE_GIOCATORI))) {
+            List<String> lines = new ArrayList<>();
+            String line;
+            while ((line = reader.readLine()) != null) {
+                if (line.startsWith(username + ":")) {
+                    // Trovato il giocatore nel file, aggiorna i suoi dati
+                    String[] parts = line.split(":");
+                    int partiteGiocatePrecedenti = Integer.parseInt(parts[1].split(",")[0]);
+                    int partiteVintePrecedenti = Integer.parseInt(parts[1].split(",")[1]);
+                    int partitePersePrecedenti = Integer.parseInt(parts[1].split(",")[2]);
+
+                    partiteGiocate += partiteGiocatePrecedenti;
+                    partiteVinte += partiteVintePrecedenti;
+                    partitePerse += partitePersePrecedenti;
+
+                    line = username + ":" + partiteGiocate + "," + partiteVinte + "," + partitePerse;
+                }
+                lines.add(line);
+            }
+
+            // Sovrascrivi il file con i dati aggiornati
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_GIOCATORI))) {
+                for (String updatedLine : lines) {
+                    writer.write(updatedLine);
+                    writer.newLine();
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+            mostraAlertErrore("Errore di aggiornamento", "Si è verificato un errore durante l'aggiornamento dei dati del giocatore.");
+        }
+
+    }
+
+    private void mostraAlertErrore(String titolo, String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
     }
 
 

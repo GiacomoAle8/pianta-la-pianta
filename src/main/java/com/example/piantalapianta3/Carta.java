@@ -1,15 +1,17 @@
 package com.example.piantalapianta3;
 
-import javafx.scene.image.Image;
+
 import javafx.scene.image.ImageView;
 
 public class Carta {
     private String id;
     private ImageView imageView;
+    private boolean selezionata; // Aggiungi una proprietà per indicare se la carta è selezionata o meno
 
     public Carta(String nome) {
         this.id = nome;
         this.imageView = new ImageView(determinaPercorsoImmagine(nome));
+
     }
 
     public String getId() {
@@ -20,7 +22,9 @@ public class Carta {
         return this.imageView;
     }
 
+
     private String determinaPercorsoImmagine(String nomeCarta) {
+        // Metodo che determina il percorso dell'immagine in base al nome della carta
         switch (nomeCarta) {
             case "ACQUA":
                 return Risorse.PERCORSO_IMMAGINE_ACQUA;

@@ -3,19 +3,24 @@ package com.example.piantalapianta3;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+
+import java.util.Optional;
 
 public class AccessoGiocatoriController {
-
+    private static final String FILE_GIOCATORI = "giocatori.txt"; //Leaderboard
     @FXML
     private TextField usernameField;
 
@@ -23,249 +28,299 @@ public class AccessoGiocatoriController {
     private TextField codiceField;
 
     @FXML
-    private Button verificaCodiceButton;
+    private Label errorLabel;
 
     @FXML
-    private Button fineButton;
+    private Button enterButton1;
 
     @FXML
-    private Button settareUtentiButton;
+    private Button AggiuntaGiocatori;
 
-    private List<String> listaGiocatoriPartita = new ArrayList<>();
-    private static final String nomeFile = "giocatori.txt";
+    @FXML
+    private Button iniziaPartita;
 
-    private static final int MAX_GIOCATORI = 3;
-
-    private boolean partitaInCorso = false;
+    private List<Partecipante> listaGiocatoriPartita;
+    private int numGiocatoriUmani;
 
 
     private GestioneGiocatoriController gestioneGiocatoriController;
 
-    private String codiceGenerato = GestioneGiocatoriController.getCodiceGenerato();
-    private String codiceGeneratoTorneo = SchermataTorneoController.getCodiceGenerato();
+    private int giocatoriUmaniLoggati = 0;
 
-    // Metodo per inizializzare il controller
-    public void initialize() {
+    private String codicePartitaGenerato = "";
+
+
+    public void initialize(){
+        // Creare un'istanza di GestioneGiocatoriController
         gestioneGiocatoriController = new GestioneGiocatoriController();
+        // Ottenere la lista dei giocatori dalla classe GestioneGiocatoriController
+        listaGiocatoriPartita = gestioneGiocatoriController.getListaGiocatoriPartita();
+       // codicePartitaGenerato = gestioneGiocatoriController.getCodicePartitaGenerato();
+          codicePartitaGenerato = gestioneGiocatoriController.getCodicePartitaGenerato();
+          System.out.println(codicePartitaGenerato);
+        // Contare il numero di giocatori umani
+        numGiocatoriUmani = calcolaNumeroGiocatoriUmani(listaGiocatoriPartita);
     }
 
-    @FXML
-    private void aggiungiGiocatore() {
-        int numGiocatoriAggiunti = listaGiocatoriPartita.size();
 
-        if (numGiocatoriAggiunti >= MAX_GIOCATORI) {
-            System.out.println("Errore: Numero massimo di giocatori superato.");
-            return;
-        }
 
-        String username = usernameField.getText().trim();
-
-        if (username.isEmpty()) {
-            System.out.println("Inserire un username valido.");
-            return;
-        }
-
-        // Verifica se l'username è già presente nel file
-        boolean usernamePresente = false;
-        String palmares = "";
-        try (BufferedReader reader = new BufferedReader(new FileReader(nomeFile))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                if (line.startsWith(username + ":")) {
-                    usernamePresente = true;
-                    palmares = line.substring(username.length() + 1); // Ottieni il palmares dall'indice successivo
-                    break;
-                }
+    private int calcolaNumeroGiocatoriUmani(List<Partecipante> giocatori) {
+        int count = 0;
+        for (Partecipante partecipante : giocatori) {
+            if (partecipante instanceof Giocatore) {
+                count++;
             }
-        } catch (IOException e) {
-            e.printStackTrace();
         }
-
-        if (!usernamePresente) {
-            // Nuovo username, aggiungi con palmares iniziale
-            listaGiocatoriPartita.add(username);
-            aggiungiUsernameAlFile(username + ":0,0,0,0"); // Palmares iniziale: 0 partite giocate, 0 vinte, 0 tornei giocati, 0 vinti
-            System.out.println("Nuovo utente aggiunto alla lista partita: " + username);
-        } else {
-            // Username già presente, aggiorna il palmares
-            int partiteGiocate = Integer.parseInt(palmares.split(",")[0]);
-            int partiteVinte = Integer.parseInt(palmares.split(",")[1]);
-            int torneiGiocati = Integer.parseInt(palmares.split(",")[2]);
-            int torneiVinti = Integer.parseInt(palmares.split(",")[3]);
-
-            // Aggiorna i risultati
-            partiteGiocate++;
-            // Aggiungi la logica per aggiornare anche partiteVinte, torneiGiocati, torneiVinti se necessario
-
-            String nuovoPalmares = partiteGiocate + "," + partiteVinte + "," + torneiGiocati + "," + torneiVinti;
-            aggiornaPalmares(username, nuovoPalmares);
-            System.out.println("Utente già presente. Palmares aggiornato per: " + username);
-        }
-
-        usernameField.clear();
+        return count;
     }
-
-    // Metodi per aggiungere al file, verificare l'esistenza dell'username, ecc., come prima
-
-    // Metodo per aggiornare il palmares dell'username nel file
-    private void aggiornaPalmares(String username, String nuovoPalmares) {
-        List<String> updatedLines = new ArrayList<>();
-        try (BufferedReader reader = new BufferedReader(new FileReader(nomeFile))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                if (line.startsWith(username + ":")) {
-                    line = username + ":" + nuovoPalmares;
-                }
-                updatedLines.add(line);
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-            return;
-        }
-
-        try (PrintWriter writer = new PrintWriter(new FileWriter(nomeFile))) {
-            for (String line : updatedLines) {
-                writer.println(line);
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-            return;
+    private void stampaListaGiocatori() {
+        System.out.println("Lista dei giocatori:");
+        for (Partecipante giocatore : listaGiocatoriPartita) {
+            System.out.println( giocatore.getUsername());
         }
     }
 
 
     @FXML
-    private void handleVerificaCodiceButtonAction(ActionEvent event) {
-        String username = usernameField.getText();
-        String codiceInserito = codiceField.getText();
+    private void aggiungiGiocatori(ActionEvent event) {
+        stampaListaGiocatori();
 
-        if (username.isEmpty()) {
-            System.out.println("Errore: Nome utente non può essere vuoto. Si prega di inserire un nome utente.");
-            return; //se il campo dell'username è vuoto, verrà stampato un messaggio di errore e il flusso del codice verrà interrotto,
-        }          // impedendo all'utente di procedere fino a quando non inserisce un nome utente valido.
-
-        if (codiceInserito != null && (codiceInserito.equals(codiceGenerato) || codiceInserito.equals(codiceGeneratoTorneo))) {
-            System.out.println("Codice Partita corretto");
-
-            if (!usernameEsistente(username)) {
-                aggiungiUsernameAlFile(username);
-                listaGiocatoriPartita.add(username);
-                System.out.println("Utente aggiunto alla lista partita: " + username);
-            } else {
-                incrementaPartiteGiocate(username);
-                System.out.println("Utente già presente nel file. Partite giocate incrementate per: " + username);
-            }
-        } else {
-            System.out.println("Codice errato. Verifica il codice e riprova.");
-        }
-    }
-
-
-    private void aggiungiUsernameAlFile(String username) {
-        try (PrintWriter writer = new PrintWriter(new FileWriter(nomeFile, true))) {
-            writer.println(username + ":1"); // Numero di partite giocate inizializzato a 1
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    private boolean usernameEsistente(String username) {
-        try (BufferedReader reader = new BufferedReader(new FileReader(nomeFile))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                if (line.startsWith(username + ":")) {
-                    return true; // Restituisce true se l'username è già presente nel file
+        // System.out.println(codice);
+        System.out.println(codicePartitaGenerato);
+         AggiuntaGiocatori.setDisable(true);
+        for (Partecipante giocatore : listaGiocatoriPartita) {
+            //Verifico se il giocatore è un'istanza di Giocatore e quindi un giocatore umano
+            if (giocatore instanceof Giocatore) {
+                String codice = codiceField.getText();
+                codicePartitaGenerato = gestioneGiocatoriController.getCodicePartitaGenerato();
+                // Controllo se il codice inserito è corretto
+                if (!codice.equals(codicePartitaGenerato)) {
+                    mostraAlertErrore("Codice errato", "Inserisci un codice valido.");
+                    return;
                 }
+                String username = usernameField.getText(); //ottengo username inserito
+                //Controllo se username è vuoto
+                if (username.isEmpty()) {
+
+                    mostraAlertErrore("Username vuoto", "Inserisci un username.");
+                }
+
+                    // Aggiorno l'username del giocatore
+                    ((Giocatore) giocatore).setUsername(username);
+                    System.out.println(giocatore.getUsername());
+                    // Incremento il contatore dei giocatori umani loggati
+                    giocatoriUmaniLoggati++;
+                // Pulisci i campi di input
+                codiceField.clear();
+                usernameField.clear();
+                // Abilita nuovamente il pulsante "Aggiungi Giocatori"
+                AggiuntaGiocatori.setDisable(false);
+
+
             }
-        } catch (IOException e) {
-            e.printStackTrace();
         }
-        return false; // Restituisce false se l'username non è presente nel file
+
+
+        // Controllo se il numero di giocatori umani loggati è maggiore del massimo
+        if (giocatoriUmaniLoggati > numGiocatoriUmani) {
+            mostraAlertErrore("Massimo numero di giocatori raggiunto", "Hai raggiunto il massimo numero di giocatori consentiti.");
+            return;
+        }
+
+        // Controllo se tutti i giocatori umani hanno effettuato il login
+        if (giocatoriUmaniLoggati == numGiocatoriUmani) {
+           // iniziaPartita.setDisable(false); // Abilita il pulsante per iniziare la partita
+            AggiuntaGiocatori.setDisable(true); // Disabilita il pulsante per aggiungere giocatori
+            mostraAlertInfo("Tutti i giocatori umani sono entrati", "Puoi iniziare la partita.");
+        }
+
+        // Stampare la lista dei giocatori aggiornata
+        stampaListaGiocatori();
     }
 
-    private void incrementaPartiteGiocate(String username) {
-        // Lista per tenere traccia delle righe da scrivere nel nuovo file
-        List<String> updatedLines = new ArrayList<>();
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(nomeFile))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                // Divide la riga in username e numero di partite giocate
-                String[] parts = line.split(":");
-                if (parts.length == 2) {
-                    String currentUsername = parts[0];
-                    int partiteGiocate = Integer.parseInt(parts[1]);
 
-                    if (currentUsername.equals(username)) {
-                        // Incrementa il numero di partite giocate per l'username corrente
-                        partiteGiocate++;
-                        line = username + ":" + partiteGiocate;
+
+
+
+
+    private void mostraAlertErrore(String titolo, String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
+    }
+
+    private void mostraAlertInfo(String titolo, String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   /* private void aggiungiGiocatori() {// Verifica il codice della partita solo una volta
+        if (codiceField.getText().equals(codiceGenerato)) {
+            System.out.println("Codice partita corretto");
+
+            // Itera su tutti i giocatori nella lista
+            for (Giocatore giocatore : getListaGiocatori()) {
+                // Verifica se il giocatore è un'istanza di Giocatore
+                if (giocatore instanceof Giocatore) {
+                    // Imposta il nome utente per il giocatore corrente
+                    giocatore.setUsername(usernameField.getText());
+
+                    // Controlla se username è già presente nel file
+                    try {
+                        if (controllaStringaPresente(usernameField.getText(), FILE_GIOCATORI)) {
+                            System.out.println("La stringa è presente nel file.");
+                        } else {
+                            System.out.println("La stringa non è presente nel file.");
+                            try (BufferedWriter writer = new BufferedWriter(new FileWriter("giocatori.txt", true))) {
+                                writer.write(usernameField.getText());
+                                writer.newLine(); // Aggiunge una nuova riga dopo la stringa
+                                System.out.println("Stringa aggiunta con successo al file.");
+                            } catch (IOException e) {
+                                System.err.println("Si è verificato un errore durante l'aggiunta della stringa al file: " + e.getMessage());
+                            }
+                        }
+                    } catch (IOException e) {
+                        System.err.println("Errore durante la lettura del file: " + e.getMessage());
                     }
                 }
-                updatedLines.add(line);
+            }
+        } else {
+            System.out.println("Codice errato");
+        }
+    }*/
+
+
+
+
+
+    public static boolean controllaStringaPresente(String stringaDaCercare, String nomeFile) throws IOException {
+        try (BufferedReader reader = new BufferedReader(new FileReader(nomeFile))) {
+            String linea;
+            while ((linea = reader.readLine()) != null) {
+                if (linea.contains(stringaDaCercare)) {
+                    return true;
+                                    }
+                                }
+                            }
+                            return false;
+                        }
+
+
+
+
+   /* private void caricaGiocatori() {
+        try (BufferedReader reader = new BufferedReader(new FileReader(FILE_GIOCATORI))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split(":");
+                if (parts.length >= 2) { // Assicura che la riga abbia almeno due parti separate da ":"
+                    String username = parts[0];
+                    String[] statistiche = parts[1].split(",");
+                    if (statistiche.length >= 2) { // Assicura che ci siano almeno due elementi nelle statistiche
+                        int partiteGiocate = Integer.parseInt(statistiche[0]);
+                        int partiteVinte = Integer.parseInt(statistiche[1]);
+                        // int partitePerse = Integer.parseInt(statistiche[2]);
+                        Giocatore giocatore = new Giocatore(username);
+                        Giocatori.add(giocatore);
+                    } else {
+                        System.err.println("Formato delle statistiche non valido nella riga: " + line);
+                    }
+                } else {
+                    System.err.println("Formato della riga non valido: " + line);
+                }
             }
         } catch (IOException e) {
             e.printStackTrace();
-            return;
+            mostraAlertErrore("Errore di caricamento", "Si è verificato un errore durante il caricamento dei dati dei giocatori.");
         }
+    }*/
 
-        // Scrivi le righe aggiornate nel file principale
-        try (PrintWriter writer = new PrintWriter(new FileWriter(nomeFile))) {
-            for (String line : updatedLines) {
-                writer.println(line);
+
+ /*   private void salvaGiocatori() {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_GIOCATORI))) {
+            for (Giocatore giocatore : Giocatori) {
+                String line = giocatore.getUsername() + ":" + giocatore.getPartiteGiocate() + "," + giocatore.getPartiteVinte(); //+ giocatore.getPartitePerse();
+                writer.write(line);
+                writer.newLine();
             }
         } catch (IOException e) {
             e.printStackTrace();
-            return;
+            mostraAlertErrore("Errore di salvataggio", "Si è verificato un errore durante il salvataggio dei dati dei giocatori.");
         }
-
-        //System.out.println("Partite giocate aggiornate per " + username);
-    }
+    }*/
 
 
 
-    // Metodo per tornare alla pagina precedente (PrimaPagina.fxml)
-    public void tornaIndietro(ActionEvent event) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("PrimaPagina.fxml"));
-        Parent root = loader.load();
-        Scene scene = new Scene(root);
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.setScene(scene);
-        stage.show();
-    }
 
-    // Metodo per iniziare una nuova partita e passare alla schermata del campo di gioco (Campo_gioco.fxml)
+
     @FXML
-    private void iniziaPartita(ActionEvent event) throws IOException {
-        // Verifica se la partita può iniziare
-        if (!partitaInCorso && listaGiocatoriPartita.size() == MAX_GIOCATORI) {
-            // Avvia la partita solo se ci sono 3 giocatori
+    public void tornaIndietro(ActionEvent event) {
+        try {
+            // Carica la vista precedente da un file FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("PrimaPagina.fxml"));
+            Parent root = loader.load();
+
+            // Configura la scena
+            Scene scene = new Scene(root);
+            Stage stage = new Stage();
+            stage.setScene(scene);
+
+            // Chiudi la finestra corrente (AccessoGiocatori)
+            Stage currentStage = (Stage) enterButton1.getScene().getWindow();
+            currentStage.close();
+
+            // Mostra la nuova finestra della vista precedente
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    public void iniziaPartita(ActionEvent event) {
+        try {
+            // Carica la vista del gioco da un file FXML
             FXMLLoader loader = new FXMLLoader(getClass().getResource("campoGioco.fxml"));
             Parent root = loader.load();
-            CampoGiocoController controller = loader.getController();
-            controller.setListaGiocatori(listaGiocatoriPartita); // Passa la lista dei giocatori al controller del campo di gioco
 
+            // Configura la scena
             Scene scene = new Scene(root);
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Stage stage = new Stage();
             stage.setScene(scene);
+
+            // Chiudi la finestra corrente (AccessoGiocatori)
+            Stage currentStage = (Stage) enterButton1.getScene().getWindow();
+            currentStage.close();
+
+            // Mostra la nuova finestra del gioco
             stage.show();
-            partitaInCorso = true; // Imposta la partita come in corso
-        } else if (partitaInCorso) {
-            System.out.println("C'è già una partita in corso.");
-        } else {
-            System.out.println("La partita non può iniziare finché non ci sono tutti i giocatori.");
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
-    public void setListaGiocatori(List<String> listaGiocatori) {
-        this.listaGiocatoriPartita = listaGiocatori;
-        mostraListaGiocatori();
-    }
-
-    private void mostraListaGiocatori() {
-        System.out.println("Lista giocatori nella partita:");
-        for (String giocatore : listaGiocatoriPartita) {
-            System.out.println("- " + giocatore);
-        }
-    }
-
 }
