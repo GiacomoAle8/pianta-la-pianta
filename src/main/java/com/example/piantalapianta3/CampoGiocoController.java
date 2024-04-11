@@ -9,6 +9,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
+import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -21,29 +22,60 @@ import java.nio.file.FileSystems;
 import java.nio.file.Path;
 public class CampoGiocoController implements Initializable {
 
-
-
     @FXML
-    private ImageView g1_riga1_pos1, g1_riga1_pos2, g1_riga1_pos3, g1_riga2_pos1, g1_riga2_pos2, g1_riga2_pos3,g1_riga3_pos1, g1_riga3_pos2,g1_riga4_pos1,g1_riga4_pos2,g1_riga4_pos3,g1_riga5_pos1,g1_riga5_pos2; // Esempio di ImageView per le carte del giocatore 1
-    @FXML
-    private ImageView g2_riga1_pos1, g2_riga1_pos2, g2_riga1_pos3; // Esempio di ImageView per le carte del giocatore 2
-    @FXML
-    private ImageView g3_riga1_pos1, g3_riga1_pos2, g3_riga1_pos3; // Esempio di ImageView per le carte del giocatore 3
-    private Mazzo mazzo;
-    private Map<Image, String> nomeCarte = new HashMap<>();
+    private ImageView g1_riga1_pos1, g1_riga1_pos2, g1_riga1_pos3, g1_riga2_pos1, g1_riga2_pos2, g1_riga2_pos3,
+        g1_riga3_pos1, g1_riga3_pos2, g1_riga4_pos1, g1_riga4_pos2, g1_riga4_pos3, g1_riga5_pos1, g1_riga5_pos2,
+        g2_riga1_pos1, g2_riga1_pos2, g2_riga1_pos3,
+        g2_riga2_pos1, g2_riga2_pos2, g2_riga2_pos3,
+        g2_riga3_pos1, g2_riga3_pos2,
+        g2_riga4_pos1, g2_riga4_pos2, g2_riga4_pos3,
+        g2_riga5_pos1, g2_riga5_pos2,
+        g3_riga1_pos1, g3_riga1_pos2, g3_riga1_pos3,
+        g3_riga2_pos1, g3_riga2_pos2, g3_riga2_pos3,
+        g3_riga3_pos1, g3_riga3_pos2,
+        g3_riga4_pos1, g3_riga4_pos2, g3_riga4_pos3,
+        g3_riga5_pos1, g3_riga5_pos2;
 
     public Button handleButtonInizia;
     public Button buttonPesca;
     public Button buttonScartare;
     public Button buttonGiocare;
 
+    private Mazzo mazzo;
     private List<String> listaGiocatoriPartita; // Lista dei nomi dei giocatori
     private int giocatoreCorrenteIndex = 0; // Indice del giocatore corrente nella lista dei giocatori
-    private Map<ImageView, Boolean> cardStates = new HashMap<>();
-    private Map<ImageView, Carta> carteAssociations = new HashMap<>();
-    private Map<ImageView, CartaInvisibile> carteAssociationsInv = new HashMap<>();
     private ImageView cartaIngrandita = null;
     private boolean haPescato = false; // Flag per indicare se il giocatore ha già pescato durante il suo turno
+
+    private Map<Image, String> nomeCarte = new HashMap<>();
+    private Map<ImageView, Boolean> cardStates = new HashMap<>();
+    private Map<ImageView, Carta> carteAssociations = new HashMap<>();
+    private Map<ImageView, Carta> carteGiocatoreCorrenteAssociations = new HashMap<>();
+    private Map<ImageView, CartaInvisibile> carteAssociationsInv = new HashMap<>();
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        // Inizializza lo stato dei bottoni
+        buttonPesca.setVisible(false); // Nascondi il pulsante "Pesca"
+        buttonScartare.setVisible(false); // Nascondi il pulsante "Scartare"
+        buttonGiocare.setVisible(false); // Nascondi il pulsante "Giocare"
+        // Inizializza lo stato delle carte
+        initializeCardStates();
+        // Inizializza le carte invisibili
+        initializeCarteInvisibili();
+    }
+
+    private void initializeCardStates() {
+        // Inizializza lo stato di tutte le carte come non ingrandite
+        cardStates.put(g1_riga1_pos1, false);
+        cardStates.put(g1_riga1_pos2, false);
+        cardStates.put(g1_riga1_pos3, false);
+        cardStates.put(g2_riga1_pos1, false);
+        cardStates.put(g2_riga1_pos2, false);
+        cardStates.put(g2_riga1_pos3, false);
+        cardStates.put(g3_riga1_pos1, false);
+        cardStates.put(g3_riga1_pos2, false);
+        cardStates.put(g3_riga1_pos3, false);
+    }
 
     public void handleiniziaPartita() {
         mazzo = new Mazzo(); // Inizializza il mazzo
@@ -105,7 +137,6 @@ public class CampoGiocoController implements Initializable {
      Se una delle ImageView è vuota, assegno l'immagine della carta pescata a quella posizione.
     Se tutte le posizioni sono occupate, la carta pescata non verrà visualizzata.*/
 
-
     @FXML
     private void handleCardClicked(MouseEvent event) {
         ImageView card = (ImageView) event.getSource();
@@ -135,64 +166,76 @@ public class CampoGiocoController implements Initializable {
      e impostiamo cartaIngrandita su null. Questo assicura che solo la carta attualmente
       ingrandita venga rimossa quando si clicca su "Scartare". */
 
-
-    // Metodo per gestire il gioco di una carta
-
-
     private void initializeCarteInvisibili() {
-        ImageView[][] campoGioco = new ImageView[][] {
-                {g1_riga2_pos1, g1_riga2_pos2, g1_riga2_pos3},
-                {g1_riga3_pos1, g1_riga3_pos2},
-                {g1_riga4_pos1, g1_riga4_pos2, g1_riga4_pos3},
-                {g1_riga5_pos1, g1_riga5_pos2}
+        CartaInvisibile[][] carteInvisibili = new CartaInvisibile[][]{
+                {new CartaInvisibile("SEME"), new CartaInvisibile("PALA"), new CartaInvisibile("ACQUA")},
+                {new CartaInvisibile("LUCE"), new CartaInvisibile("ACQUA")},
+                {new CartaInvisibile("LUCE"), new CartaInvisibile("FERTILIZZANTE"), new CartaInvisibile("ACQUA")},
+                {new CartaInvisibile("CESOIE"), new CartaInvisibile("CASSA")},
+                {new CartaInvisibile("SEME"), new CartaInvisibile("PALA"), new CartaInvisibile("ACQUA")},
+                {new CartaInvisibile("LUCE"), new CartaInvisibile("ACQUA")},
+                {new CartaInvisibile("LUCE"), new CartaInvisibile("FERTILIZZANTE"), new CartaInvisibile("ACQUA")},
+                {new CartaInvisibile("CESOIE"), new CartaInvisibile("CASSA")},
+                {new CartaInvisibile("SEME"), new CartaInvisibile("PALA"), new CartaInvisibile("ACQUA")},
+                {new CartaInvisibile("LUCE"), new CartaInvisibile("ACQUA")},
+                {new CartaInvisibile("LUCE"), new CartaInvisibile("FERTILIZZANTE"), new CartaInvisibile("ACQUA")},
+                {new CartaInvisibile("CESOIE"), new CartaInvisibile("CASSA")}
         };
 
-        for (int i = 0; i < campoGioco.length; i++) {
-            for (int j = 0; j < campoGioco[i].length; j++) {
-                ImageView cartaView = campoGioco[i][j];
-
-                // Verifica se la carta è invisibile
-                if (cartaView.getStyleClass().contains("invisibile")) {
-                    // Ottieni il nome della carta invisibile e crea un'istanza di CartaInvisibile
-                    String nomeCartaInvisibile = determinaNomeCartaINVISIBILI(cartaView);
-                    if (nomeCartaInvisibile != null) {
-                        CartaInvisibile cartaInvisibile = new CartaInvisibile(nomeCartaInvisibile);
-                        carteAssociationsInv.put(cartaView, cartaInvisibile);
-                    }
+        for (int i = 0; i < carteInvisibili.length; i++) {
+            for (int j = 0; j < carteInvisibili[i].length; j++) {
+                CartaInvisibile cartaInvisibile = carteInvisibili[i][j];
+                String nomeCartaInvisibile = cartaInvisibile.getId();
+                // Aggiungi l'associazione solo se il nome della carta non è vuoto
+                if (!nomeCartaInvisibile.isEmpty()) {
+                    // Trova l'ImageView corrispondente alla carta invisibile
+                    ImageView cartaView = getPosizioneCarta(i, j);
+                    System.out.println(nomeCartaInvisibile);
+                    System.out.println(i+ " " +j);
+                    // Aggiungi l'associazione nella HashMap
+                    carteAssociationsInv.put(cartaView, cartaInvisibile);
                 }
             }
         }
     }
 
-      public void handleGiocare() {
+    // Metodo per gestire il gioco di una carta
+    public void handleGiocare() {
         if (haPescato && cartaIngrandita != null) {
-            ImageView[] manoGiocatoreCorrente = getManoGiocatoreCorrente();
             ImageView cartaDaGiocare = null;
-            for (ImageView carta : manoGiocatoreCorrente) {
+            for (ImageView carta : getManoGiocatoreCorrente()) {
                 if (carta == cartaIngrandita) {
                     cartaDaGiocare = carta;
-                    System.out.println(cartaDaGiocare);
                     break;
                 }
             }
             if (cartaDaGiocare != null) {
-                // Ottieni il nome della carta
                 String nomeCartaDaGiocare = determinaNomeCarta(cartaDaGiocare);
                 if (nomeCartaDaGiocare != null) {
-                    // Controlla se nel campo di gioco è presente una carta invisibile con lo stesso nome
-                    int posizioneLibera = trovaPosizioneLibera(nomeCartaDaGiocare);
-                    if (posizioneLibera != -1) {
-                        // Sostituisci la carta invisibile con quella selezionata dal giocatore nella posizione libera
-                        ImageView cartaPosizioneLibera = getPosizioneCarta(giocatoreCorrenteIndex, posizioneLibera);
-                        cartaPosizioneLibera.setImage(cartaDaGiocare.getImage());
+                    // Trova la posizione libera nel campo del giocatore corrente
+                    ImageView posizioneLibera = trovaPosizioneLibera(nomeCartaDaGiocare, giocatoreCorrenteIndex);
+                    if (posizioneLibera != null) {
+                        // Imposta l'immagine della carta da giocare nella posizione libera
+                        posizioneLibera.setImage(cartaDaGiocare.getImage());
+                        // Rimuovi l'associazione della carta dalla mano del giocatore corrente
+                        carteAssociations.remove(cartaDaGiocare);
+                        // Rimuovi l'associazione della carta invisibile sostituita dalla mappa
+                        carteAssociationsInv.remove(posizioneLibera);// Memorizza l'associazione della carta giocata nel campo del giocatore corrente
+                      //  carteGiocatoreCorrenteAssociations.put(cartaPosizioneLibera, carteAssociations.get(cartaDaGiocare));
+   //IMPORTANTE SE SERVE RIMETTI                   //  carteGiocatoreCorrenteAssociations.put(posizioneLibera, carteAssociations.get(cartaDaGiocare));
+                        // Rimuovi l'immagine della carta giocata dalla mano del giocatore corrente
                         cartaDaGiocare.setImage(null);
-                        // Passa al giocatore successivo
+                        // Passa al prossimo giocatore
                         passaAlProssimoGiocatore();
+                    } else {
+                        System.err.println("Nessuna posizione libera trovata per la carta " + nomeCartaDaGiocare);
                     }
                 } else {
                     System.err.println("Il nome della carta è null. Assicurati che determinaNomeCarta() restituisca un valore non null.");
                 }
             }
+        } else {
+            System.err.println("Il giocatore non ha pescato una carta o non è stata selezionata alcuna carta.");
         }
     }
 
@@ -213,65 +256,121 @@ public class CampoGiocoController implements Initializable {
         CartaInvisibile carta = carteAssociationsInv.get(cartaImageView);
         if (carta != null) {
             // Se l'istanza di Carta è presente, ottieni il nome della carta
+            System.out.println(carta.getId());
             return carta.getId();
         } else {
             // Gestisci il caso in cui non ci sia nessuna istanza di Carta associata
+            System.out.println("posizione già occupata");
             return "Nome non disponibile";
         }
     }
+    public ImageView trovaPosizioneLibera(String nomeCarta, int giocatoreCorrenteIndex) {
+        ImageView[][] campoGiocoGiocatoreCorrente = null;
+        switch (giocatoreCorrenteIndex) {
+            case 0:
+                campoGiocoGiocatoreCorrente = new ImageView[][] {
+                        {g1_riga2_pos1, g1_riga2_pos2, g1_riga2_pos3},
+                        {g1_riga3_pos1, g1_riga3_pos2},
+                        {g1_riga4_pos1, g1_riga4_pos2, g1_riga4_pos3},
+                        {g1_riga5_pos1, g1_riga5_pos2}
+                };
+                break;
+            case 1:
+                campoGiocoGiocatoreCorrente = new ImageView[][] {
+                        {g2_riga2_pos1, g2_riga2_pos2, g2_riga2_pos3},
+                        {g2_riga3_pos1, g2_riga3_pos2},
+                        {g2_riga4_pos1, g2_riga4_pos2, g2_riga4_pos3},
+                        {g2_riga5_pos1, g2_riga5_pos2}
+                };
+                break;
+            case 2:
+                campoGiocoGiocatoreCorrente = new ImageView[][] {
+                        {g3_riga2_pos1, g3_riga2_pos2, g3_riga2_pos3},
+                        {g3_riga3_pos1, g3_riga3_pos2},
+                        {g3_riga4_pos1, g3_riga4_pos2, g3_riga4_pos3},
+                        {g3_riga5_pos1, g3_riga5_pos2}
+                };
+                break;
+            default:
+                System.err.println("Turno non valido.");
+                return null;
+        }
+        int livelloCorrente=0;
 
-
-
-    public int trovaPosizioneLibera(String nomeCarta) {
-        ImageView[][] campoGioco = new ImageView[][] {
-                {g1_riga2_pos1, g1_riga2_pos2, g1_riga2_pos3},
-                {g1_riga3_pos1, g1_riga3_pos2, },
-                {g1_riga4_pos1, g1_riga4_pos2,g1_riga4_pos3},
-                {g1_riga5_pos1, g1_riga5_pos2}
-        };
-        if (nomeCarta != null) {
-            for (int i = 0; i < campoGioco.length; i++) {
-                for (int j = 0; j < campoGioco[i].length; j++) {
-                    ImageView carta = campoGioco[i][j];
+        while (livelloCorrente < campoGiocoGiocatoreCorrente.length) {
+            boolean rigaCompleta = isRigaCompleta(giocatoreCorrenteIndex, livelloCorrente);
+            System.out.println(rigaCompleta);
+            if (!rigaCompleta) {
+                // Se la riga del livello corrente non è completa, cerca la posizione libera in questo livello
+                for (int j = 0; j < campoGiocoGiocatoreCorrente[livelloCorrente].length; j++) {
+                    ImageView carta = campoGiocoGiocatoreCorrente[livelloCorrente][j];
                     String nomeCartaInvisibile = determinaNomeCartaINVISIBILI(carta);
-                    System.out.println(nomeCartaInvisibile);
                     if (nomeCarta.equals(nomeCartaInvisibile)) {
-                        return j; // Restituisce l'indice della posizione libera nella riga corrente
+                        return carta; // Restituisce l'ImageView della carta trovata
                     }
                 }
+                // Se non trova una posizione libera nel livello corrente, esci dal ciclo
+                break;
+
+            }
+            else {
+                // Se la riga del livello corrente è completa, passa al livello successivo
+                livelloCorrente++;
+                System.out.println("sei a livello: "+livelloCorrente);
             }
         }
-        return -1; // Nessuna posizione libera trovata o nomeCarta è null
+        return null; // Nessuna posizione libera trovata o nomeCarta è null
     }
-            /*for (int i = 0; i < campoGioco.length; i++) {
-                for (int j = 0; j < campoGioco[i].length; j++) {
-                    ImageView carta = campoGioco[i][j];
-                    System.out.println(determinaNomeCartaINVISIBILI(carta));
-                    if (nomeCarta.equals(determinaNomeCartaINVISIBILI(carta))) {
-                        System.out.println(j);
-                        return j; // Restituisce l'indice della posizione libera nella riga corrente
+      /*  if (nomeCarta != null) {
+            for (int i = 0; i < campoGiocoGiocatoreCorrente.length; i++) {
+                boolean rigaCompleta = isRigaCompleta(giocatoreCorrenteIndex, i);
+                while(rigaCompleta)
+                    i++;
+                    for (int j = 0; j < campoGiocoGiocatoreCorrente[i].length; j++) {
+                        ImageView carta = campoGiocoGiocatoreCorrente[i][j];
+                        System.out.println(carta);
+                        String nomeCartaInvisibile = determinaNomeCartaINVISIBILI(carta);
+                        System.out.println(nomeCartaInvisibile);
+                        System.out.println(i + " " + j);
+                        if (nomeCarta.equals(nomeCartaInvisibile)) {
+                            return carta; // Restituisce l'ImageView della carta trovata
+                        }
                     }
                 }
             }
-        }
-        return -1; // Nessuna posizione libera trovata o nomeCarta è null
+        return null; // Nessuna posizione libera trovata o nomeCarta è null
     }*/
 
-
-    private ImageView getPosizioneCarta(int giocatoreIndex, int posizioneIndex) {
+    private ImageView getPosizioneCarta( int i, int j) {
         // Restituisce l'ImageView corrispondente alla posizione specificata del giocatore specificato
         // Questa implementazione dipenderà dalla tua struttura di dati e dalla rappresentazione delle carte nel campo di gioco
-        ImageView[][] campoGioco = new ImageView[][] {
-                {g1_riga1_pos1, g1_riga1_pos2, g1_riga1_pos3},
-                {g2_riga1_pos1, g2_riga1_pos2, g2_riga1_pos3},
-                {g3_riga1_pos1, g3_riga1_pos2, g3_riga1_pos3}
-        };
-        return campoGioco[giocatoreIndex][posizioneIndex];
+        ImageView[][] campoGioco = null;
+        //   switch (giocatoreIndex) {
+        //     case 0:
+        campoGioco= new ImageView[][]{
+                {g1_riga2_pos1, g1_riga2_pos2, g1_riga2_pos3},
+                {g1_riga3_pos1, g1_riga3_pos2},
+                {g1_riga4_pos1, g1_riga4_pos2, g1_riga4_pos3},
+                {g1_riga5_pos1, g1_riga5_pos2},
+                {g2_riga2_pos1, g2_riga2_pos2, g2_riga2_pos3},
+                {g2_riga3_pos1, g2_riga3_pos2},
+                {g2_riga4_pos1, g2_riga4_pos2, g2_riga4_pos3},
+                {g2_riga5_pos1, g2_riga5_pos2},
+                {g3_riga2_pos1, g3_riga2_pos2, g3_riga2_pos3},
+                {g3_riga3_pos1, g3_riga3_pos2},
+                {g3_riga4_pos1, g3_riga4_pos2, g3_riga4_pos3},
+                {g3_riga5_pos1, g3_riga5_pos2}};
+
+        if (i >= 0 && i < campoGioco.length && j >= 0 && j < campoGioco[i].length) {
+            System.out.println("Campo gioco: "+campoGioco[i][j]);
+            return campoGioco[i][j];
+        } else {
+            System.out.println(i + " " + j);
+            System.err.println("Indice posizione non valido.");
+            return null;
+        }
     }
-
-
-
-    public void handleScartare() {
+       public void handleScartare() {
         if (haPescato && cartaIngrandita != null) {
                 // Verifica se la carta ingrandita appartiene alla mano del giocatore corrente
                 ImageView[] manoGiocatoreCorrente = getManoGiocatoreCorrente();
@@ -286,12 +385,7 @@ public class CampoGiocoController implements Initializable {
             // Passa al giocatore successivo
             passaAlProssimoGiocatore();
         }
-
-
     }
-
-
-
 
     private void passaAlProssimoGiocatore() {
         buttonPesca.setVisible(true);
@@ -320,30 +414,6 @@ public class CampoGiocoController implements Initializable {
                 return new ImageView[]{};
         }
     }
-    @Override
-    public void initialize(URL url, ResourceBundle resourceBundle) {
-        // Inizializza lo stato dei bottoni
-        buttonPesca.setVisible(false); // Nascondi il pulsante "Pesca"
-        buttonScartare.setVisible(false); // Nascondi il pulsante "Scartare"
-        buttonGiocare.setVisible(false); // Nascondi il pulsante "Giocare"
-        // Inizializza lo stato delle carte
-        initializeCardStates();
-        // Inizializza le carte invisibili
-        initializeCarteInvisibili();
-    }
-
-    private void initializeCardStates() {
-        // Inizializza lo stato di tutte le carte come non ingrandite
-        cardStates.put(g1_riga1_pos1, false);
-        cardStates.put(g1_riga1_pos2, false);
-        cardStates.put(g1_riga1_pos3, false);
-        cardStates.put(g2_riga1_pos1, false);
-        cardStates.put(g2_riga1_pos2, false);
-        cardStates.put(g2_riga1_pos3, false);
-        cardStates.put(g3_riga1_pos1, false);
-        cardStates.put(g3_riga1_pos2, false);
-        cardStates.put(g3_riga1_pos3, false);
-    }
 
 
     //metodo per rimettere la carta selezionata precedentemente a grandezza naturale
@@ -354,6 +424,71 @@ public class CampoGiocoController implements Initializable {
                 card.setFitHeight(card.getFitHeight() / 1.2);
                 cardStates.put(card, false);
             }
+        }
+    }
+    public boolean isRigaCompleta(int giocatoreCorrenteIndex, int livelloCorrente) {
+        // Ottieni la riga corrente del campo di gioco del giocatore corrente
+        ImageView[] rigaLivelloCorrente = getRigaLivelloCorrente(giocatoreCorrenteIndex, livelloCorrente);
+
+        // Conta il numero di ImageView nulle nella riga corrente
+        int conteggioNulle = 0;
+        for (ImageView carta : rigaLivelloCorrente) {
+            CartaInvisibile cartaInvisibile = carteAssociationsInv.get(carta);
+            if (cartaInvisibile != null) {
+                conteggioNulle++;
+            }
+        }
+
+
+        // Se tutte le ImageView nella riga corrente sono nulle, la riga è completa
+        if (conteggioNulle == 0)
+            return true;
+        else
+            return false;
+    }
+
+    private ImageView[] getRigaLivelloCorrente(int giocatoreCorrenteIndex, int livelloCorrente) {
+        ImageView[][] campoGiocoGiocatoreCorrente = null;
+
+        // Determina il campo di gioco del giocatore corrente in base all'indice del giocatore
+        switch (giocatoreCorrenteIndex) {
+            case 0:
+                campoGiocoGiocatoreCorrente = new ImageView[][] {
+                        {g1_riga2_pos1, g1_riga2_pos2, g1_riga2_pos3},
+                        {g1_riga3_pos1, g1_riga3_pos2},
+                        {g1_riga4_pos1, g1_riga4_pos2, g1_riga4_pos3},
+                        {g1_riga5_pos1, g1_riga5_pos2}
+                };
+                break;
+            case 1:
+                campoGiocoGiocatoreCorrente = new ImageView[][] {
+                        {g2_riga2_pos1, g2_riga2_pos2, g2_riga2_pos3},
+                        {g2_riga3_pos1, g2_riga3_pos2},
+                        {g2_riga4_pos1, g2_riga4_pos2, g2_riga4_pos3},
+                        {g2_riga5_pos1, g2_riga5_pos2}
+                };
+                break;
+            case 2:
+                campoGiocoGiocatoreCorrente = new ImageView[][] {
+                        {g3_riga2_pos1, g3_riga2_pos2, g3_riga2_pos3},
+                        {g3_riga3_pos1, g3_riga3_pos2},
+                        {g3_riga4_pos1, g3_riga4_pos2, g3_riga4_pos3},
+                        {g3_riga5_pos1, g3_riga5_pos2}
+                };
+                break;
+            default:
+                System.err.println("Indice giocatore non valido.");
+                return new ImageView[0];
+        }
+
+        // Controlla se il livello corrente è valido
+        if (livelloCorrente >= 0 && livelloCorrente < campoGiocoGiocatoreCorrente.length) {
+            return campoGiocoGiocatoreCorrente[livelloCorrente];
+
+
+        } else {
+            System.err.println("Livello non valido.");
+            return new ImageView[0];
         }
     }
 

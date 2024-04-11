@@ -40,7 +40,7 @@ public class Mazzo {
         return mazzo.pop();
     }
 
-    public int numeroDiCarte() {
+ /*   public int numeroDiCarte() {
         return mazzo.size();
     }
 
@@ -59,5 +59,5 @@ public class Mazzo {
         } else {
             return null;
         }
-    }
+    }*/
 }
