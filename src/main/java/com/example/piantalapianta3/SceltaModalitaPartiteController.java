@@ -44,9 +44,7 @@ public class SceltaModalitaPartiteController {
         Stage currentStage = (Stage) rootPane.getScene().getWindow();
         currentStage.setScene(newScene);
 
-        // Passa il numero massimo di giocatori alla nuova schermata
-        GestioneGiocatoriController controller = loader.getController();
-        controller.setMaxGiocatori(maxGiocatori);
+
     }
     private void loadSchermataTorneo(int maxGiocatori) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("SchermataTorneo.fxml"));
@@ -54,8 +52,6 @@ public class SceltaModalitaPartiteController {
         Stage currentStage = (Stage) rootPane.getScene().getWindow();
         currentStage.setScene(newScene);
 
-        // Passa il numero massimo di giocatori alla nuova schermata
-        SchermataTorneoController controller = loader.getController();
-        controller.setMaxGiocatori(maxGiocatori);
+
     }
 }

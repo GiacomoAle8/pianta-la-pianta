@@ -2,11 +2,14 @@ package com.example.piantalapianta3;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+
+import java.io.IOException;
 
 public class PrimaPaginaController {
     @FXML
@@ -42,8 +45,7 @@ public class PrimaPaginaController {
     }
 
     @FXML
-    void handleBtnGiocatore(ActionEvent event) {
-        // Metodo chiamato quando viene cliccato il pulsante Giocatore
+    private void handleBtnGiocatore(ActionEvent event) {
         try {
             // Carica la vista del giocatore da un file FXML
             FXMLLoader loader = new FXMLLoader(getClass().getResource("Accesso_Giocatori.fxml"));
@@ -55,16 +57,18 @@ public class PrimaPaginaController {
             stage.setScene(scene);
 
             // Chiudi la finestra corrente (pagina iniziale)
-            Stage currentStage = (Stage) giocatore.getScene().getWindow();
+            Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             currentStage.close();
 
             // Mostra la nuova finestra del giocatore
             stage.show();
 
-        } catch (Exception e) {
+        } catch (IOException e) {
             e.printStackTrace();
+            // Gestisci eventuali eccezioni durante il caricamento della vista del giocatore
         }
     }
+
 
 
 
