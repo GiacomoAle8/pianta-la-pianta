@@ -392,7 +392,7 @@ public class CampoGiocoController implements Initializable {
         buttonGiocare.setVisible(false);
         buttonScartare.setVisible(false);
         // Incrementa l'indice del giocatore corrente e verifica se è necessario tornare al primo giocatore
-        giocatoreCorrenteIndex = (giocatoreCorrenteIndex + 1) % listaGiocatoriPartita.size();
+        giocatoreCorrenteIndex = (giocatoreCorrenteIndex + 1) % 3;// listaGiocatoriPartita.size();
 
         haPescato = false; // Resetta il flag dopo che il giocatore ha giocato o scartato una carta
     }
