@@ -3,6 +3,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
+import java.util.Stack;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
@@ -42,6 +43,7 @@ public class CampoGiocoController implements Initializable {
     public Button buttonGiocare;
 
     private Mazzo mazzo;
+    private Stack<Carta>carteScartate = new Stack<>();
     private List<String> listaGiocatoriPartita; // Lista dei nomi dei giocatori
     private int giocatoreCorrenteIndex = 0; // Indice del giocatore corrente nella lista dei giocatori
     private ImageView cartaIngrandita = null;
@@ -121,21 +123,23 @@ public class CampoGiocoController implements Initializable {
     private void pescaCarta(ImageView pos1, ImageView pos2, ImageView pos3) {
         // Pesca una carta dal mazzo
         Carta cartaCasuale = mazzo.pesca();
-        // Assegna le immagini delle carte ai ImageView vuoti
-        if (pos1.getImage() == null) {
-            pos1.setImage(cartaCasuale.getImageView().getImage());
-            carteAssociations.put(pos1, cartaCasuale); // Aggiungi l'associazione
-        } else if (pos2.getImage() == null) {
-            pos2.setImage(cartaCasuale.getImageView().getImage());
-            carteAssociations.put(pos2, cartaCasuale); // Aggiungi l'associazione
-        } else if (pos3.getImage() == null) {
-            pos3.setImage(cartaCasuale.getImageView().getImage());
-            carteAssociations.put(pos3, cartaCasuale); // Aggiungi l'associazione
-        }
-    } /*In questo modo, controllo se l'immagine associata a ciascuna ImageView è null,
+         {
+            // Assegna le immagini delle carte ai ImageView vuoti
+            if (pos1.getImage() == null) {
+                pos1.setImage(cartaCasuale.getImageView().getImage());
+                carteAssociations.put(pos1, cartaCasuale); // Aggiungi l'associazione
+            } else if (pos2.getImage() == null) {
+                pos2.setImage(cartaCasuale.getImageView().getImage());
+                carteAssociations.put(pos2, cartaCasuale); // Aggiungi l'associazione
+            } else if (pos3.getImage() == null) {
+                pos3.setImage(cartaCasuale.getImageView().getImage());
+                carteAssociations.put(pos3, cartaCasuale); // Aggiungi l'associazione
+            }
+        } /*In questo modo, controllo se l'immagine associata a ciascuna ImageView è null,
      il che indica che la posizione è vuota e può essere usata per visualizzare la carta pescata.
      Se una delle ImageView è vuota, assegno l'immagine della carta pescata a quella posizione.
     Se tutte le posizioni sono occupate, la carta pescata non verrà visualizzata.*/
+    }
 
     @FXML
     private void handleCardClicked(MouseEvent event) {
@@ -374,9 +378,17 @@ public class CampoGiocoController implements Initializable {
         if (haPescato && cartaIngrandita != null) {
                 // Verifica se la carta ingrandita appartiene alla mano del giocatore corrente
                 ImageView[] manoGiocatoreCorrente = getManoGiocatoreCorrente();
+               if(Mazzo.mazzoRimescolato == true) {
+                   carteScartate.clear();
+                   Mazzo.mazzoRimescolato = false;
+                   System.out.println("pila di carte scartate ripulita");
+               }
                 for (ImageView carta : manoGiocatoreCorrente) {
                     if (carta == cartaIngrandita) {
-                        // Rimuovi l'immagine dalla carta selezionata solo se è nella mano del giocatore corrente
+                        // Rimuovi l'immagine dalla carta selezionata solo se è nella mano del giocatore corrente e la aggiunge alla pila carteScartate
+                        Carta cartaScartata = carteAssociations.get(carta);
+                        carteScartate.push(cartaScartata);
+                        mazzo.setCarteScartate(carteScartate);
                         cartaIngrandita.setImage(null);
                         cartaIngrandita = null;
                         break; // Esci dal ciclo una volta gestita la carta
