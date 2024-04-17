@@ -83,10 +83,10 @@ public class AccessoGiocatoriController {
 
     @FXML
     private void aggiungiGiocatori(ActionEvent event) {
-        stampaListaGiocatori();
+       // stampaListaGiocatori();
 
         // System.out.println(codice);
-        System.out.println(codicePartitaGenerato);
+     //   System.out.println(codicePartitaGenerato);
          AggiuntaGiocatori.setDisable(true);
         for (Partecipante giocatore : listaGiocatoriPartita) {
             //Verifico se il giocatore è un'istanza di Giocatore e quindi un giocatore umano
@@ -113,8 +113,8 @@ public class AccessoGiocatoriController {
                 // Pulisci i campi di input
                 codiceField.clear();
                 usernameField.clear();
-                // Abilita nuovamente il pulsante "Aggiungi Giocatori"
-                AggiuntaGiocatori.setDisable(false);
+
+
 
 
             }
@@ -124,7 +124,9 @@ public class AccessoGiocatoriController {
         // Controllo se il numero di giocatori umani loggati è maggiore del massimo
         if (giocatoriUmaniLoggati > numGiocatoriUmani) {
             mostraAlertErrore("Massimo numero di giocatori raggiunto", "Hai raggiunto il massimo numero di giocatori consentiti.");
+            AggiuntaGiocatori.setDisable(false);
             return;
+
         }
 
         // Controllo se tutti i giocatori umani hanno effettuato il login

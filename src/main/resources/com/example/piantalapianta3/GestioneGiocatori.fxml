@@ -64,18 +64,18 @@
             <Font name="Algerian" size="16.0" />
          </font>
       </Button>
-      <TextField layoutX="224.0" layoutY="186.0" />
-      <Label layoutX="272.0" layoutY="248.0" text="Label" textFill="#0dff00">
+      <TextField fx:id="usernameField" layoutX="224.0" layoutY="186.0" />
+      <Label fx:id="labelGiocatore1" layoutX="272.0" layoutY="248.0" text="Label" textFill="#0dff00">
          <font>
             <Font name="Algerian" size="18.0" />
          </font>
       </Label>
-      <Label layoutX="271.0" layoutY="279.0" text="Label" textFill="#0dff00">
+      <Label fx:id="labelGiocatore2" layoutX="271.0" layoutY="279.0" text="Label" textFill="#0dff00">
          <font>
             <Font name="Algerian" size="18.0" />
          </font>
       </Label>
-      <Label layoutX="271.0" layoutY="316.0" text="Label" textFill="#0dff00">
+      <Label fx:id="labelGiocatore3" layoutX="271.0" layoutY="316.0" text="Label" textFill="#0dff00">
          <font>
             <Font name="Algerian" size="18.0" />
          </font>

@@ -18,20 +18,22 @@ public class Giocatore  extends Partecipante {
     private int partitePerse;
     private int partiteVinte;
     private int torneiVinti;
+    private String username;
 
     private static final String FILE_GIOCATORI = "giocatori.txt";
 
-    public Giocatore(){
+   public Giocatore( )    {
        super("Giocatore");
-    }
-
-
-   public Giocatore(String username )    {
-       super(username);
        this.partiteGiocate = 0;
        this.partiteVinte = 0;
        this.partitePerse = 0;
 
+    }
+    public Giocatore(String username){
+       super(username);
+        this.partiteGiocate = 0;
+        this.partiteVinte = 0;
+        this.partitePerse = 0;
     }
 
     public void incrementaPartiteGiocate() {

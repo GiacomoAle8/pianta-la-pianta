@@ -40,7 +40,7 @@ public class SchermataTorneoController implements Initializable {
     private List<String> listaGiocatori = new ArrayList<>();
 
     // Utilizziamo un Singleton per condividere il codice
-    private SharedData sharedData = SharedData.getInstance();
+   // private SharedData sharedData = SharedData.getInstance();
 
     private int maxGiocatori;
 
@@ -60,7 +60,7 @@ public class SchermataTorneoController implements Initializable {
         // Logica per generare un codice casuale solo se non è già stato generato
         codicePartitaGenerato = generareCodiceCasuale();
         // Imposta il codice generato nella SharedData
-        sharedData.setCodiceGenerato(codicePartitaGenerato);
+        //sharedData.setCodiceGenerato(codicePartitaGenerato);
         // Imposta il codice generato nel TextField
         codicePartitaField.setText(codicePartitaGenerato);
     }
