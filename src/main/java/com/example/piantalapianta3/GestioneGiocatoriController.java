@@ -8,10 +8,11 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
-import java.io.IOException;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -19,7 +20,7 @@ import java.util.Random;
 public class GestioneGiocatoriController {
 
     @FXML
-    private  TextField codicePartitaField;
+    private TextField codicePartitaField;
 
     private static final int MAX_GIOCATORI = 3;
 
@@ -33,9 +34,13 @@ public class GestioneGiocatoriController {
     @FXML
     private Label labelGiocatore3;
     private boolean aggiuntaGiocatoreInCorso = false; // dichiarazione del flag
-    @FXML private TextField usernameField;
+    @FXML
+    private TextField usernameField;
+    @FXML private TextArea fileContentTextArea;
 
-
+    public void inizialize(){
+        fileContentTextArea = new TextArea();
+    }
     @FXML
     public void generaCodice() {
         codicePartitaGenerato = generareCodiceCasuale();
@@ -47,12 +52,11 @@ public class GestioneGiocatoriController {
     }
 
 
-
-    public static  String getCodicePartitaGenerato(){
+    public static String getCodicePartitaGenerato() {
         return codicePartitaGenerato;
     }
 
-    public static List<Partecipante> getListaGiocatoriPartita(){
+    public static List<Partecipante> getListaGiocatoriPartita() {
         return listaGiocatoriPartita;
     }
 
@@ -69,34 +73,73 @@ public class GestioneGiocatoriController {
         return codiceCasuale.toString();
     }
 
-     @FXML
+    @FXML
     private void aggiungiAllaPartita() {
 
-         String username = usernameField.getText().trim();
-         // Verifica se il campo del nome utente non è vuoto
-         if (!username.isEmpty()) {
-             // aggiungi i giocatori umani alla partita
-             if (listaGiocatoriPartita.size() < MAX_GIOCATORI) {
-                 //Crea un nuovo giocatore
-                 Giocatore nuovoGiocatore = new Giocatore(username);
-                 // Aggiungi il giocatore alla lista
-                 listaGiocatoriPartita.add(nuovoGiocatore);
+        String username = usernameField.getText().trim();
+        // Verifica se il campo del nome utente non è vuoto
+        if (!username.isEmpty()) {
+            // aggiungi i giocatori umani alla partita
+            if (listaGiocatoriPartita.size() < MAX_GIOCATORI) {
+                //Crea un nuovo giocatore
+                Giocatore nuovoGiocatore = new Giocatore(username);
+                // Aggiungi il giocatore alla lista
+                listaGiocatoriPartita.add(nuovoGiocatore);
 
-                 // Aggiorna le label dei giocatori
-                 updatePlayerLabels(username, listaGiocatoriPartita.size() - 1);
+                // Aggiorna le label dei giocatori
+                updatePlayerLabels(username, listaGiocatoriPartita.size() - 1);
+                // Scrivi il giocatore nel file CSV
+                writePlayerToFile(nuovoGiocatore);
 
-                 // Pulisci il TextField per l'inserimento del prossimo nome utente
-                 usernameField.clear();
+                // Pulisci il TextField per l'inserimento del prossimo nome utente
+                usernameField.clear();
 
-             } else {
-                 // Gestisci il caso in cui non ci sia spazio disponibile per ulteriori giocatori
-                 System.out.println("La partita è già al completo");
-             }
-         }else {
-                 // Gestisci il caso in cui il campo del nome utente sia vuoto
-                 System.out.println("Inserisci un nome utente valido");
-             }
-     }
+            } else {
+                // Gestisci il caso in cui non ci sia spazio disponibile per ulteriori giocatori
+                System.out.println("La partita è già al completo");
+                String filePath = generateFilePathForPartita();
+                displayFileContent(filePath);
+            }
+        } else {
+            // Gestisci il caso in cui il campo del nome utente sia vuoto
+            System.out.println("Inserisci un nome utente valido");
+        }
+    }
+
+    private void writePlayerToFile(Giocatore giocatore) {
+        String filePath = generateFilePathForPartita();
+        try (PrintWriter writer = new PrintWriter(new FileWriter(filePath, true))) {
+            // Formatta i dati del giocatore in modo più estetico
+            String formattedData = String.format("%-20s | %-15s | %-15s%n", giocatore.getUsername(), giocatore.getPartiteVinte(), giocatore.getPartiteGiocate());
+            writer.write(formattedData);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    private String generateFilePathForPartita() {
+        String codicePartita = getCodicePartitaGenerato(); // Genera il codice univoco per la partita
+        return codicePartita + ".csv"; // Restituisce il percorso del file CSV per la partita
+    }
+
+    public void displayFileContent(String filePath) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+           StringBuilder content = new StringBuilder();
+            String line;
+            while ((line = reader.readLine()) != null) {
+                content.append(line).append("\n");
+            }
+            //visualizza il contenuto nella TextArea
+            fileContentTextArea.setText(content.toString());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+    }
+
+
 
     private void updatePlayerLabels(String username, int i) {
         switch (i) {
