@@ -15,12 +15,12 @@
 
 <AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.AccessoGiocatoriController">
    <children>
-      <Button fx:id="iniziaPartita" alignment="CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="334.0" mnemonicParsing="false" onAction="#iniziaPartita" prefHeight="40.0" prefWidth="202.0" text="INIZIA PARTITA" textAlignment="CENTER" textFill="#0c8e19">
+      <Button fx:id="iniziaPartita" alignment="CENTER" contentDisplay="CENTER" layoutX="198.0" layoutY="251.0" mnemonicParsing="false" onAction="#iniziaPartita" prefHeight="40.0" prefWidth="202.0" text="INIZIA PARTITA" textAlignment="CENTER" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="16.0" />
          </font>
       </Button>
-      <TextField fx:id="codiceField" alignment="CENTER" layoutX="160.0" layoutY="130.0" prefHeight="26.0" prefWidth="211.0" promptText="CODICE PARTITA">
+      <TextField fx:id="codiceField" alignment="CENTER" layoutX="194.0" layoutY="173.0" prefHeight="26.0" prefWidth="211.0" promptText="CODICE PARTITA">
          <font>
             <Font name="System Italic" size="12.0" />
          </font>
@@ -38,9 +38,9 @@
             <Font name="Algerian" size="16.0" />
          </font>
       </Button>
-      <Text fill="#0dff00" layoutX="134.0" layoutY="102.0" stroke="#208912" strokeType="OUTSIDE" text="inserire codice partita:" textAlignment="CENTER" wrappingWidth="211.20000000000005">
+      <Text fill="#0dff00" layoutX="161.0" layoutY="103.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="inserire codice partita" textAlignment="CENTER" wrappingWidth="276.8000366210938">
          <font>
-            <Font name="Algerian" size="16.0" />
+            <Font name="Algerian" size="32.0" />
          </font>
          <effect>
             <Blend mode="COLOR_BURN" />
@@ -59,7 +59,6 @@
          </effect>
       </ImageView>
       <Label layoutX="120.0" layoutY="299.0" text="Label" />
-      <Label fx:id="errorLabel" layoutX="253.0" layoutY="345.0" text="Error" />
    </children>
    <stylesheets>
       <URL value="@../../../sfondo.css" />

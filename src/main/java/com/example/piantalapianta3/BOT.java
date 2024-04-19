@@ -3,8 +3,8 @@ package com.example.piantalapianta3;
 public class BOT extends Partecipante {
     private String strategia;
 
-    public BOT() {
-        super( "Bot");
+    public BOT(String username) {
+        super(username);
 
     }
 

@@ -45,7 +45,7 @@ public class CampoGiocoController implements Initializable {
 
     private Mazzo mazzo;
     private Stack<Carta>carteScartate = new Stack<>();
-    private List<String> listaGiocatoriPartita; // Lista dei nomi dei giocatori
+    private List<Giocatore> listaGiocatoriPartita; // Lista dei nomi dei giocatori
     private int giocatoreCorrenteIndex = 0; // Indice del giocatore corrente nella lista dei giocatori
     private ImageView cartaIngrandita = null;
     private boolean haPescato = false; // Flag per indicare se il giocatore ha già pescato durante il suo turno
@@ -417,9 +417,6 @@ public class CampoGiocoController implements Initializable {
         haPescato = false; // Resetta il flag dopo che il giocatore ha giocato o scartato una carta
     }
 
-    public void setListaGiocatori(List<String> listaGiocatoriPartita) {
-        this.listaGiocatoriPartita = listaGiocatoriPartita; //questo metodo direi che possiamo eliminarlo non credo serva
-    }
 
     // Metodo per ottenere la mano del giocatore corrente utilizzando l'indice del giocatore
     private ImageView[] getManoGiocatoreCorrente() {

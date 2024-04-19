@@ -1,0 +1,4 @@
+.root{
+    -fx-background-image: url('pagina1_torneo.png');
+    -fx-background-size: cover;
+}
