@@ -51,7 +51,7 @@ public class Torneo {
     }
 
     // Metodo per giocare la partita corrente nel torneo
-    public void giocaPartitaCorrente() {
+ /*   public void giocaPartitaCorrente() {
         Partita partitaCorrente = getPartitaCorrente();
         if (partitaCorrente != null) {
             partitaCorrente.avviaPartita();
@@ -63,7 +63,7 @@ public class Torneo {
         } else {
             // Nessuna partita corrente disponibile
         }
-    }
+    }*/
 
     private Partita getPartitaCorrente() {
         // Controlla se l'indice della partita corrente è valido

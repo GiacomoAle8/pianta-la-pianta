@@ -27,6 +27,7 @@ public class AccessoGiocatoriController {
     @FXML
     private TextField codiceField;
 
+    private Button tornaIndietro;
     @FXML
     private Label errorLabel;
 
@@ -291,7 +292,7 @@ public class AccessoGiocatoriController {
             stage.setScene(scene);
 
             // Chiudi la finestra corrente (AccessoGiocatori)
-            Stage currentStage = (Stage) enterButton1.getScene().getWindow();
+            Stage currentStage = (Stage) tornaIndietro.getScene().getWindow();
             currentStage.close();
 
             // Mostra la nuova finestra della vista precedente
@@ -314,7 +315,7 @@ public class AccessoGiocatoriController {
             stage.setScene(scene);
 
             // Chiudi la finestra corrente (AccessoGiocatori)
-            Stage currentStage = (Stage) enterButton1.getScene().getWindow();
+            Stage currentStage = (Stage) iniziaPartita.getScene().getWindow();
             currentStage.close();
 
             // Mostra la nuova finestra del gioco
