@@ -22,7 +22,7 @@ public class Giocatore  extends Partecipante {
 
     private static final String FILE_GIOCATORI = "giocatori.txt";
 
-   public Giocatore( )    {
+   public Giocatore()    {
        super("Giocatore");
        this.partiteGiocate = 0;
        this.partiteVinte = 0;
@@ -35,6 +35,7 @@ public class Giocatore  extends Partecipante {
         this.partiteVinte = 0;
         this.partitePerse = 0;
     }
+
 
     public void incrementaPartiteGiocate() {
         this.partiteGiocate++;
@@ -63,7 +64,6 @@ public class Giocatore  extends Partecipante {
     public int getPartitePerse() {
         return partitePerse;
     }
-
 
 
     public void giocaTurno() {

@@ -6,6 +6,7 @@ public class BOT extends Partecipante {
     public BOT(String username) {
         super(username);
 
+
     }
 
     public String getStrategia() {

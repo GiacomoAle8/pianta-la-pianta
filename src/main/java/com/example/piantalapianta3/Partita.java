@@ -45,3 +45,11 @@ public class Partita {
     }
 }
 
+
+
+/*String codice = codiceField.getText();
+                codicePartitaGenerato = gestioneGiocatoriController.getCodicePartitaGenerato();
+                // Controllo se il codice inserito è corretto
+                if (!codice.equals(codicePartitaGenerato)) {
+                    mostraAlertErrore("Codice errato", "Inserisci un codice valido.");
+                    return;*/

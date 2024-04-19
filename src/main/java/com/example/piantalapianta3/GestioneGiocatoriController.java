@@ -6,11 +6,15 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.List;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,7 +23,10 @@ import java.util.Random;
 public class GestioneGiocatoriController {
 
     @FXML
-    private  TextField codicePartitaField;
+    private TextField codicePartitaField;
+
+    @FXML
+    private TextField usernameField;
 
     @FXML
     private ChoiceBox<Integer> numeroGiocatori;
@@ -29,16 +36,17 @@ public class GestioneGiocatoriController {
     public static List<Partecipante> listaGiocatoriPartita = new ArrayList<>();
 
     private static String codicePartitaGenerato;
+    private String usernameGiocatore;
 
 
-    public void initialize() {
+   /* public void initialize() {
         listaGiocatoriPartita.clear();
         numeroGiocatori.getItems().addAll(0,1, 2, 3);
         numeroGiocatori.setValue(0); // Imposta il valore predefinito
-    } //questo metodo va bene
+    } //questo metodo va bene*/
 
 
-    public  int getNumeroGiocatori(){
+    public int getNumeroGiocatori() {
         return numeroGiocatori.getValue();
     }
 
@@ -53,12 +61,11 @@ public class GestioneGiocatoriController {
     }
 
 
-
-    public static  String getCodicePartitaGenerato(){
+    public static String getCodicePartitaGenerato() {
         return codicePartitaGenerato;
     }
 
-    public static List<Partecipante> getListaGiocatoriPartita(){
+    public static List<Partecipante> getListaGiocatoriPartita() {
         return listaGiocatoriPartita;
     }
 
@@ -67,6 +74,10 @@ public class GestioneGiocatoriController {
         String caratteriPossibili = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
         Random random = new Random();
         StringBuilder codiceCasuale = new StringBuilder();
+
+        // Aggiungi la lettera "P" come primo carattere del codice casuale
+        codiceCasuale.append('P');
+
         for (int i = 0; i < lunghezzaCodice; i++) {
             int index = random.nextInt(caratteriPossibili.length());
             char carattereCasuale = caratteriPossibili.charAt(index);
@@ -75,7 +86,7 @@ public class GestioneGiocatoriController {
         return codiceCasuale.toString();
     }
 
-     @FXML
+    /* @FXML
     private void aggiungiAllaPartita() {
         int numGiocatori = numeroGiocatori.getValue(); // Ottieni il numero di giocatori scelto dall'amministratore
         if (numGiocatori >= 0 && numGiocatori <= MAX_GIOCATORI) { // Verifica se il numero di giocatori è valido
@@ -106,10 +117,89 @@ public class GestioneGiocatoriController {
             // Gestione dell'errore per numero di giocatori non valido
             System.out.println("Numero di giocatori non valido");
         }
+    }*/
+
+    private void mostraMessaggioErrore(String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Errore");
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
     }
 
 
+    @FXML
+    private void aggiungiAllaPartita() {
+    usernameGiocatore = usernameField.getText().trim();
+        if (listaGiocatoriPartita.size() == MAX_GIOCATORI) {
+            mostraMessaggioErrore("La partita ha già il numero massimo di giocatori");
+        }
+        // Aggiungi giocatori umani alla partita
+        else if(usernameGiocatore.isEmpty()) {
+            mostraMessaggioErrore("Inserire un username");
+        }
+        else{
+            Giocatore giocatoreAggiunto = new Giocatore(usernameGiocatore);
+            listaGiocatoriPartita.add(giocatoreAggiunto);
+            System.out.println(giocatoreAggiunto.getUsername());
+        }
+    }
+    @FXML
+    private void aggiungiBot(){
+        // Aggiungi i bot alla partita
+        if (listaGiocatoriPartita.isEmpty()) {
+            // Se non ci sono giocatori reali, aggiungi 9 bot direttamente
+            for (int i = 0; i < MAX_GIOCATORI; i++) {
+                String usernameBot = "Bot" + (i + 1);
+                BOT bot = new BOT(usernameBot);
+                listaGiocatoriPartita.add(bot);
+                System.out.println(usernameBot + " aggiunto");
+            }
+        } else {
+            // Se ci sono giocatori reali, controlla se sono meno di 9 e aggiungi i bot necessari
+            int numGiocatori = listaGiocatoriPartita.size();
+            if (numGiocatori < MAX_GIOCATORI) {
+                int numBotDaAggiungere = MAX_GIOCATORI - numGiocatori;
+                for (int i = 0; i < numBotDaAggiungere; i++) {
+                    String usernameBot = "Bot" + (i + 1);
+                    BOT bot = new BOT(usernameBot);
+                    listaGiocatoriPartita.add(bot);
+                    System.out.println(usernameBot + " aggiunto");
+                }
+            }
+          else  mostraMessaggioErrore("La partita ha già il numero massimo di giocatori");
+        }
+    }
 
+    @FXML
+public void CreaPartitaButton(){
+        CreaPartita(codicePartitaGenerato, listaGiocatoriPartita );
+}
+
+
+    // Metodo per creare e salvare un file di testo con il codice della partita e l'elenco dei giocatori
+    public void CreaPartita(String codicePartita, List<Partecipante> giocatori) {
+        if(codicePartitaGenerato != null && listaGiocatoriPartita.size() == MAX_GIOCATORI) {
+            String nomeFile = "partita_" + codicePartita + ".txt"; // Nome del file basato sul codice della partita
+
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(nomeFile))) {
+                // Scrive il codice della partita
+                writer.write(codicePartita);
+                writer.newLine(); // Va a capo
+
+                // Scrive l'elenco dei giocatori
+                for (Partecipante giocatore : giocatori) {
+                    writer.write(giocatore.getUsername());
+                    writer.newLine(); // Va a capo dopo ogni giocatore
+                }
+
+                System.out.println("Partita salvata con successo nel file: " + nomeFile);
+            } catch (IOException e) {
+                System.err.println("Errore durante il salvataggio della partita: " + e.getMessage());
+            }
+        }
+        else mostraMessaggioErrore("Non hai generato un codice per la partita o non hai inserito tutti i partecipanti");
+    }
 
 
 

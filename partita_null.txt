@@ -1,0 +1,5 @@
+Codice partita: null
+Giocatori:
+g1
+g2
+g3

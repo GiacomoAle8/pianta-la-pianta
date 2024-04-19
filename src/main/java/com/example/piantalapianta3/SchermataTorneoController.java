@@ -211,12 +211,17 @@ public class SchermataTorneoController {
     private List<String> giocatoriTorneo = new ArrayList<>();
     private final int NUMERO_GIOCATORI_MAX = 9;
 
+
     // Metodo per generare il codice casuale del torneo
     private String generareCodiceCasuale() {
         int lunghezzaCodice = 6;
         String caratteriPossibili = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
         Random random = new Random();
         StringBuilder codiceCasuale = new StringBuilder();
+
+        // Aggiungi la lettera "T" come primo carattere del codice casuale
+        codiceCasuale.append('T');
+
         for (int i = 0; i < lunghezzaCodice; i++) {
             int index = random.nextInt(caratteriPossibili.length());
             char carattereCasuale = caratteriPossibili.charAt(index);
@@ -238,13 +243,11 @@ public class SchermataTorneoController {
         String username = usernameField.getText();
         if (username.isEmpty()) {
             mostraMessaggioErrore("Inserire un username");
-            return;
-        } else if (torneo.giocatori.size() >= 9) {
-            mostraMessaggioErrore("Il torneo ha già il numero massimo di giocatori");
-            return;
-        } else {
+        }
+        else {
             Partecipante nuovoGiocatore = new Partecipante(username); // Creazione di un nuovo giocatore
             torneo.aggiungiGiocatore(nuovoGiocatore); // Aggiunta del nuovo giocatore al torneo
+            System.out.println(username + " aggiunto al torneo");
             usernameField.clear();
         }
     }

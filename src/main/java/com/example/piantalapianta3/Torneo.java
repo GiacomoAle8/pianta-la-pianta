@@ -1,5 +1,7 @@
 package com.example.piantalapianta3;
 
+import javafx.scene.control.Alert;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -23,7 +25,21 @@ public class Torneo {
     }
 
     public void aggiungiGiocatore(Partecipante username) {
-        giocatori.add(username);
+        if(giocatori.size()==9){
+            mostraMessaggioErrore("Il torneo ha già il numero massimo di giocatori");
+        }
+
+        else {
+            giocatori.add(username);
+        }
+    }
+
+    private void mostraMessaggioErrore(String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Errore");
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
     }
 
     public void creaPartite() {

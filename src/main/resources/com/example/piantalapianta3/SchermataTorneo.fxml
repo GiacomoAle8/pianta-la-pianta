@@ -14,7 +14,7 @@
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.SchermataTorneoController">
     <children>
-        <TextField fx:id="codicePartitaField" alignment="CENTER" editable="false" layoutX="206.0" layoutY="143.0" onAction="#generaCodice" prefHeight="30.0" prefWidth="187.2" promptText="CODICE PARTITA">
+        <TextField fx:id="codicePartitaField" alignment="CENTER" editable="false" layoutX="206.0" layoutY="149.0" onAction="#generaCodice" prefHeight="30.0" prefWidth="187.2" promptText="CODICE PARTITA">
          <font>
             <Font name="Algerian" size="16.0" />
          </font></TextField>
@@ -51,7 +51,7 @@
             <Font name="Algerian" size="16.0" />
          </font>
       </Button>
-      <Button layoutX="394.0" layoutY="201.0" mnemonicParsing="false" onAction="#aggiungiAllaPartita" text="Aggiungi giocatore" textFill="#0c8e19">
+      <Button fx:id="aggiungiGiocatoreButton" layoutX="394.0" layoutY="201.0" mnemonicParsing="false" onAction="#aggiungiGiocatore" text="Aggiungi giocatore" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="16.0" />
          </font>
@@ -64,7 +64,7 @@
             <Blend mode="COLOR_BURN" />
          </effect>
       </Text>
-      <TextField layoutX="225.0" layoutY="208.0" />
+      <TextField fx:id="usernameField" layoutX="225.0" layoutY="208.0" />
     </children>
    <stylesheets>
       <URL value="@../../../sfondo.css" />

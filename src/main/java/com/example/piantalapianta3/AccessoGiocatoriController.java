@@ -82,7 +82,10 @@ public class AccessoGiocatoriController {
     }
 
 
-    @FXML
+
+
+
+   /* @FXML
     private void aggiungiGiocatori(ActionEvent event) {
         stampaListaGiocatori();
 
@@ -145,13 +148,7 @@ public class AccessoGiocatoriController {
 
 
 
-    private void mostraAlertErrore(String titolo, String messaggio) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle(titolo);
-        alert.setHeaderText(null);
-        alert.setContentText(messaggio);
-        alert.showAndWait();
-    }
+
 
     private void mostraAlertInfo(String titolo, String messaggio) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
@@ -162,7 +159,7 @@ public class AccessoGiocatoriController {
     }
 
 
-
+*/
 
 
 
@@ -302,26 +299,70 @@ public class AccessoGiocatoriController {
         }
     }
 
+    public void controllaCodice() {
+        String codice = codiceField.getText();
+        codicePartitaGenerato = gestioneGiocatoriController.getCodicePartitaGenerato();
+        // Controllo se il codice inserito è corretto
+        if (!codice.equals(codicePartitaGenerato)) {
+            mostraAlertErrore("Codice errato", "Inserisci un codice valido.");
+        }
+           else  if(codice.isEmpty()){
+                mostraAlertErrore("Codice vuoto", "Inserisci un codice valido.");
+            } else if (codice.charAt(0) == 'P') {
+                try {
+                    // Carica la vista del gioco da un file FXML
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("campoGioco.fxml"));
+                    Parent root = loader.load();
+
+                    // Configura la scena
+                    Scene scene = new Scene(root);
+                    Stage stage = new Stage();
+                    stage.setScene(scene);
+
+                    // Chiudi la finestra corrente (AccessoGiocatori)
+                    Stage currentStage = (Stage) iniziaPartita.getScene().getWindow();
+                    currentStage.close();
+
+                    // Mostra la nuova finestra del gioco
+                    stage.show();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+             else {
+                 try {
+                     // Carica la vista del gioco da un file FXML
+                     FXMLLoader loader = new FXMLLoader(getClass().getResource("ModTorneo.fxml"));
+                     Parent root = loader.load();
+
+                     // Configura la scena
+                     Scene scene = new Scene(root);
+                     Stage stage = new Stage();
+                     stage.setScene(scene);
+
+                     // Chiudi la finestra corrente (AccessoGiocatori)
+                     Stage currentStage = (Stage) iniziaPartita.getScene().getWindow();
+                     currentStage.close();
+
+                     // Mostra la nuova finestra del gioco
+                     stage.show();
+                 } catch (Exception e) {
+                     e.printStackTrace();
+                 }
+             }
+
+        }
+
+
+    private void mostraAlertErrore(String titolo, String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
+    }
     @FXML
     public void iniziaPartita(ActionEvent event) {
-        try {
-            // Carica la vista del gioco da un file FXML
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("campoGioco.fxml"));
-            Parent root = loader.load();
-
-            // Configura la scena
-            Scene scene = new Scene(root);
-            Stage stage = new Stage();
-            stage.setScene(scene);
-
-            // Chiudi la finestra corrente (AccessoGiocatori)
-            Stage currentStage = (Stage) iniziaPartita.getScene().getWindow();
-            currentStage.close();
-
-            // Mostra la nuova finestra del gioco
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        controllaCodice();
     }
 }
