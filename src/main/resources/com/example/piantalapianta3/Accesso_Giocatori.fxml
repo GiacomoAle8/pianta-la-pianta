@@ -15,26 +15,16 @@
 
 <AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.AccessoGiocatoriController">
    <children>
-      <TextField fx:id="usernameField" alignment="CENTER" layoutX="14.0" layoutY="111.0" prefHeight="26.0" prefWidth="211.0" promptText="USERNAME">
-         <font>
-            <Font name="System Italic" size="12.0" />
-         </font>
-      </TextField>
-      <Button alignment="CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="334.0" mnemonicParsing="false" onAction="#iniziaPartita" prefHeight="40.0" prefWidth="202.0" text="INIZIA PARTITA" textAlignment="CENTER" textFill="#0c8e19">
+      <Button fx:id="iniziaPartita" alignment="CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="334.0" mnemonicParsing="false" onAction="#iniziaPartita" prefHeight="40.0" prefWidth="202.0" text="INIZIA PARTITA" textAlignment="CENTER" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="16.0" />
          </font>
       </Button>
-      <TextField fx:id="codiceField" alignment="CENTER" layoutX="14.0" layoutY="187.0" prefHeight="26.0" prefWidth="211.0" promptText="CODICE PARTITA">
+      <TextField fx:id="codiceField" alignment="CENTER" layoutX="160.0" layoutY="130.0" prefHeight="26.0" prefWidth="211.0" promptText="CODICE PARTITA">
          <font>
             <Font name="System Italic" size="12.0" />
          </font>
       </TextField>
-      <Button fx:id="AggiuntaGiocatori" alignment="CENTER" contentDisplay="CENTER" layoutX="14.0" layoutY="259.0" mnemonicParsing="false" onAction="#aggiungiGiocatori" prefHeight="40.0" prefWidth="202.0" text="Aggiungi giocatore" textAlignment="CENTER" textFill="#0c8e19">
-         <font>
-            <Font name="Algerian" size="16.0" />
-         </font>
-      </Button>
       <Text fill="#0dff00" layoutX="14.0" layoutY="28.0" stroke="#208912" strokeType="OUTSIDE" text="GIOCATORE" textAlignment="CENTER" wrappingWidth="90.40000381469736">
          <font>
             <Font name="Algerian" size="16.0" />
@@ -43,28 +33,12 @@
             <Blend mode="COLOR_BURN" />
          </effect>
       </Text>
-      <Text fill="#0dff00" layoutX="253.0" layoutY="136.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="5.5" text="PIANTA LA PIANTA" textAlignment="CENTER" wrappingWidth="272.7378845214844">
-         <font>
-            <Font name="Algerian" size="64.0" />
-         </font>
-         <effect>
-            <Blend mode="COLOR_BURN" />
-         </effect>
-      </Text>
-      <Button fx:id="enterButton1" alignment="CENTER" contentDisplay="CENTER" layoutX="392.0" layoutY="354.0" mnemonicParsing="false" onAction="#tornaIndietro" prefHeight="40.0" prefWidth="202.0" text="TORNA INDIETRO" textAlignment="CENTER" textFill="#0c8e19">
+      <Button fx:id="tornaIndietro" alignment="CENTER" contentDisplay="CENTER" layoutX="392.0" layoutY="354.0" mnemonicParsing="false" onAction="#tornaIndietro" prefHeight="40.0" prefWidth="202.0" text="TORNA INDIETRO" textAlignment="CENTER" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="16.0" />
          </font>
       </Button>
-      <Text fill="#0dff00" layoutX="14.0" layoutY="107.0" stroke="#208912" strokeType="OUTSIDE" text="username:" textAlignment="CENTER" wrappingWidth="90.40000381469736">
-         <font>
-            <Font name="Algerian" size="16.0" />
-         </font>
-         <effect>
-            <Blend mode="COLOR_BURN" />
-         </effect>
-      </Text>
-      <Text fill="#0dff00" layoutX="14.0" layoutY="183.0" stroke="#208912" strokeType="OUTSIDE" text="inserire codice partita:" textAlignment="CENTER" wrappingWidth="211.20000000000005">
+      <Text fill="#0dff00" layoutX="134.0" layoutY="102.0" stroke="#208912" strokeType="OUTSIDE" text="inserire codice partita:" textAlignment="CENTER" wrappingWidth="211.20000000000005">
          <font>
             <Font name="Algerian" size="16.0" />
          </font>

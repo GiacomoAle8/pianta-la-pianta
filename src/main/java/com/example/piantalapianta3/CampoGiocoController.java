@@ -2,6 +2,7 @@ package com.example.piantalapianta3;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import java.util.Stack;
 import javafx.scene.image.ImageView;
@@ -54,6 +55,10 @@ public class CampoGiocoController implements Initializable {
     private Map<ImageView, Carta> carteAssociations = new HashMap<>();
     private Map<ImageView, Carta> carteGiocatoreCorrenteAssociations = new HashMap<>();
     private Map<ImageView, CartaInvisibile> carteAssociationsInv = new HashMap<>();
+
+  @FXML private Label giocatore1;
+    @FXML private Label giocatore2;
+    @FXML private Label giocatore3;
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         // Inizializza lo stato dei bottoni
@@ -64,6 +69,9 @@ public class CampoGiocoController implements Initializable {
         initializeCardStates();
         // Inizializza le carte invisibili
         initializeCarteInvisibili();
+        giocatore1.setText("Thomas");
+        giocatore2.setText("Giacomo");
+        giocatore3.setText("Lorenzo");
     }
 
     private void initializeCardStates() {

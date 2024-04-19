@@ -38,7 +38,7 @@ public class GestioneGiocatoriController {
     private TextField usernameField;
     @FXML private TextArea fileContentTextArea;
 
-    public void inizialize(){
+    @FXML public void inizialize(){
         fileContentTextArea = new TextArea();
     }
     @FXML
@@ -109,15 +109,24 @@ public class GestioneGiocatoriController {
     private void writePlayerToFile(Giocatore giocatore) {
         String filePath = generateFilePathForPartita();
         try (PrintWriter writer = new PrintWriter(new FileWriter(filePath, true))) {
-            // Formatta i dati del giocatore in modo più estetico
-            String formattedData = String.format("%-20s | %-15s | %-15s%n", giocatore.getUsername(), giocatore.getPartiteVinte(), giocatore.getPartiteGiocate());
-            writer.write(formattedData);
+            // Verifica se il file è vuoto
+            File file = new File(filePath);
+            boolean fileEmpty = file.length() == 0;
 
+            // Se il file è vuoto, scrivi l'intestazione delle colonne
+            if (fileEmpty) {
+                writer.println("Codice Partita | Giocatori            | Partite Vinte | Partite Giocate");
+                writer.println("--------------------------------------------------------------------------------");
+            }
+
+            // Formatta i dati del giocatore
+            String formattedData = String.format("%-15s | %-20s | %-13s | %-15s%n", getCodicePartitaGenerato(), giocatore.getUsername(), giocatore.getPartiteVinte(), giocatore.getPartiteGiocate());
+            writer.write(formattedData);
         } catch (IOException e) {
             e.printStackTrace();
         }
-
     }
+
 
     private String generateFilePathForPartita() {
         String codicePartita = getCodicePartitaGenerato(); // Genera il codice univoco per la partita
