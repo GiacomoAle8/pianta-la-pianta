@@ -3,14 +3,17 @@ package com.example.piantalapianta3;
 
 import javafx.scene.image.ImageView;
 
+
 public class Carta {
+    public boolean isImprevisto;
+
     private String id;
     private ImageView imageView;
-    private boolean selezionata; // Aggiungi una proprietà per indicare se la carta è selezionata o meno
 
     public Carta(String nome) {
         this.id = nome;
         this.imageView = new ImageView(determinaPercorsoImmagine(nome));
+        this.isImprevisto=false;
 
     }
 
@@ -40,30 +43,16 @@ public class Carta {
                 return Risorse.PERCORSO_IMMAGINE_FERTILIZZANTE;
             case "CASSA":
                 return Risorse.PERCORSO_IMMAGINE_CASSA;
+            case "JOLLY":
+                return Risorse.PERCORSO_IMMAGINE_JOLLY;
+            case"MEGABOOST":
+                return Risorse.PERCORSO_IMMAGINE_MEGABOOST;
             default:
                 return null;
         }
     }
-
-
-    public static String determinaNomeCartaDaImmagine(String percorsoImmagine) {
-        switch (percorsoImmagine) {
-            case Risorse.PERCORSO_IMMAGINE_ACQUA:
-                return "ACQUA";
-            case Risorse.PERCORSO_IMMAGINE_LUCE:
-                return "LUCE";
-            case Risorse.PERCORSO_IMMAGINE_PALA:
-                return "PALA";
-            case Risorse.PERCORSO_IMMAGINE_CESOIE:
-                return "CESOIE";
-            case Risorse.PERCORSO_IMMAGINE_SEME:
-                return "SEME";
-            case Risorse.PERCORSO_IMMAGINE_FERTILIZZANTE:
-                return "FERTILIZZANTE";
-            case Risorse.PERCORSO_IMMAGINE_CASSA:
-                return "CASSA";
-            default:
-                return null;
-        }
+    // Metodo per verificare se è un imprevisto
+    public boolean isImprevisto() {
+        return isImprevisto;
     }
 }

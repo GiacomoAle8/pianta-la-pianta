@@ -8,12 +8,18 @@ import javafx.scene.image.ImageView;
 
 public class Mazzo {
     private Stack<Carta> mazzo;
+    private Stack <Imprevisto> imprevisti;
     public  Stack<Carta> carteScartate;
+
+
 
     public static boolean mazzoRimescolato = false;
 
     public Mazzo() {
         mazzo = new Stack<>();
+        imprevisti = new Stack<>();
+        aggiungiImprevisti();
+
         aggiungiCarte(14, "ACQUA");
         aggiungiCarte(10, "LUCE");
         aggiungiCarte(5, "CESOIE");
@@ -24,12 +30,30 @@ public class Mazzo {
         mescolaMazzo();
     }
 
+
+
     private void aggiungiCarte(int cicli, String nome) {
         for (int i = 0; i < cicli; i++) {
             Carta carta = new Carta(nome);
             this.mazzo.push(carta);
         }
     }
+
+    private void aggiungiImprevisti() {
+        aggiungiCarteImprevisto(7, "JOLLY");
+        //aggiungiCarteImprevisto(15, "MEGABOOST");
+
+    }
+
+    private void aggiungiCarteImprevisto(int quantita, String nome) {
+        for (int i = 0; i < quantita; i++) {
+            Imprevisto imprevisto = new Imprevisto(nome);
+            this.imprevisti.push(imprevisto);
+            this.mazzo.push(imprevisto);
+
+        }
+    }
+
 
     public void mescolaMazzo() {
         // Unisci le carte scartate al mazzo
@@ -51,7 +75,6 @@ public class Mazzo {
         // Pesca e ritorna la prima carta dal mazzo
         return mazzo.pop();
     }
-
     // Metodo per ottenere la pila delle carte scartate
     public Stack<Carta> getCarteScartate() {
         return carteScartate;
@@ -68,32 +91,6 @@ public class Mazzo {
 
     }
 
-   /* public Carta pesca() {
-        if (mazzo.isEmpty()) {
-            System.out.println("Il mazzo è vuoto.");
-            return null;
-        }
-        return mazzo.pop();
-    }*/
 
- /*   public int numeroDiCarte() {
-        return mazzo.size();
-    }
 
-    public Carta getCarta(int indice) {
-        if (indice >= 0 && indice < mazzo.size()) {
-            return mazzo.get(indice);
-        } else {
-            return null;
-        }
-    }
-
-    public ImageView getImageViewCarta(int indice) {
-        Carta carta = getCarta(indice);
-        if (carta != null) {
-            return carta.getImageView();
-        } else {
-            return null;
-        }
-    }*/
 }

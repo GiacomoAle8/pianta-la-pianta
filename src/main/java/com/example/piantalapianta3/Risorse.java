@@ -10,6 +10,8 @@ public class Risorse {
     public static final String PERCORSO_IMMAGINE_FERTILIZZANTE = "fertilizzante_carta_finita.png";
     public static final String PERCORSO_IMMAGINE_CASSA = "cassa_carta_finita.png";
     public static final String PERCORSO_IMMAGINE_CESOIE = "cesoie_carta_finita.png";
+    public static final String PERCORSO_IMMAGINE_JOLLY = "jolly_imprevisto_finito.png";
+    public static final String PERCORSO_IMMAGINE_MEGABOOST = "megaboost_imprevisto_finito.png";
 
     public static final String PERCORSO_IMMAGINE_PALA_INVISIBILE = "pala_carta_finita_trasparente.png";
     public static final String PERCORSO_IMMAGINE_SEME_INVISIBILE = "seme_carta_finita_trasparente.png";
