@@ -65,7 +65,7 @@ public class loginAmministratoreController {
     private boolean authenticate(String username, String password) {
         // Aggiungi qui la tua logica di autenticazione
         // Restituisci true se l'autenticazione è riuscita, altrimenti false
-        return username.equals("amministratore") && password.equals("Pianta");
+        return username.equals("1") && password.equals("2");
     }
 
     private void loadSceltaModalitaPartite() {

@@ -203,15 +203,15 @@ public class GestioneGiocatoriController {
     // Metodo per creare e salvare un file di testo con il codice della partita e l'elenco dei giocatori
     public void CreaPartita(String codicePartita, List<Partecipante> giocatori) {
         if (codicePartita != null && giocatori.size() == MAX_GIOCATORI) {
-            String nomeFile = "partita_" + codicePartita + ".txt"; // Nome del file basato sul codice della partita
+            String nomeFile = codicePartita + ".txt"; // Nome del file basato sul codice della partita
 
             try (BufferedWriter writer = new BufferedWriter(new FileWriter(nomeFile))) {
-                // Intestazione della tabella
-                writer.write(String.format("%-20s %-20s %-20s%n", "Username", "Tornei Giocati", "Tornei Vinti"));
-
-                // Scrive i dati dei giocatori
+                //scrittura dei dati su file
+                writer.write(codicePartita);
+                writer.newLine(); // Vai a capo dopo il codice della partita
                 for (Partecipante giocatore : giocatori) {
-                    writer.write(String.format("%-20s %-20d %-20d%n", giocatore.getUsername(), giocatore.getPartiteGiocate(), giocatore.getPartiteVinte()));
+                    writer.write(giocatore.getUsername());
+                    writer.newLine(); // Vai a capo dopo il codice della partita
                 }
 
                 System.out.println("Partita salvata con successo nel file: " + nomeFile);

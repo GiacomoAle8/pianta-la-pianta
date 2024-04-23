@@ -76,9 +76,18 @@ public class CampoGiocoController implements Initializable {
         initializeCardStates();
         // Inizializza le carte invisibili
         initializeCarteInvisibili();
-        giocatore1.setText("Thomas");
-        giocatore2.setText("Giacomo");
-        giocatore3.setText("Lorenzo");
+//        if (!AccessoGiocatoriController.listaGiocatoriPartita2.isEmpty()) {
+//            listaGiocatoriCampoGioco = AccessoGiocatoriController.listaGiocatoriPartita2;
+//            // Ora puoi accedere in modo sicuro agli elementi della lista
+//        } else {
+//            // Gestisci il caso in cui la lista sia vuota
+//        }
+
+        System.out.println("numero elementi lista dei giocatori del campo gioco = " + listaGiocatoriCampoGioco.size());
+            giocatore1.setText(listaGiocatoriCampoGioco.get(0).getUsername());
+            giocatore2.setText(listaGiocatoriCampoGioco.get(1).getUsername());
+            giocatore3.setText(listaGiocatoriCampoGioco.get(2).getUsername());
+
     }
 
     private void initializeCardStates() {
