@@ -51,18 +51,17 @@ public class AccessoGiocatoriController {
     private String codicePartitaGenerato = "";
 
 
-    public void initialize(){
+    public void initialize() {
         // Creare un'istanza di GestioneGiocatoriController
         gestioneGiocatoriController = new GestioneGiocatoriController();
         // Ottenere la lista dei giocatori dalla classe GestioneGiocatoriController
         listaGiocatoriPartita = gestioneGiocatoriController.getListaGiocatoriPartita();
-       // codicePartitaGenerato = gestioneGiocatoriController.getCodicePartitaGenerato();
-          codicePartitaGenerato = gestioneGiocatoriController.getCodicePartitaGenerato();
-          System.out.println(codicePartitaGenerato);
+        // codicePartitaGenerato = gestioneGiocatoriController.getCodicePartitaGenerato();
+        codicePartitaGenerato = gestioneGiocatoriController.getCodicePartitaGenerato();
+        System.out.println(codicePartitaGenerato);
         // Contare il numero di giocatori umani
         numGiocatoriUmani = calcolaNumeroGiocatoriUmani(listaGiocatoriPartita);
     }
-
 
 
     private int calcolaNumeroGiocatoriUmani(List<Partecipante> giocatori) {
@@ -74,10 +73,11 @@ public class AccessoGiocatoriController {
         }
         return count;
     }
+
     private void stampaListaGiocatori() {
         System.out.println("Lista dei giocatori:");
         for (Partecipante giocatore : listaGiocatoriPartita) {
-            System.out.println( giocatore.getUsername());
+            System.out.println(giocatore.getUsername());
         }
     }
 
@@ -191,7 +191,7 @@ public class AccessoGiocatoriController {
                     // Controlla se username è già presente nel file
                     try {
                         if (controllaStringaPresente(usernameField.getText(), FILE_GIOCATORI)) {
-                            System.out.println("La stringa è presente nel file.");
+                        System.out.println("La stringa è presente nel file.");
                         } else {
                             System.out.println("La stringa non è presente nel file.");
                             try (BufferedWriter writer = new BufferedWriter(new FileWriter("giocatori.txt", true))) {
@@ -213,20 +213,17 @@ public class AccessoGiocatoriController {
     }*/
 
 
-
-
-
     public static boolean controllaStringaPresente(String stringaDaCercare, String nomeFile) throws IOException {
         try (BufferedReader reader = new BufferedReader(new FileReader(nomeFile))) {
             String linea;
             while ((linea = reader.readLine()) != null) {
                 if (linea.contains(stringaDaCercare)) {
                     return true;
-                                    }
-                                }
-                            }
-                            return false;
-                        }
+                }
+            }
+        }
+        return false;
+    }
 
 
 
@@ -273,9 +270,6 @@ public class AccessoGiocatoriController {
     }*/
 
 
-
-
-
     @FXML
     public void tornaIndietro(ActionEvent event) {
         try {
@@ -299,7 +293,7 @@ public class AccessoGiocatoriController {
         }
     }
 
-    public void controllaCodice() {
+ /*  public void controllaCodice() {
         String codice = codiceField.getText();
         codicePartitaGenerato = gestioneGiocatoriController.getCodicePartitaGenerato();
         // Controllo se il codice inserito è corretto
@@ -351,8 +345,7 @@ public class AccessoGiocatoriController {
                  }
              }
 
-        }
-
+        } */
 
     private void mostraAlertErrore(String titolo, String messaggio) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -361,8 +354,30 @@ public class AccessoGiocatoriController {
         alert.setContentText(messaggio);
         alert.showAndWait();
     }
+
     @FXML
     public void iniziaPartita(ActionEvent event) {
-        controllaCodice();
+        //controllaCodice();
+
+        //parte per jack da togliere
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("campoGioco.fxml"));
+            Parent root = loader.load();
+
+            // Configura la scena
+            Scene scene = new Scene(root);
+            Stage stage = new Stage();
+            stage.setScene(scene);
+
+            // Chiudi la finestra corrente (AccessoGiocatori)
+            Stage currentStage = (Stage) iniziaPartita.getScene().getWindow();
+            currentStage.close();
+
+            // Mostra la nuova finestra del gioco
+            stage.show();
+        } catch (
+                Exception e) {
+            e.printStackTrace();
+        }
     }
 }

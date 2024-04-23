@@ -41,7 +41,7 @@ public class Mazzo {
 
     private void aggiungiImprevisti() {
         aggiungiCarteImprevisto(7, "JOLLY");
-        //aggiungiCarteImprevisto(15, "MEGABOOST");
+        aggiungiCarteImprevisto(10,"MEGABOOST");
 
     }
 

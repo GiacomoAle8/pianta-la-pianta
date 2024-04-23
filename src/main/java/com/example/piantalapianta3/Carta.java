@@ -21,7 +21,7 @@ public class Carta {
         return this.id;
     }
 
-    public ImageView getImageView() {
+    public  ImageView getImageView() {
         return this.imageView;
     }
 
