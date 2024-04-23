@@ -61,9 +61,7 @@ public class Giocatore  extends Partecipante {
         return partiteVinte;
     }
 
-    public int getPartitePerse() {
-        return partitePerse;
-    }
+
 
 
     public void giocaTurno() {

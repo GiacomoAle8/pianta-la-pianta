@@ -509,5 +509,79 @@ public class CampoGiocoController implements Initializable {
         }
     }
 
+    public void controllaVittoria() {
+        // Ottieni la matrice del campo di gioco del giocatore corrente
+        ImageView[][] campoGiocoGiocatoreCorrente = getCampoGiocoCorrente(giocatoreCorrenteIndex);
+
+        // Controlla se tutte le ImageView nel campo di gioco del giocatore corrente sono state completate
+        boolean campoCompleto = true;
+        for (ImageView[] riga : campoGiocoGiocatoreCorrente) {
+            for (ImageView carta : riga) {
+                // Se anche una delle ImageView è vuota, il campo non è completo
+                if (carta.getImage() == null) {
+                    campoCompleto = false;
+                    break;
+                }
+            }
+            if (!campoCompleto) {
+                break;
+            }
+        }
+
+        // Se il campo è completo, abbiamo un vincitore
+        if (campoCompleto) {
+            // Ottieni il nome del giocatore corrente
+            String nomeGiocatore = "THOMAS";
+            System.out.println("Il giocatore " + nomeGiocatore + " ha vinto!");
+
+            // Interrompi il gioco
+            interrompiGioco();
+        }
+    }
+
+    private void interrompiGioco() {
+        // Aggiungi qui la logica per interrompere il gioco
+        // Ad esempio, puoi disabilitare le interazioni dell'utente o visualizzare un messaggio di vittoria
+    }
+
+    private ImageView[][] getCampoGiocoCorrente(int giocatoreCorrenteIndex) {
+        ImageView[][] campoGiocoGiocatoreCorrente = null;
+
+        // Determina il campo di gioco del giocatore corrente in base all'indice del giocatore
+        switch (giocatoreCorrenteIndex) {
+            case 0:
+                campoGiocoGiocatoreCorrente = new ImageView[][] {
+                        {g1_riga2_pos1, g1_riga2_pos2, g1_riga2_pos3},
+                        {g1_riga3_pos1, g1_riga3_pos2},
+                        {g1_riga4_pos1, g1_riga4_pos2, g1_riga4_pos3},
+                        {g1_riga5_pos1, g1_riga5_pos2}
+                };
+                break;
+            case 1:
+                campoGiocoGiocatoreCorrente = new ImageView[][] {
+                        {g2_riga2_pos1, g2_riga2_pos2, g2_riga2_pos3},
+                        {g2_riga3_pos1, g2_riga3_pos2},
+                        {g2_riga4_pos1, g2_riga4_pos2, g2_riga4_pos3},
+                        {g2_riga5_pos1, g2_riga5_pos2}
+                };
+                break;
+            case 2:
+                campoGiocoGiocatoreCorrente = new ImageView[][] {
+                        {g3_riga2_pos1, g3_riga2_pos2, g3_riga2_pos3},
+                        {g3_riga3_pos1, g3_riga3_pos2},
+                        {g3_riga4_pos1, g3_riga4_pos2, g3_riga4_pos3},
+                        {g3_riga5_pos1, g3_riga5_pos2}
+                };
+                break;
+            default:
+                System.err.println("Indice giocatore non valido.");
+                return new ImageView[0][0]; // Ritorna una matrice vuota in caso di errore
+        }
+
+        return campoGiocoGiocatoreCorrente;
+    }
+
+
+
 
 }
