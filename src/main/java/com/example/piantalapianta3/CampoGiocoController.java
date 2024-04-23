@@ -60,6 +60,12 @@ public class CampoGiocoController implements Initializable {
   @FXML private Label giocatore1;
     @FXML private Label giocatore2;
     @FXML private Label giocatore3;
+    private List<Partecipante> listaGiocatoriCampoGioco = AccessoGiocatoriController.getlistaGiocatoriPartita2();
+
+//    public CampoGiocoController(List<Partecipante> listaGiocatoriCampoGioco){
+//        this.listaGiocatoriCampoGioco = listaGiocatoriCampoGioco;
+//    }
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         // Inizializza lo stato dei bottoni

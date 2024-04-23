@@ -215,6 +215,7 @@ public class GestioneGiocatoriController {
                 }
 
                 System.out.println("Partita salvata con successo nel file: " + nomeFile);
+                aggiungiPartitaAlFileListaPartita(codicePartita);
                 stampaContenutoFile(nomeFile);
             } catch (IOException e) {
                 System.err.println("Errore durante il salvataggio della partita: " + e.getMessage());
@@ -235,6 +236,19 @@ public class GestioneGiocatoriController {
             }
         } catch (IOException e) {
             System.err.println("Errore durante la lettura del file: " + e.getMessage());
+        }
+    }
+
+    // Metodo per aggiungere il codice della partita al file "LISTA DELLE PARTITE.txt"
+    private void aggiungiPartitaAlFileListaPartita(String codicePartita) {
+        String nomeFileListaPartite = "LISTA DELLE PARTITE.txt";
+
+        try (BufferedWriter writerListaPartite = new BufferedWriter(new FileWriter(nomeFileListaPartite, true))) {
+            writerListaPartite.write(codicePartita);
+            writerListaPartite.newLine(); // Vai a capo dopo il codice della partita
+            System.out.println("Codice della partita aggiunto al file: " + nomeFileListaPartite);
+        } catch (IOException e) {
+            System.err.println("Errore durante l'aggiunta del codice della partita al file: " + e.getMessage());
         }
     }
 
