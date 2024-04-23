@@ -253,6 +253,11 @@ public class CampoGiocoController implements Initializable {
                             //IMPORTANTE SE SERVE RIMETTI                   //  carteGiocatoreCorrenteAssociations.put(posizioneLibera, carteAssociations.get(cartaDaGiocare));
                             // Rimuovi l'immagine della carta giocata dalla mano del giocatore corrente
                             cartaDaGiocare.setImage(null);
+
+                            if(isRigaCompleta(giocatoreCorrenteIndex, 3)){
+                                System.out.println("HAI VINTO");
+                            }
+
                             // Passa al prossimo giocatore
                             passaAlProssimoGiocatore();
                         } else {
@@ -345,10 +350,13 @@ public class CampoGiocoController implements Initializable {
                             carteAssociationsInv.remove(cartaDaSostituire);
                             // Rimuovi l'immagine della carta giocata dalla mano del giocatore corrente
                             cartaDaGiocare.setImage(null);
+                            }
                         }
+                         if(isRigaCompleta(giocatoreCorrenteIndex, 3)) {
+                             System.out.println("HAI VINTO");
+                         }
                         passaAlProssimoGiocatore();
                     }
-                }
 
                     // Se non trova una posizione libera nel livello corrente, esci dal ciclo
                     break;

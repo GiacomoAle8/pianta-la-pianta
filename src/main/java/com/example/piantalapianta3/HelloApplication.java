@@ -12,6 +12,7 @@ public class HelloApplication extends Application {
     public static Stage primaryStage;
 
     @Override
+
     public void start(Stage stage) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("PrimaPagina.fxml"));
         Parent root = loader.load();
