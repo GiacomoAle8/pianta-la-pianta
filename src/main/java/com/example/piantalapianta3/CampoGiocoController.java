@@ -349,13 +349,14 @@ public class CampoGiocoController implements Initializable {
                             // Rimuovi l'associazione della carta invisibile sostituita dalla mappa
                             carteAssociationsInv.remove(cartaDaSostituire);
                             // Rimuovi l'immagine della carta giocata dalla mano del giocatore corrente
-                            cartaDaGiocare.setImage(null);
-                            }
+                            //cartaDaGiocare.setImage(null);
                         }
-                         if(isRigaCompleta(giocatoreCorrenteIndex, 3)) {
-                             System.out.println("HAI VINTO");
-                         }
+                        cartaDaGiocare.setImage(null);
+                        if (isRigaCompleta(giocatoreCorrenteIndex, 3)) {
+                            System.out.println("HAI VINTO");
+                        }
                         passaAlProssimoGiocatore();
+                    }
                     }
 
                     // Se non trova una posizione libera nel livello corrente, esci dal ciclo
