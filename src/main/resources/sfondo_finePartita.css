@@ -1,0 +1,4 @@
+.root{
+    -fx-background-image: url('sfondo_partita_finita.png');
+    -fx-background-size: cover;
+}

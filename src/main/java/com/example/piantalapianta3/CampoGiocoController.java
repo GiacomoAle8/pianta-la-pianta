@@ -1,6 +1,9 @@
 package com.example.piantalapianta3;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -19,10 +22,16 @@ import javafx.scene.Node;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.Initializable;
+import javafx.stage.Stage;
+
 import java.util.Arrays;
 import java.nio.file.FileSystems;
 import java.nio.file.Path;
 public class CampoGiocoController implements Initializable {
+
+
+    @FXML
+    private ImageView mazzoCarte;
 
     @FXML
     private ImageView g1_riga1_pos1, g1_riga1_pos2, g1_riga1_pos3, g1_riga2_pos1, g1_riga2_pos2, g1_riga2_pos3,
@@ -255,7 +264,7 @@ public class CampoGiocoController implements Initializable {
                             cartaDaGiocare.setImage(null);
 
                             if(isRigaCompleta(giocatoreCorrenteIndex, 3)){
-                                System.out.println("HAI VINTO");
+                                partitaFinita();
                             }
 
                             // Passa al prossimo giocatore
@@ -348,12 +357,12 @@ public class CampoGiocoController implements Initializable {
                             cartaDaSostituire.setImage(cartaDaGiocare.getImage());
                             // Rimuovi l'associazione della carta invisibile sostituita dalla mappa
                             carteAssociationsInv.remove(cartaDaSostituire);
-                            // Rimuovi l'immagine della carta giocata dalla mano del giocatore corrente
-                            //cartaDaGiocare.setImage(null);
+
                         }
+                        // Rimuovi l'immagine della carta giocata dalla mano del giocatore corrente
                         cartaDaGiocare.setImage(null);
                         if (isRigaCompleta(giocatoreCorrenteIndex, 3)) {
-                            System.out.println("HAI VINTO");
+                            partitaFinita();
                         }
                         passaAlProssimoGiocatore();
                     }
@@ -621,6 +630,28 @@ public class CampoGiocoController implements Initializable {
         }
 
         return campoGiocoGiocatoreCorrente;
+    }
+
+    public void partitaFinita(){
+        try {
+            // Carica la vista del gioco da un file FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("Partita_Finita.fxml"));
+            Parent root = loader.load();
+
+            // Configura la scena
+            Scene scene = new Scene(root);
+            Stage stage = new Stage();
+            stage.setScene(scene);
+
+            // Chiudi la finestra corrente (AccessoGiocatori)
+            Stage currentStage = (Stage) mazzoCarte.getScene().getWindow();
+            currentStage.close();
+
+            // Mostra la nuova finestra del gioco
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
 

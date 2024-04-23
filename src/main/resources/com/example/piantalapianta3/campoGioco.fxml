@@ -44,7 +44,7 @@
          <children>
             <AnchorPane prefHeight="82.0" prefWidth="278.0" GridPane.columnIndex="3" GridPane.rowIndex="2">
                <children>
-                  <ImageView fitHeight="84.0" fitWidth="70.0" layoutX="197.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="mazzoCarte" fitHeight="84.0" fitWidth="70.0" layoutX="197.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../bozza1.2_mazzo_finita.png" />
                      </image>
