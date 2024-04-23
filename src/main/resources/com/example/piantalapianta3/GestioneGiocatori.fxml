@@ -68,17 +68,17 @@
          <font>
             <Font name="Algerian" size="16.0" />
          </font></TextField>
-      <Label fx:id="giocatore1" layoutX="38.0" layoutY="127.0" text="Label" textFill="#0dff00">
+      <Label fx:id="giocatore1" layoutX="38.0" layoutY="127.0" text="bot" textFill="WHITE">
          <font>
             <Font name="Algerian" size="18.0" />
          </font>
       </Label>
-      <Label fx:id="giocatore2" layoutX="38.0" layoutY="212.0" text="Label" textFill="#0dff00">
+      <Label fx:id="giocatore2" layoutX="38.0" layoutY="208.0" text="bot" textFill="WHITE">
          <font>
             <Font name="Algerian" size="18.0" />
          </font>
       </Label>
-      <Label fx:id="giocatore3" layoutX="38.0" layoutY="286.0" text="Label" textFill="#0dff00">
+      <Label fx:id="giocatore3" layoutX="38.0" layoutY="286.0" text="bot" textFill="WHITE">
          <font>
             <Font name="Algerian" size="18.0" />
          </font>

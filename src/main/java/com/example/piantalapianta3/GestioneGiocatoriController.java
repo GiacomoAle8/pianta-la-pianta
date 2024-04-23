@@ -167,28 +167,32 @@ public class GestioneGiocatoriController {
     @FXML
     private void aggiungiBot() {
         // Aggiungi i bot alla partita
-        if (listaGiocatoriPartita.isEmpty()) {
-            // Se non ci sono giocatori reali, aggiungi 9 bot direttamente
-            for (int i = 0; i < MAX_GIOCATORI; i++) {
-                String usernameBot = "Bot" + (i + 1);
-                BOT bot = new BOT(usernameBot);
-                listaGiocatoriPartita.add(bot);
-                System.out.println(usernameBot + " aggiunto");
-            }
-        } else {
-            // Se ci sono giocatori reali, controlla se sono meno di 9 e aggiungi i bot necessari
+         if(listaGiocatoriPartita.size() < MAX_GIOCATORI) {
+            // Se ci sono giocatori reali, controlla se sono meno di 3 e aggiungi i bot necessari
             int numGiocatori = listaGiocatoriPartita.size();
-            if (numGiocatori < MAX_GIOCATORI) {
-                int numBotDaAggiungere = MAX_GIOCATORI - numGiocatori;
-                for (int i = 0; i < numBotDaAggiungere; i++) {
+            int numBotDaAggiungere = MAX_GIOCATORI - numGiocatori;
+            for (int i = 0; i < numBotDaAggiungere; i++) {
                     String usernameBot = "Bot" + (i + 1);
                     BOT bot = new BOT(usernameBot);
                     listaGiocatoriPartita.add(bot);
+                    // Aggiorna la label corrispondente alla prossima label
+                    switch (prossimaLabel) {
+                        case 1:
+                            giocatore1.setText(usernameBot);
+                            break;
+                        case 2:
+                            giocatore2.setText(usernameBot);
+                            break;
+                        case 3:
+                            giocatore3.setText(usernameBot);
+                            break;
+                    }
+                    prossimaLabel++;
                     System.out.println(usernameBot + " aggiunto");
                 }
             } else mostraMessaggioErrore("La partita ha già il numero massimo di giocatori");
         }
-    }
+
 
     @FXML
     public void CreaPartitaButton() {
