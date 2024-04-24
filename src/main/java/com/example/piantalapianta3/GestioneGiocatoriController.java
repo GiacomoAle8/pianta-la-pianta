@@ -140,11 +140,18 @@ public class GestioneGiocatoriController {
         usernameGiocatore = usernameField.getText().trim();
         if (listaGiocatoriPartita.size() == MAX_GIOCATORI) {
             mostraMessaggioErrore("La partita ha già il numero massimo di giocatori");
+            usernameField.clear();
         }
         // Aggiungi giocatori umani alla partita
         else if (usernameGiocatore.isEmpty()) {
             mostraMessaggioErrore("Inserire un username");
-        } else {
+        }
+        else if (usernameGiocatore.length() > 9){
+            mostraMessaggioErrore("La lunghezza massima dell'username è 9 caratteri");
+            usernameField.clear();
+        }
+
+        else {
             Giocatore giocatoreAggiunto = new Giocatore(usernameGiocatore);
             listaGiocatoriPartita.add(giocatoreAggiunto);
             // Aggiorna la label corrispondente alla prossima label
@@ -160,6 +167,7 @@ public class GestioneGiocatoriController {
                     break;
             }
             prossimaLabel++;
+            usernameField.clear();
             System.out.println(giocatoreAggiunto.getUsername());
         }
     }

@@ -68,22 +68,22 @@
          <font>
             <Font name="Algerian" size="16.0" />
          </font></TextField>
-      <Label fx:id="giocatore1" layoutX="38.0" layoutY="127.0" text="bot" textFill="WHITE">
+      <Label fx:id="giocatore1" alignment="CENTER" layoutX="34.0" layoutY="127.0" text="aggiungi" textFill="WHITE">
          <font>
             <Font name="Algerian" size="18.0" />
          </font>
       </Label>
-      <Label fx:id="giocatore2" layoutX="38.0" layoutY="208.0" text="bot" textFill="WHITE">
+      <Label fx:id="giocatore2" alignment="CENTER" layoutX="34.0" layoutY="208.0" text="aggiungi" textFill="WHITE">
          <font>
             <Font name="Algerian" size="18.0" />
          </font>
       </Label>
-      <Label fx:id="giocatore3" layoutX="38.0" layoutY="286.0" text="bot" textFill="WHITE">
+      <Label fx:id="giocatore3" alignment="CENTER" layoutX="34.0" layoutY="286.0" text="aggiungi" textFill="WHITE">
          <font>
             <Font name="Algerian" size="18.0" />
          </font>
       </Label>
-      <Text fill="#0dff00" layoutX="-23.0" layoutY="125.0" stroke="#208912" strokeType="OUTSIDE" text="GIOCATORE 1" textAlignment="CENTER" wrappingWidth="178.40000000000003">
+      <Text fill="#0dff00" layoutX="-13.0" layoutY="124.0" stroke="#208912" strokeType="OUTSIDE" text="GIOCATORE 1" textAlignment="CENTER" wrappingWidth="178.40000000000003">
          <font>
             <Font name="Algerian" size="18.0" />
          </font>
@@ -91,7 +91,7 @@
             <Blend mode="COLOR_BURN" />
          </effect>
       </Text>
-      <Text fill="#0dff00" layoutX="-23.0" layoutY="205.0" stroke="#208912" strokeType="OUTSIDE" text="GIOCATORE 2" textAlignment="CENTER" wrappingWidth="178.40000000000003">
+      <Text fill="#0dff00" layoutX="-13.0" layoutY="205.0" stroke="#208912" strokeType="OUTSIDE" text="GIOCATORE 2" textAlignment="CENTER" wrappingWidth="178.40000000000003">
          <font>
             <Font name="Algerian" size="18.0" />
          </font>
@@ -99,7 +99,7 @@
             <Blend mode="COLOR_BURN" />
          </effect>
       </Text>
-      <Text fill="#0dff00" layoutX="-23.0" layoutY="281.0" stroke="#208912" strokeType="OUTSIDE" text="GIOCATORE 3" textAlignment="CENTER" wrappingWidth="178.40000000000003">
+      <Text fill="#0dff00" layoutX="-13.0" layoutY="280.0" stroke="#208912" strokeType="OUTSIDE" text="GIOCATORE 3" textAlignment="CENTER" wrappingWidth="178.40000000000003">
          <font>
             <Font name="Algerian" size="18.0" />
          </font>
