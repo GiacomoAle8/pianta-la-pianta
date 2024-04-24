@@ -172,7 +172,7 @@ public class AccessoGiocatoriController {
             reader.readLine();
 
             String nomeGiocatore;
-            int i = 0;
+            int i = 0;//si può cancellare
             while ((nomeGiocatore = reader.readLine()) != null && !nomeGiocatore.isEmpty()) {
                 // Creazione dell'oggetto partecipante e aggiunta alla lista
                 Partecipante partecipante;
@@ -182,8 +182,8 @@ public class AccessoGiocatoriController {
                     partecipante = new Giocatore(nomeGiocatore);
                 }
                 listaGiocatoriPartita2.add(partecipante);
-                System.out.println(listaGiocatoriPartita2.get(i).getUsername());
-                i++;
+                System.out.println(listaGiocatoriPartita2.get(i).getUsername());//si può cancellare
+                i++;//si può cancellare
             }
         } catch (IOException e) {
             System.err.println("CODICE NON ESISTENTE: " + e.getMessage());
