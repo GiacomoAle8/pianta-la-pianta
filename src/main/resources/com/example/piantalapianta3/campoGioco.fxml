@@ -46,7 +46,7 @@
                <children>
                   <ImageView fx:id="mazzoCarte" fitHeight="84.0" fitWidth="70.0" layoutX="197.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../bozza1.2_mazzo_finita.png" />
+                        <Image url="@../../../RetroCarta.png" />
                      </image>
                   </ImageView>
                   <Button fx:id="handleButtonInizia" alignment="CENTER" layoutX="61.0" layoutY="21.0" mnemonicParsing="false" onAction="#handleiniziaPartita" prefWidth="132.0" text="Inizia Partita" />
@@ -92,7 +92,7 @@
                   </Text>
                   <ImageView fitHeight="84.0" fitWidth="70.0" layoutX="14.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../bozza1.2_mazzo_finita.png" />
+                        <Image url="@../../../RetroCarta.png" />
                      </image>
                   </ImageView>
                   <Label fx:id="giocatore1" alignment="CENTER" layoutX="101.0" layoutY="80.0" prefHeight="15.0" prefWidth="110.0" text="ooooooooo" textFill="WHITE">

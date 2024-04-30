@@ -1,9 +1,6 @@
 package com.example.piantalapianta3;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -22,16 +19,10 @@ import javafx.scene.Node;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.Initializable;
-import javafx.stage.Stage;
-
 import java.util.Arrays;
 import java.nio.file.FileSystems;
 import java.nio.file.Path;
 public class CampoGiocoController implements Initializable {
-
-
-    @FXML
-    private ImageView mazzoCarte;
 
     @FXML
     private ImageView g1_riga1_pos1, g1_riga1_pos2, g1_riga1_pos3, g1_riga2_pos1, g1_riga2_pos2, g1_riga2_pos3,
@@ -69,8 +60,6 @@ public class CampoGiocoController implements Initializable {
   @FXML private Label giocatore1;
     @FXML private Label giocatore2;
     @FXML private Label giocatore3;
-
-    private Partecipante vincitore;
     private List<Partecipante> listaGiocatoriCampoGioco = AccessoGiocatoriController.getlistaGiocatoriPartita2();
 
 //    public CampoGiocoController(List<Partecipante> listaGiocatoriCampoGioco){
@@ -114,45 +103,11 @@ public class CampoGiocoController implements Initializable {
         cardStates.put(g3_riga1_pos3, false);
     }
 
-
-    private void initializeCarteInvisibili() {
-        CartaInvisibile[][] carteInvisibili = new CartaInvisibile[][]{
-                {new CartaInvisibile("SEME"), new CartaInvisibile("PALA"), new CartaInvisibile("ACQUA")},
-                {new CartaInvisibile("LUCE"), new CartaInvisibile("ACQUA")},
-                {new CartaInvisibile("LUCE"), new CartaInvisibile("FERTILIZZANTE"), new CartaInvisibile("ACQUA")},
-                {new CartaInvisibile("CESOIE"), new CartaInvisibile("CASSA")},
-                {new CartaInvisibile("SEME"), new CartaInvisibile("PALA"), new CartaInvisibile("ACQUA")},
-                {new CartaInvisibile("LUCE"), new CartaInvisibile("ACQUA")},
-                {new CartaInvisibile("LUCE"), new CartaInvisibile("FERTILIZZANTE"), new CartaInvisibile("ACQUA")},
-                {new CartaInvisibile("CESOIE"), new CartaInvisibile("CASSA")},
-                {new CartaInvisibile("SEME"), new CartaInvisibile("PALA"), new CartaInvisibile("ACQUA")},
-                {new CartaInvisibile("LUCE"), new CartaInvisibile("ACQUA")},
-                {new CartaInvisibile("LUCE"), new CartaInvisibile("FERTILIZZANTE"), new CartaInvisibile("ACQUA")},
-                {new CartaInvisibile("CESOIE"), new CartaInvisibile("CASSA")}
-        };
-
-        for (int i = 0; i < carteInvisibili.length; i++) {
-            for (int j = 0; j < carteInvisibili[i].length; j++) {
-                CartaInvisibile cartaInvisibile = carteInvisibili[i][j];
-                String nomeCartaInvisibile = cartaInvisibile.getId();
-                // Aggiungi l'associazione solo se il nome della carta non è vuoto
-                if (!nomeCartaInvisibile.isEmpty()) {
-                    // Trova l'ImageView corrispondente alla carta invisibile
-                    ImageView cartaView = getPosizioneCarta(i, j);
-                    System.out.println(nomeCartaInvisibile);
-                    System.out.println(i+ " " +j);
-                    // Aggiungi l'associazione nella HashMap
-                    carteAssociationsInv.put(cartaView, cartaInvisibile);
-                }
-            }
-        }
-    }
-
-
     public void handleiniziaPartita() {
         mazzo = new Mazzo(); // Inizializza il mazzo
 
         // Distribuisci 2 carte casuali ad ogni giocatore
+        gestisciVisibilitaCarte(0);
         distribuisciCarte(g1_riga1_pos1, g1_riga1_pos2, g1_riga1_pos3);
         distribuisciCarte(g2_riga1_pos1, g2_riga1_pos2, g2_riga1_pos3);
         distribuisciCarte(g3_riga1_pos1, g3_riga1_pos2, g3_riga1_pos3);
@@ -240,7 +195,38 @@ public class CampoGiocoController implements Initializable {
      e impostiamo cartaIngrandita su null. Questo assicura che solo la carta attualmente
       ingrandita venga rimossa quando si clicca su "Scartare". */
 
+    private void initializeCarteInvisibili() {
+        CartaInvisibile[][] carteInvisibili = new CartaInvisibile[][]{
+                {new CartaInvisibile("SEME"), new CartaInvisibile("PALA"), new CartaInvisibile("ACQUA")},
+                {new CartaInvisibile("LUCE"), new CartaInvisibile("ACQUA")},
+                {new CartaInvisibile("LUCE"), new CartaInvisibile("FERTILIZZANTE"), new CartaInvisibile("ACQUA")},
+                {new CartaInvisibile("CESOIE"), new CartaInvisibile("CASSA")},
+                {new CartaInvisibile("SEME"), new CartaInvisibile("PALA"), new CartaInvisibile("ACQUA")},
+                {new CartaInvisibile("LUCE"), new CartaInvisibile("ACQUA")},
+                {new CartaInvisibile("LUCE"), new CartaInvisibile("FERTILIZZANTE"), new CartaInvisibile("ACQUA")},
+                {new CartaInvisibile("CESOIE"), new CartaInvisibile("CASSA")},
+                {new CartaInvisibile("SEME"), new CartaInvisibile("PALA"), new CartaInvisibile("ACQUA")},
+                {new CartaInvisibile("LUCE"), new CartaInvisibile("ACQUA")},
+                {new CartaInvisibile("LUCE"), new CartaInvisibile("FERTILIZZANTE"), new CartaInvisibile("ACQUA")},
+                {new CartaInvisibile("CESOIE"), new CartaInvisibile("CASSA")}
+        };
 
+        for (int i = 0; i < carteInvisibili.length; i++) {
+            for (int j = 0; j < carteInvisibili[i].length; j++) {
+                CartaInvisibile cartaInvisibile = carteInvisibili[i][j];
+                String nomeCartaInvisibile = cartaInvisibile.getId();
+                // Aggiungi l'associazione solo se il nome della carta non è vuoto
+                if (!nomeCartaInvisibile.isEmpty()) {
+                    // Trova l'ImageView corrispondente alla carta invisibile
+                    ImageView cartaView = getPosizioneCarta(i, j);
+                    System.out.println(nomeCartaInvisibile);
+                    System.out.println(i+ " " +j);
+                    // Aggiungi l'associazione nella HashMap
+                    carteAssociationsInv.put(cartaView, cartaInvisibile);
+                }
+            }
+        }
+    }
 
     // Metodo per gestire il gioco di una carta
     public void handleGiocare() {
@@ -270,9 +256,8 @@ public class CampoGiocoController implements Initializable {
                             cartaDaGiocare.setImage(null);
 
                             if(isRigaCompleta(giocatoreCorrenteIndex, 3)){
-                                partitaFinita();
+                                System.out.println("HAI VINTO");
                             }
-
 
                             // Passa al prossimo giocatore
                             passaAlProssimoGiocatore();
@@ -364,12 +349,12 @@ public class CampoGiocoController implements Initializable {
                             cartaDaSostituire.setImage(cartaDaGiocare.getImage());
                             // Rimuovi l'associazione della carta invisibile sostituita dalla mappa
                             carteAssociationsInv.remove(cartaDaSostituire);
-
+                            // Rimuovi l'immagine della carta giocata dalla mano del giocatore corrente
+                            //cartaDaGiocare.setImage(null);
                         }
-                        // Rimuovi l'immagine della carta giocata dalla mano del giocatore corrente
                         cartaDaGiocare.setImage(null);
                         if (isRigaCompleta(giocatoreCorrenteIndex, 3)) {
-                            partitaFinita();
+                            System.out.println("HAI VINTO");
                         }
                         passaAlProssimoGiocatore();
                     }
@@ -465,12 +450,13 @@ public class CampoGiocoController implements Initializable {
 
 
     private void passaAlProssimoGiocatore() {
+
         buttonPesca.setVisible(true);
         buttonGiocare.setVisible(false);
         buttonScartare.setVisible(false);
         // Incrementa l'indice del giocatore corrente e verifica se è necessario tornare al primo giocatore
         giocatoreCorrenteIndex = (giocatoreCorrenteIndex + 1) % 3;// listaGiocatoriPartita.size();
-
+        gestisciVisibilitaCarte(giocatoreCorrenteIndex);
         haPescato = false; // Resetta il flag dopo che il giocatore ha giocato o scartato una carta
     }
 
@@ -638,30 +624,45 @@ public class CampoGiocoController implements Initializable {
 
         return campoGiocoGiocatoreCorrente;
     }
+    private void gestisciVisibilitaCarte(int giocatoreCorrenteIndex) {
+        // Inizializza la visibilità delle carte in base al giocatore corrente
+        switch (giocatoreCorrenteIndex) {
+            case 0:
+                // Mostra le carte del giocatore 1 e nasconde quelle degli altri giocatori
+                mostraCarteGiocatore(g1_riga1_pos1, g1_riga1_pos2, g1_riga1_pos3);
 
-    public void partitaFinita(){
-        try {
-            // Carica la vista del gioco da un file FXML
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("Partita_Finita.fxml"));
-            Parent root = loader.load();
-
-            // Configura la scena
-            Scene scene = new Scene(root);
-            Stage stage = new Stage();
-            stage.setScene(scene);
-
-            // Chiudi la finestra corrente (AccessoGiocatori)
-            Stage currentStage = (Stage) mazzoCarte.getScene().getWindow();
-            currentStage.close();
-
-            // Mostra la nuova finestra del gioco
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
+                nascondiCarteGiocatore(g2_riga1_pos1, g2_riga1_pos2, g2_riga1_pos3,
+                        g3_riga1_pos1, g3_riga1_pos2, g3_riga1_pos3);
+                break;
+            case 1:
+                // Mostra le carte del giocatore 2 e nasconde quelle degli altri giocatori
+                mostraCarteGiocatore(g2_riga1_pos1, g2_riga1_pos2, g2_riga1_pos3);
+                nascondiCarteGiocatore(g1_riga1_pos1, g1_riga1_pos2, g1_riga1_pos3,
+                        g3_riga1_pos1, g3_riga1_pos2, g3_riga1_pos3);
+                break;
+            case 2:
+                // Mostra le carte del giocatore 3 e nasconde quelle degli altri giocatori
+                mostraCarteGiocatore(g3_riga1_pos1, g3_riga1_pos2, g3_riga1_pos3);
+                nascondiCarteGiocatore(g1_riga1_pos1, g1_riga1_pos2, g1_riga1_pos3,
+                        g2_riga1_pos1, g2_riga1_pos2, g2_riga1_pos3);
+                break;
+            default:
+                System.err.println("Indice giocatore non valido.");
         }
     }
 
 
+    // Metodo per mostrare le carte di un giocatore
+    private void mostraCarteGiocatore(ImageView... carte) {
+        for (ImageView carta : carte) {
+            carta.setVisible(true);
+        }
+    }
 
-
+    // Metodo per nascondere le carte di un giocatore
+    private void nascondiCarteGiocatore(ImageView... carte) {
+        for (ImageView carta : carte) {
+            carta.setVisible(false);
+        }
+    }
 }

@@ -21,6 +21,7 @@ public class Risorse {
     public static final String PERCORSO_IMMAGINE_CASSA_INVISIBILE = "cassa_carta_finita_trasparente.png";
     public static final String PERCORSO_IMMAGINE_CESOIE_INVISIBILE = "cesoie_carta_finita_trasparente.png";
 
+    public static final String PERCORSO_IMMAGINE_RETRO= "RetroCarta.png";
 
 
 }
