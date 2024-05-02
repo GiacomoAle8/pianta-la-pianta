@@ -35,6 +35,11 @@ public class Giocatore  extends Partecipante {
         this.partiteVinte = 0;
         this.partitePerse = 0;
     }
+    public Giocatore(String username,int partiteVinte,int partiteGiocate){
+       super(username);
+       this.partiteVinte = partiteVinte;
+       this.partiteGiocate = partiteGiocate;
+    }
 
 
     public void incrementaPartiteGiocate() {

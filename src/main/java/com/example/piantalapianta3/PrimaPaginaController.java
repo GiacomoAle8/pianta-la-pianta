@@ -17,6 +17,7 @@ public class PrimaPaginaController {
 
     @FXML
     private Button giocatore;
+    @FXML private Button LEADERBOARD;
 
     @FXML
     void handleBtnAmministratore(ActionEvent event) {

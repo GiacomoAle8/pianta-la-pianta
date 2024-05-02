@@ -1,5 +1,6 @@
 package com.example.piantalapianta3;
 
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -19,16 +20,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+import javafx.scene.control.TableView;
+
 public class GestioneGiocatoriController {
+    @FXML private LeaderBoard leaderboard;
 
     @FXML
     private TextField codicePartitaField;
 
     @FXML
     private TextField usernameField;
-
-    @FXML
-    private ChoiceBox<Integer> numeroGiocatori;
 
     private static final int MAX_GIOCATORI = 3;
 
@@ -45,6 +46,8 @@ public class GestioneGiocatoriController {
     Label giocatore3;
     private int prossimaLabel = 1;
 
+    // Metodo per impostare l'istanza della tabella
+
 
    /* public void initialize() {
         listaGiocatoriPartita.clear();
@@ -53,9 +56,7 @@ public class GestioneGiocatoriController {
     } //questo metodo va bene*/
 
 
-    public int getNumeroGiocatori() {
-        return numeroGiocatori.getValue();
-    }
+
 
     @FXML
     public void generaCodice() {
@@ -202,11 +203,21 @@ public class GestioneGiocatoriController {
         }
 
 
+
+    // Metodo per impostare il riferimento al controller della LeaderBoard
+
     @FXML
     public void CreaPartitaButton() {
+        setLeaderboardController(this.leaderboard);
         CreaPartita(codicePartitaGenerato, listaGiocatoriPartita);
+
+
     }
 
+    private void setLeaderboardController(LeaderBoard leaderboard) {
+        this.leaderboard = leaderboard;
+
+    }
 
     // Metodo per creare e salvare un file di testo con il codice della partita e l'elenco dei giocatori
     public void CreaPartita(String codicePartita, List<Partecipante> giocatori) {
@@ -220,11 +231,16 @@ public class GestioneGiocatoriController {
                 for (Partecipante giocatore : giocatori) {
                     writer.write(giocatore.getUsername());
                     writer.newLine(); // Vai a capo dopo il codice della partita
+                   new ModificaLeaderBoard().aggiungiGiocatoreLeaderBoard(giocatore.getUsername());
                 }
+
+
 
                 System.out.println("Partita salvata con successo nel file: " + nomeFile);
                 aggiungiPartitaAlFileListaPartita(codicePartita);
                 stampaContenutoFile(nomeFile);
+                stampaContenutoFile("LeaderBoardFile.csv");
+
             } catch (IOException e) {
                 System.err.println("Errore durante il salvataggio della partita: " + e.getMessage());
             }
@@ -259,29 +275,6 @@ public class GestioneGiocatoriController {
             System.err.println("Errore durante l'aggiunta del codice della partita al file: " + e.getMessage());
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     @FXML
     private void HandlelogOut(ActionEvent event) {
