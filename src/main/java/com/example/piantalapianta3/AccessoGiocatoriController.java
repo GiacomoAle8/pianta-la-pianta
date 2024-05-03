@@ -25,7 +25,7 @@ public class AccessoGiocatoriController {
     @FXML
     private TextField codiceField;
 
-    private Button tornaIndietro;
+   @FXML private Button tornaIndietro;
 
     @FXML
     private Button iniziaPartita;
@@ -93,6 +93,7 @@ public class AccessoGiocatoriController {
 
     public void controllaCodice() {
         String codice = codiceField.getText();
+        System.out.println("Codice pass: " + codice);
         String codiceTrovato = trovaCodice(codice);
         // Controllo se il codice è stato trovato nel file
         if (codiceTrovato != null) {
@@ -162,6 +163,7 @@ public class AccessoGiocatoriController {
         } catch (IOException e) {
             System.err.println("Errore durante la lettura del file LISTA DELLE PARTITE.txt: " + e.getMessage());
         }
+        System.out.println( " capirew"  + codiceTrovato);
 
         return codiceTrovato;
     }

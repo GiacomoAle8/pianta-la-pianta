@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.LeaderBoard">
+   <children>
+      <TableView fx:id="TableView" layoutX="11.0" layoutY="48.0" prefHeight="200.0" prefWidth="374.0">
+        <columns>
+          <TableColumn fx:id="columnUsername" prefWidth="75.0" text="Username " />
+          <TableColumn fx:id="columnP_Giocate" prefWidth="75.0" text="P.giocate" />
+            <TableColumn fx:id="columnP_Vinte" prefWidth="75.0" text="P.vinte" />
+            <TableColumn fx:id="columnT_Giocati" prefWidth="75.0" text="T.giocati" />
+            <TableColumn fx:id="columnT_Vinti" prefWidth="75.0" text="T.vinti" />
+        </columns>
+      </TableView>
+   </children>
+</AnchorPane>

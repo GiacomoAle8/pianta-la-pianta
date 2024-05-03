@@ -17,7 +17,8 @@ public class Giocatore  extends Partecipante {
 
     private int partitePerse;
     private int partiteVinte;
-    private int torneiVinti;
+    private int TVinte;
+    private int TGiocate;
     private String username;
 
     private static final String FILE_GIOCATORI = "giocatori.txt";
@@ -41,21 +42,13 @@ public class Giocatore  extends Partecipante {
        this.partiteGiocate = partiteGiocate;
     }
 
-
-    public void incrementaPartiteGiocate() {
-        this.partiteGiocate++;
+    public Giocatore(String s, int i, int i1, int i2, int i3) {
+        super(s);
+        this.partiteGiocate = i;
+        this.partiteVinte = i1;
+        this.TGiocate = i2;
+        this.TVinte = i3;
     }
-
-    public void incrementaPartiteVinte() {
-
-        partiteVinte++;
-    }
-
-    public void incrementaTorneiVinti() {
-        torneiVinti++;
-    }
-
-
 
 
     public int getPartiteGiocate() {
@@ -69,6 +62,26 @@ public class Giocatore  extends Partecipante {
 
 
 
+    public int getTVinte() {
+        return TVinte;
+    }
+
+    public void setTVinte(int TVinte) {
+        this.TVinte = TVinte;
+    }
+
+    public int getTorneiGiocati(){return TGiocate;}
+
+    public int getTorneiVinti(){return TVinte;}
+
+
+
+
+
+
+
+
+/*
     public void giocaTurno() {
 
     }
@@ -118,4 +131,4 @@ public class Giocatore  extends Partecipante {
 
 
     // Altri metodi della classe, se necessario
-}
+*/}

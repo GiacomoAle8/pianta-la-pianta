@@ -4,8 +4,6 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -18,22 +16,25 @@ import java.util.ArrayList;
 import java.util.ResourceBundle;
 import java.util.Scanner;
 import javafx.scene.control.Alert;
-import javafx.scene.control.TextArea;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.fxml.FXMLLoader;
 
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.util.Scanner;
+import java.io.IOException;
 
 public class LeaderBoard implements Initializable {
     @FXML
     private TableView<Giocatore> TableView;
     @FXML
-    private TableColumn<Giocatore, String> username;
+    private TableColumn<Giocatore, String> columnUsername;
     @FXML
-    private TableColumn<Giocatore, Integer> partiteVinte;
+    private TableColumn<Giocatore, Integer> columnP_Giocate;
     @FXML
-    private TableColumn<Giocatore, Integer> partiteGiocate;
-
+    private TableColumn<Giocatore, Integer> columnP_Vinte;
+    @FXML
+    private TableColumn<Giocatore, Integer> columnT_Giocati;
+    @FXML
+    private TableColumn<Giocatore, Integer> columnT_Vinti;
 
     private ObservableList<Giocatore> giocatori;
     private Stage stage;
@@ -49,26 +50,31 @@ public class LeaderBoard implements Initializable {
         } catch (FileNotFoundException e) {
             System.out.print("File non trovato");
         }
+
         while (scan.hasNextLine()) {
             String riga = scan.nextLine();
             String[] str = riga.split(",");
-            GIOCATORI.add(new Giocatore(str[0], Integer.parseInt(str[1]), Integer.parseInt(str[2])));
+            if (str.length >= 5) {
+                GIOCATORI.add(new Giocatore(str[0], Integer.parseInt(str[1]), Integer.parseInt(str[2]), Integer.parseInt(str[3]), Integer.parseInt(str[4])));
+            }
         }
-        FXCollections FXCollections = null;
-        ObservableList<Giocatore> listaGiocatori = FXCollections.observableArrayList(GIOCATORI);
-        username.setCellValueFactory(new PropertyValueFactory<Giocatore, String>("Username"));
-        partiteVinte.setCellValueFactory(new PropertyValueFactory<Giocatore, Integer>("PartiteVinte"));
-        partiteGiocate.setCellValueFactory(new PropertyValueFactory<Giocatore, Integer>("PartiteGiocate"));
-        TableView.setItems(listaGiocatori);
+        scan.close();
 
+        ObservableList<Giocatore> listaGiocatori = FXCollections.observableArrayList(GIOCATORI);
+        columnUsername.setCellValueFactory(new PropertyValueFactory<>("Username"));
+        columnP_Vinte.setCellValueFactory(new PropertyValueFactory<>("PartiteVinte"));
+        columnP_Giocate.setCellValueFactory(new PropertyValueFactory<>("PartiteGiocate"));
+// Nuove associazioni per le colonne aggiunte
+        columnT_Giocati.setCellValueFactory(new PropertyValueFactory<>("torneiGiocati"));
+        columnT_Vinti.setCellValueFactory(new PropertyValueFactory<>("torneiVinti"));
+        TableView.setItems(listaGiocatori);
     }
 
 
     // Metodo per visualizzare il contenuto del file
-
-
     // Metodo per visualizzare il contenuto della TableView in un Alert
-  @FXML  public void visualizzaContenutoTableView() {
+    @FXML
+    public void visualizzaContenutoTableView() {
         ObservableList<TableColumn<Giocatore, ?>> colonne = TableView.getColumns();
         StringBuilder contenuto = new StringBuilder();
 
@@ -83,7 +89,9 @@ public class LeaderBoard implements Initializable {
         for (Giocatore giocatore : righe) {
             contenuto.append(giocatore.getUsername()).append("\t")
                     .append(giocatore.getPartiteVinte()).append("\t")
-                    .append(giocatore.getPartiteGiocate()).append("\n");
+                    .append(giocatore.getPartiteGiocate()).append("\n")
+                    .append(giocatore.getTorneiGiocati()).append("\t")
+                    .append(giocatore.getTorneiVinti()).append("\t");
         }
 
         // Mostra il contenuto in un Alert
@@ -92,11 +100,31 @@ public class LeaderBoard implements Initializable {
         alert.setHeaderText(null);
         alert.setContentText(contenuto.toString());
         alert.showAndWait();
+    }
+
+    // Metodo per gestire il click sul pulsante per passare ad un'altra schermata
+    @FXML
+    public void handleLeaderBoard() {
+        try {
+            // Carica il file FXML della nuova schermata
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("LeaderBoard.fxml"));
+            Parent root = loader.load();
+
+            // Crea una nuova scena
+            Scene scene = new Scene(root);
+
+            // Ottieni il riferimento alla scena attuale
+            Stage stage = (Stage) TableView.getScene().getWindow();
+
+            // Imposta la nuova scena
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void main(String[] args){
 
     }
 }
-
-
-
-
-

@@ -15,9 +15,10 @@ public class PrimaPaginaController {
     @FXML
     private Button amministratore0;
 
+
     @FXML
     private Button giocatore;
-    @FXML private Button LEADERBOARD;
+    @FXML private Button handleLeaderBoard;
 
     @FXML
     void handleBtnAmministratore(ActionEvent event) {
@@ -67,6 +68,28 @@ public class PrimaPaginaController {
         } catch (IOException e) {
             e.printStackTrace();
             // Gestisci eventuali eccezioni durante il caricamento della vista del giocatore
+        }
+    }
+
+
+
+    @FXML
+    public void handleLeaderBoard(ActionEvent event) {
+        try {
+            // Carica il file FXML della nuova schermata
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("LeaderBoard.fxml"));
+            Parent root = loader.load();
+            // Configura la scena
+            Scene scene = new Scene(root);
+            Stage stage = new Stage();
+            stage.setScene(scene);
+
+            // Chiudi la finestra corrente (pagina iniziale)
+            Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            currentStage.close();
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 

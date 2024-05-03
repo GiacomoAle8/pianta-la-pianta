@@ -88,7 +88,7 @@
 
 
 
-                  <Button fx:id="LEADERBOARD" alignment="CENTER" contentDisplay="CENTER" layoutX="120.0" layoutY="120" mnemonicParsing="false" onAction="#handleBtnLeaderBoard" prefHeight="50.0" prefWidth="200.0" text="leaderboard" textAlignment="CENTER" textFill="#0c8e19" AnchorPane.rightAnchor="120.0">
+                  <Button fx:id="handleLeaderBoard" alignment="CENTER" contentDisplay="CENTER" layoutX="120.0" layoutY="120" mnemonicParsing="false" onAction="#handleLeaderBoard" prefHeight="50.0" prefWidth="200.0" text="leaderboard" textAlignment="CENTER" textFill="#0c8e19" AnchorPane.rightAnchor="120.0">
                      <font>
                         <Font name="Algerian" size="14.0" />
                      </font>
