@@ -9,7 +9,7 @@
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" stylesheets="@../../../sfondo_finePartita.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.PartitaFinitaController">
    <children>
-      <Button layoutX="14.0" layoutY="43.0" mnemonicParsing="false" prefWidth="180.0" stylesheets="@../../../button.css" text="LEADERBOARD" />
+      <Button layoutX="14.0" layoutY="43.0" mnemonicParsing="false" onAction="#handleLeaderBoard" prefWidth="180.0" stylesheets="@../../../button.css" text="LEADERBOARD" />
       <Button layoutX="14.0" layoutY="103.0" mnemonicParsing="false" stylesheets="@../../../button.css" text="TORNA ALLA HOME" />
       <Label fx:id="vincitore" alignment="CENTER" layoutX="174.0" layoutY="245.0" prefHeight="68.0" prefWidth="305.0" text="Label" textFill="WHITE">
          <font>

@@ -58,6 +58,8 @@ public class AccessoGiocatoriController {
         //CampoGiocoController campoGiocoController = new CampoGiocoController(listaGiocatoriPartita2);
         stampaListaGiocatoriPartita();
         controllaCodice();
+        ModificaLeaderBoard leaderBoard = new ModificaLeaderBoard();
+        leaderBoard.aggiornaDatiGiocatori(listaGiocatoriPartita2);
     }
     public void stampaListaGiocatoriPartita() {
         System.out.println("Lista dei giocatori della partita:");

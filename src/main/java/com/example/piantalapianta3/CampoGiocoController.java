@@ -160,10 +160,10 @@ public class CampoGiocoController implements Initializable {
         buttonPesca.setVisible(true); // Mostra il pulsante "Pesca"
         // Imposta il primo giocatore come giocatore corrente
         giocatoreCorrenteIndex = 0;
-        if (listaGiocatoriCampoGioco.get(giocatoreCorrenteIndex) instanceof BOT){
-            BOT bot = (BOT) listaGiocatoriCampoGioco.get(giocatoreCorrenteIndex);
-            bot.pescaCarta(buttonPesca);
-        }
+    //    if (listaGiocatoriCampoGioco.get(giocatoreCorrenteIndex) instanceof BOT){
+      //      BOT bot = (BOT) listaGiocatoriCampoGioco.get(giocatoreCorrenteIndex);
+        //    bot.pescaCarta(buttonPesca);
+        //}
     }
 
     private void distribuisciCarte(ImageView carta1, ImageView carta2, ImageView carta3) {
@@ -294,6 +294,7 @@ public class CampoGiocoController implements Initializable {
             } else {
             System.err.println("Il giocatore non ha pescato una carta o non è stata selezionata alcuna carta.");
         }
+        resetOtherCards(cartaIngrandita);
     }
 
     // Metodo per determinare il nome della carta basandosi sull'immagine della carta
@@ -469,6 +470,8 @@ public class CampoGiocoController implements Initializable {
            // bot.pescaCarta(buttonPesca);
 
         }
+        resetOtherCards(cartaIngrandita);
+
         haPescato = false; // Resetta il flag dopo che il giocatore ha giocato o scartato una carta
     }
     public void GiocaBot(BOT bot){
@@ -485,6 +488,7 @@ public class CampoGiocoController implements Initializable {
         int i = random.nextInt(3);
         cartaIngrandita = getManoGiocatoreCorrente()[i];
         bot.scartaCarta(buttonScartare);
+
 
     }
 
