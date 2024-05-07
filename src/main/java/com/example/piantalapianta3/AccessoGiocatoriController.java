@@ -164,7 +164,7 @@ public class AccessoGiocatoriController {
             System.err.println("Errore durante la lettura del file LISTA DELLE PARTITE.txt: " + e.getMessage());
         }
         System.out.println( " capirew"  + codiceTrovato);
-
+        System.out.println("CAPIRE" + codiceTrovato);
         return codiceTrovato;
     }
     public void popolaListaGiocatori() {
