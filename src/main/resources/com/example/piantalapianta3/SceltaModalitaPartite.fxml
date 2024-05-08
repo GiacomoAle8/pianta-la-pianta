@@ -13,11 +13,11 @@
 
 <AnchorPane fx:id="rootPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.SceltaModalitaPartiteController">
    <children>
-      <Button fx:id="partitaClassicaButton" layoutX="200.0" layoutY="116.0" mnemonicParsing="false" onAction="#cambiaScena" prefHeight="40.0" prefWidth="200.0" text="crea Partita " textFill="#0c8e19">
+      <Button fx:id="partitaClassicaButton" layoutX="200.0" layoutY="150.0" mnemonicParsing="false" onAction="#cambiaScena" prefHeight="40.0" prefWidth="200.0" text="crea Partita " textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="14.0" />
          </font></Button>
-      <Button fx:id="torneoButton" layoutX="200.0" layoutY="180.0" mnemonicParsing="false" onAction="#cambiaScena" prefHeight="40.0" prefWidth="200.0" text="crea Torneo" textFill="#0c8e19">
+      <Button fx:id="torneoButton" layoutX="200.0" layoutY="220.0" mnemonicParsing="false" onAction="#cambiaScena" prefHeight="40.0" prefWidth="200.0" text="crea Torneo" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="14.0" />
          </font></Button>
@@ -33,19 +33,14 @@
             </InnerShadow>
          </effect>
       </ImageView>
-      <Button fx:id="caricaPartita" layoutX="200.0" layoutY="246.0" mnemonicParsing="false" onAction="#cambiaScena" prefHeight="40.0" prefWidth="200.0" text="carica partita" textFill="#0c8e19">
+      <Button fx:id="gestisciGiocatori" layoutX="200.0" layoutY="290.0" mnemonicParsing="false" onAction="#cambiaScena" prefHeight="40.0" prefWidth="200.0" text="gestisci giocatore" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="14.0" />
          </font>
       </Button>
-      <Button fx:id="gestisciGiocatori" layoutX="200.0" layoutY="310.0" mnemonicParsing="false" onAction="#cambiaScena" prefHeight="40.0" prefWidth="200.0" text="gestisci giocatore" textFill="#0c8e19">
+      <Text fill="#0dff00" layoutX="125.0" layoutY="54.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="PANNELLO AMMINISTRAZIONE" textAlignment="CENTER" wrappingWidth="349.6000160217286">
          <font>
-            <Font name="Algerian" size="14.0" />
-         </font>
-      </Button>
-      <Text fill="#0dff00" layoutX="156.0" layoutY="28.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="PANNELLO AMMINISTRAZIONE" textAlignment="CENTER" wrappingWidth="288.7999671936036">
-         <font>
-            <Font name="Algerian" size="32.0" />
+            <Font name="Algerian" size="36.0" />
          </font>
          <effect>
             <Blend mode="COLOR_BURN" />

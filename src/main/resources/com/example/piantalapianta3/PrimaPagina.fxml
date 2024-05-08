@@ -7,109 +7,56 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.PrimaPaginaController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.PrimaPaginaController">
    <children>
-      <GridPane alignment="CENTER" layoutX="0.8" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="314.0" prefWidth="806.0" AnchorPane.bottomAnchor="148.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-         <columnConstraints>
-            <ColumnConstraints hgrow="SOMETIMES" maxWidth="156.99998779296874" minWidth="10.0" prefWidth="156.99998779296874" />
-            <ColumnConstraints hgrow="SOMETIMES" maxWidth="474.4" minWidth="10.0" prefWidth="464.8000244140625" />
-            <ColumnConstraints hgrow="SOMETIMES" maxWidth="196.199951171875" minWidth="10.0" prefWidth="42.399975585937455" />
-         </columnConstraints>
-         <rowConstraints>
-            <RowConstraints percentHeight="0.0" vgrow="SOMETIMES" />
-         </rowConstraints>
-         <children>
-            <AnchorPane prefHeight="70.0" prefWidth="310.0" GridPane.columnIndex="1">
-               <children>
-                  <Text fill="#0dff00" layoutY="155.0" lineSpacing="1.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="SELEZIONARE TIPOLOGIA DI UTENTE PER ESEGUIRE L'ACCESSO" textAlignment="CENTER" wrappingWidth="474.4000000000001">
-                     <font>
-                        <Font name="Algerian" size="36.0" />
-                     </font>
-                     <effect>
-                        <Blend mode="COLOR_BURN" />
-                     </effect>
-                  </Text>
-               </children>
-            </AnchorPane>
-            <AnchorPane prefHeight="200.0" prefWidth="200.0">
-               <children>
-                  <Text fill="#0dff00" layoutX="8.0" layoutY="36.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="3.0" text="PIANTA LA PIANTA" textAlignment="CENTER" wrappingWidth="113.59999696016314">
-                     <font>
-                        <Font name="Algerian" size="25.0" />
-                     </font>
-                     <effect>
-                        <Blend mode="COLOR_BURN" />
-                     </effect>
-                  </Text>
-               </children>
-            </AnchorPane>
-            <AnchorPane prefHeight="312.0" prefWidth="180.0" GridPane.columnIndex="2">
-               <children>
-                  <ImageView fitHeight="76.0" fitWidth="75.0" layoutX="103.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../logo_pianta_finito.png" />
-                     </image>
-                     <effect>
-                        <InnerShadow choke="0.1" height="30.0" radius="14.5" width="30.0">
-                           <color>
-                              <Color red="0.3263157904148102" green="0.21295127272605896" blue="0.002417153911665082" />
-                           </color>
-                        </InnerShadow>
-                     </effect>
-                  </ImageView>
-               </children>
-            </AnchorPane>
-         </children>
-      </GridPane>
-      <GridPane alignment="CENTER" layoutY="302.0" prefHeight="160.0" prefWidth="811.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
-         <columnConstraints>
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-         </columnConstraints>
-         <rowConstraints>
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-         </rowConstraints>
-         <children>
-            <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="160.0" prefWidth="398.0">
-               <children>
-                  <Button fx:id="amministratore0" alignment="CENTER" contentDisplay="CENTER" layoutX="120.0" layoutY="61.0" mnemonicParsing="false" onAction="#handleBtnAmministratore" prefHeight="50.0" prefWidth="200.0" text="Amministratore" textAlignment="CENTER" textFill="#0c8e19" AnchorPane.rightAnchor="120.0">
-                     <font>
-                        <Font name="Algerian" size="14.0" />
-                     </font>
-                  </Button>
+      <Button fx:id="giocatore" layoutX="75.0" layoutY="335.0" mnemonicParsing="false" onAction="#handleBtnGiocatore" prefHeight="50.0" prefWidth="200.0" text="Giocatore" textAlignment="CENTER" textFill="#0c8e19">
+         <font>
+            <Font name="Algerian" size="14.0" />
+         </font>
+      </Button>
+      <Button fx:id="amministratore0" alignment="CENTER" contentDisplay="CENTER" layoutX="75.0" layoutY="269.0" mnemonicParsing="false" onAction="#handleBtnAmministratore" prefHeight="50.0" prefWidth="200.0" text="Amministratore" textAlignment="CENTER" textFill="#0c8e19">
+         <font>
+            <Font name="Algerian" size="14.0" />
+         </font>
+      </Button>
 
 
 
 
-                  <Button fx:id="handleLeaderBoard" alignment="CENTER" contentDisplay="CENTER" layoutX="120.0" layoutY="120" mnemonicParsing="false" onAction="#handleLeaderBoard" prefHeight="50.0" prefWidth="200.0" text="leaderboard" textAlignment="CENTER" textFill="#0c8e19" AnchorPane.rightAnchor="120.0">
-                     <font>
-                        <Font name="Algerian" size="14.0" />
-                     </font>
-                  </Button>
-
-
-
-
-               </children>
-            </AnchorPane>
-            <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="160.0" prefWidth="398.0" GridPane.columnIndex="1">
-               <children>
-                  <Button fx:id="giocatore" layoutX="130.0" layoutY="61.0" mnemonicParsing="false" onAction="#handleBtnGiocatore" prefHeight="50.0" prefWidth="200.0" text="Giocatore" textAlignment="CENTER" textFill="#0c8e19" AnchorPane.leftAnchor="130.0">
-                     <font>
-                        <Font name="Algerian" size="14.0" />
-                     </font>
-                  </Button>
-               </children>
-            </AnchorPane>
-         </children>
-      </GridPane>
+      <Button alignment="CENTER" contentDisplay="CENTER" layoutX="325.0" layoutY="269.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="200.0" text="regole" textAlignment="CENTER" textFill="#0c8e19">
+         <font>
+            <Font name="Algerian" size="14.0" />
+         </font>
+      </Button>
+      <Text fill="#0dff00" layoutX="172.0" layoutY="85.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="5.5" text="PIANTA LA PIANTA" textAlignment="CENTER" wrappingWidth="255.93789672851562">
+         <font>
+            <Font name="Algerian" size="52.0" />
+         </font>
+         <effect>
+            <Blend mode="COLOR_BURN" />
+         </effect>
+      </Text>
+      <Button fx:id="handleLeaderBoard1" alignment="CENTER" contentDisplay="CENTER" layoutX="325.0" layoutY="335.0" mnemonicParsing="false" onAction="#handleLeaderBoard" prefHeight="50.0" prefWidth="200.0" text="leaderboard" textAlignment="CENTER" textFill="#0c8e19">
+         <font>
+            <Font name="Algerian" size="14.0" />
+         </font>
+      </Button>
+      <ImageView fitHeight="76.0" fitWidth="75.0" layoutX="524.8" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../logo_pianta_finito.png" />
+         </image>
+         <effect>
+            <InnerShadow choke="0.1" height="30.0" radius="14.5" width="30.0">
+               <color>
+                  <Color red="0.3263157904148102" green="0.21295127272605896" blue="0.002417153911665082" />
+               </color>
+            </InnerShadow>
+         </effect>
+      </ImageView>
    </children>
    <stylesheets>
       <URL value="@../../../sfondo_pag_iniziale.css" />

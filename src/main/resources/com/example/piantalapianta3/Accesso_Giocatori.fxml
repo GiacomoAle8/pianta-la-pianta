@@ -20,7 +20,7 @@
             <Font name="Algerian" size="16.0" />
          </font>
       </Button>
-      <TextField fx:id="codiceField" alignment="CENTER" layoutX="194.0" layoutY="173.0" prefHeight="26.0" prefWidth="211.0" promptText="CODICE PARTITA">
+      <TextField fx:id="codiceField" alignment="CENTER" layoutX="194.0" layoutY="187.0" prefHeight="26.0" prefWidth="211.0" promptText="CODICE PARTITA">
          <font>
             <Font name="System Italic" size="12.0" />
          </font>
