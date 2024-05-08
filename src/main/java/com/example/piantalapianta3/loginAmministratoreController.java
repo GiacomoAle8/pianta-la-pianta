@@ -1,6 +1,7 @@
 package com.example.piantalapianta3;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -47,23 +48,19 @@ public class loginAmministratoreController {
             loadSceltaModalitaPartite();
         } else {
             // Mostra un messaggio di errore o gestisci diversamente l'autenticazione fallita
-            //System.out.println("Autenticazione fallita. Inserisci correttamente le credenziali.");
-            //showError("Errore di autenticazione", "Username o password errati. Riprova.");
-            //errorLabel.setText("Username o password errati. Riprova.");
-            errorText.setText("Username o password errati. Riprova.");
+            mostraMessaggioErrore("Username o password errati");
         }
     }
 
-   /* private void showError(String title, String message) {
-        Alert alert = new Alert(AlertType.ERROR);
-        alert.setTitle(title);
+    private void mostraMessaggioErrore(String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Errore");
         alert.setHeaderText(null);
-        alert.setContentText(message);
+        alert.setContentText(messaggio);
         alert.showAndWait();
-    }*/
+    }
 
     private boolean authenticate(String username, String password) {
-        // Aggiungi qui la tua logica di autenticazione
         // Restituisci true se l'autenticazione è riuscita, altrimenti false
         return username.equals("1") && password.equals("2");
     }

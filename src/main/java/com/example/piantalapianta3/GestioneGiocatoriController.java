@@ -278,7 +278,11 @@ public class GestioneGiocatoriController {
 
     @FXML
     private void HandlelogOut(ActionEvent event) {
-        // Implementa la logica per il logout
+
+        listaGiocatoriPartita.clear();
+        codicePartitaGenerato = null;
+
+
         // Ottieni il riferimento al pulsante premuto
         Node sourceNode = (Node) event.getSource();
 
@@ -305,6 +309,10 @@ public class GestioneGiocatoriController {
     }
 
         public void handleBtnIndietro(ActionEvent event) {
+
+            listaGiocatoriPartita.clear();
+            codicePartitaGenerato = null;
+
             // Recupera la finestra attuale
             Stage stageAttuale = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
