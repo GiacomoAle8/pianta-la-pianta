@@ -289,8 +289,10 @@ public class CampoGiocoController implements Initializable {
                             getGiocatoreVincente();
                             partitaFinita();
                         }
-                        // Passa al prossimo giocatore
-                        passaAlProssimoGiocatore();
+                        else {
+                            // Passa al prossimo giocatore
+                            passaAlProssimoGiocatore();
+                        }
                     } else {
                         System.err.println("Nessuna posizione libera trovata per la carta " + nomeCartaDaGiocare);
                         nonGiocata++;
@@ -416,9 +418,11 @@ public class CampoGiocoController implements Initializable {
                         carteAssociations.remove(cartaDaGiocare);
                         if (isRigaCompleta(giocatoreCorrenteIndex, 3)) {
                             getGiocatoreVincente();
-                            partitaFinita();
+                                partitaFinita();
                         }
-                        passaAlProssimoGiocatore();
+                        else {
+                            passaAlProssimoGiocatore();
+                        }
                     }
                 }
                 // Se non trova una posizione libera nel livello corrente, esci dal ciclo
@@ -536,7 +540,7 @@ public class CampoGiocoController implements Initializable {
             bot.pescaCarta(buttonPesca);
         }));
         timeline.play();
-        Timeline timeline1=new Timeline(new KeyFrame(Duration.seconds(5), event ->{
+        Timeline timeline1=new Timeline(new KeyFrame(Duration.seconds(3), event ->{
             cartaIngrandita = getManoGiocatoreCorrente()[0];
             cartaIngrandita.setFitWidth(cartaIngrandita.getFitWidth() * 1.2);
             cartaIngrandita.setFitHeight(cartaIngrandita.getFitHeight() * 1.2);
@@ -725,28 +729,35 @@ public class CampoGiocoController implements Initializable {
         return campoGiocoGiocatoreCorrente;
     }
     public void partitaFinita() {
-        try {
-            // Carica la vista del gioco da un file FXML
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("Partita_Finita.fxml"));
-            Parent root = loader.load();
+        buttonPesca.setVisible(false); // Nascondi il pulsante "Pesca"
+        buttonScartare.setVisible(false); // Nascondi il pulsante "Scartare"
+        buttonGiocare.setVisible(false); // Nascondi il pulsante "Giocare"
+        Timeline vediCampoFinito=new Timeline(new KeyFrame(Duration.seconds(1.5), event -> {
+            try {
 
-            // Configura la scena
-            Scene scene = new Scene(root);
-            Stage stage = new Stage();
-            stage.setScene(scene);
+                // Carica la vista del gioco da un file FXML
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("Partita_Finita.fxml"));
+                Parent root = loader.load();
 
-            // Chiudi la finestra corrente (AccessoGiocatori)
-            Stage currentStage = (Stage) mazzoCarte.getScene().getWindow();
-            currentStage.close();
+                // Configura la scena
+                Scene scene = new Scene(root);
+                Stage stage = new Stage();
+                stage.setScene(scene);
 
-            // Mostra la nuova finestra del gioco
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
+                // Chiudi la finestra corrente (AccessoGiocatori)
+                Stage currentStage = (Stage) mazzoCarte.getScene().getWindow();
+                currentStage.close();
 
-    private void gestisciVisibilitaCarte(int giocatoreCorrenteIndex) {
+                // Mostra la nuova finestra del gioco
+                stage.show();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }));
+        vediCampoFinito.play();
+
+
+    }private void gestisciVisibilitaCarte(int giocatoreCorrenteIndex) {
         // Inizializza la visibilità delle carte in base al giocatore corrente
         switch (giocatoreCorrenteIndex) {
             case 0:
@@ -775,13 +786,16 @@ public class CampoGiocoController implements Initializable {
 
     // Metodo per mostrare le carte di un giocatore
     private void mostraCarteGiocatore(ImageView... carte) {
+        Timeline mostraCarte=new Timeline(new KeyFrame(Duration.seconds(1), event -> {
         for (ImageView carta : carte) {
             //if(carta!=null) {
             Image c = determinaImmagineCarta(carta);
             carta.setImage(c);
+        }
+        }));
+        mostraCarte.play();
             //}
             // carta.setVisible(true);
-        }
     }
 
     // Metodo per nascondere le carte di un giocatore
