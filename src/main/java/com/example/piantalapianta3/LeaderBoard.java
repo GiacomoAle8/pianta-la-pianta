@@ -13,6 +13,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
 import java.util.Scanner;
 import javafx.scene.control.Alert;
@@ -102,8 +103,12 @@ public class LeaderBoard implements Initializable {
         alert.showAndWait();
     }
 
+
+}
+
+
     // Metodo per gestire il click sul pulsante per passare ad un'altra schermata
-    @FXML
+/*    @FXML
     public void handleLeaderBoard() {
         try {
             // Carica il file FXML della nuova schermata
@@ -121,10 +126,7 @@ public class LeaderBoard implements Initializable {
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();
-        }
-    }
+       }
+  */
 
-    public static void main(String[] args){
 
-    }
-}

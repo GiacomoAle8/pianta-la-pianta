@@ -32,18 +32,21 @@ public class Giocatore  extends Partecipante {
     }
     public Giocatore(String username){
        super(username);
+       this.username = username;
         this.partiteGiocate = 0;
         this.partiteVinte = 0;
         this.partitePerse = 0;
     }
     public Giocatore(String username,int partiteVinte,int partiteGiocate){
        super(username);
+       this.username = username;
        this.partiteVinte = partiteVinte;
        this.partiteGiocate = partiteGiocate;
     }
 
     public Giocatore(String s, int i, int i1, int i2, int i3) {
         super(s);
+        this.username = s;
         this.partiteGiocate = i;
         this.partiteVinte = i1;
         this.TGiocate = i2;
@@ -54,6 +57,12 @@ public class Giocatore  extends Partecipante {
     public int getPartiteGiocate() {
         return partiteGiocate;
     }
+    public void setPartiteGiocate(int numeroPartiteGiocate){
+       partiteGiocate = numeroPartiteGiocate;
+   }
+   public void setPartiteVinte(int partiteVinte){
+       this.partiteVinte = partiteVinte;
+   }
 
     public int getPartiteVinte() {
         return partiteVinte;
@@ -73,6 +82,10 @@ public class Giocatore  extends Partecipante {
     public int getTorneiGiocati(){return TGiocate;}
 
     public int getTorneiVinti(){return TVinte;}
+
+    public String toCSVFormat() {
+        return username + "," + partiteGiocate + "," +partiteVinte  + "," + TGiocate + "," + TVinte;
+    }
 
 
 
