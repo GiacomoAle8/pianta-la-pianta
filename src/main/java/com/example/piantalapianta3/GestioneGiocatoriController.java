@@ -221,35 +221,63 @@ public class GestioneGiocatoriController {
 
     // Metodo per creare e salvare un file di testo con il codice della partita e l'elenco dei giocatori
     public void CreaPartita(String codicePartita, List<Partecipante> giocatori) {
-        if (codicePartita != null && giocatori.size() == MAX_GIOCATORI) {
-            String nomeFile = codicePartita + ".txt"; // Nome del file basato sul codice della partita
+            if (codicePartita != null && giocatori.size() == MAX_GIOCATORI) {
+                if(!cercaCodice(codicePartita)) {
+                String nomeFile = codicePartita + ".txt"; // Nome del file basato sul codice della partita
 
-            try (BufferedWriter writer = new BufferedWriter(new FileWriter(nomeFile))) {
-                //scrittura dei dati su file
-                writer.write(codicePartita);
-                writer.newLine(); // Vai a capo dopo il codice della partita
-                for (Partecipante giocatore : giocatori) {
-                    writer.write(giocatore.getUsername());
+                try (BufferedWriter writer = new BufferedWriter(new FileWriter(nomeFile))) {
+                    //scrittura dei dati su file
+                    writer.write(codicePartita);
                     writer.newLine(); // Vai a capo dopo il codice della partita
-                   new ModificaLeaderBoard().aggiungiGiocatoreLeaderBoard(giocatore.getUsername());
+                    for (Partecipante giocatore : giocatori) {
+                        writer.write(giocatore.getUsername());
+                        writer.newLine(); // Vai a capo dopo il codice della partita
+                        new ModificaLeaderBoard().aggiungiGiocatoreLeaderBoard(giocatore.getUsername());
+                    }
+
+
+                    System.out.println("Partita salvata con successo nel file: " + nomeFile);
+                    aggiungiPartitaAlFileListaPartita(codicePartita);
+                    stampaContenutoFile(nomeFile);
+                    stampaContenutoFile("LeaderBoardFile.csv");
+
+                } catch (IOException e) {
+                    System.err.println("Errore durante il salvataggio della partita: " + e.getMessage());
                 }
-
-
-
-                System.out.println("Partita salvata con successo nel file: " + nomeFile);
-                aggiungiPartitaAlFileListaPartita(codicePartita);
-                stampaContenutoFile(nomeFile);
-                stampaContenutoFile("LeaderBoardFile.csv");
-
-            } catch (IOException e) {
-                System.err.println("Errore durante il salvataggio della partita: " + e.getMessage());
+            } else {
+                mostraMessaggioErrore("È già esistente una partita con questo codice, genera un codice nuovo");
             }
-        } else {
-            mostraMessaggioErrore("Non hai generato un codice per la partita o non hai inserito tutti i partecipanti");
+        }
+        else{ mostraMessaggioErrore("Non hai generato un codice per la partita o non hai inserito tutti i partecipanti");
+        }
+    }
+
+
+
+    public static boolean cercaCodice(String codiceDaCercare) {
+        //se trova il codice restituisce true, altrimenti restituisce false
+        try {
+            FileReader fileReader = new FileReader("LISTA DELLE PARTITE.txt");
+            BufferedReader bufferedReader = new BufferedReader(fileReader);
+            String riga;
+
+            while ((riga = bufferedReader.readLine()) != null) {
+                if (riga.contains(codiceDaCercare)) {
+                    bufferedReader.close();
+                    return true;
+                }
+            }
+
+            bufferedReader.close();
+        } catch (IOException e) {
+            e.printStackTrace();
         }
 
-
+        return false;
     }
+
+
+
 
 
     public void stampaContenutoFile(String nomeFile) {

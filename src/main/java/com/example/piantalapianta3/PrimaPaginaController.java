@@ -85,8 +85,8 @@ public class PrimaPaginaController {
             stage.setScene(scene);
 
             // Chiudi la finestra corrente (pagina iniziale)
-            Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            currentStage.close();
+//            Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+//            currentStage.close();
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();

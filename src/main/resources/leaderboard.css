@@ -1,0 +1,31 @@
+
+.table-view{
+    -fx-font-family: Algerian;
+    -fx-border-color: green; /* Colore del bordo */
+    -fx-border-width: 2px; /* Spessore del bordo */
+    -fx-background-color: lightgreen; /* Colore di sfondo */
+    -fx-font-size: 17px;
+}
+
+/* Stili per le colonne */
+/*.table-view .column-header {*/
+/*}*/
+
+.table-column{
+    -fx-border-color: green; /* Colore del bordo */
+    -fx-border-width: 2px; /* Spessore del bordo */
+    -fx-background-color: lightgreen; /* Colore di sfondo */
+}
+
+/* Stili per le righe */
+.table-row {
+    -fx-background-color: lightgreen; /* Colore di sfondo delle righe */
+    -fx-border-color: green; /* Colore del bordo */
+    -fx-border-width: 2px; /* Spessore del bordo */
+}
+
+/* Stili per i titoli delle colonne */
+.table-column .label {
+    -fx-text-fill: darkgreen; /* Colore del testo */
+    -fx-font-size: 18px;
+}
