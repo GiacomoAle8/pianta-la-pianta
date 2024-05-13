@@ -13,7 +13,7 @@ public class SceltaModalitaPartiteController {
     @FXML private AnchorPane rootPane;
     @FXML private Button partitaClassicaButton;
     @FXML private Button torneoButton;
-    @FXML private Button caricaPartita;
+    @FXML private Button caricaPartitaButton;
     @FXML private Button gestisciGiocatori;
 
     @FXML
@@ -26,7 +26,7 @@ public class SceltaModalitaPartiteController {
                 fxmlFileName = "GestioneGiocatori.fxml";
             } else if (event.getSource() == torneoButton) {
                 fxmlFileName = "SchermataTorneo.fxml";
-            } else if (event.getSource() == caricaPartita) {
+            } else if (event.getSource() == caricaPartitaButton) {
                 fxmlFileName = "CaricaPartita.fxml";
             } else if (event.getSource() == gestisciGiocatori) {
                 fxmlFileName = "GestisciGiocatori.fxml";

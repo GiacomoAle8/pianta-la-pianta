@@ -854,59 +854,109 @@ public class CampoGiocoController implements Initializable {
     }
 
 
-    // Metodo per ottenere il percorso dell'immagine associata all'ImageView
-    private static String getPercorsoImmagine(ImageView imageView) {
-        // Ottieni l'URL dell'immagine
-        String imageUrl = imageView.getImage().getUrl();
 
-        // Rimuovi il prefisso "file:" dall'URL se presente
-        if (imageUrl.startsWith("file:")) {
-            imageUrl = imageUrl.substring(5);
+        // Metodo per ottenere il nome dell'immagine da un ImageView
+        public static String getPercorsoImmagine(ImageView imageView) {
+            // Ottieni l'URL dell'immagine
+
+            if(imageView.getImage() == null) {
+                return "carta_assente";}
+            else{
+                String imageUrl = imageView.getImage().getUrl();
+                // Ottieni l'ultima parte dell'URL, che dovrebbe essere il nome del file
+                String[] parts = imageUrl.split("/");
+                return parts[parts.length - 1];
+            }
+
         }
 
-        // Ritorna l'URL dell'immagine
-        return imageUrl;
-    }
 
-
-    //metodo per ottenre nome carta dall'URL dell'immagine
-    private static String getNomeCarta(String URL){
-        switch (URL){
-            case Risorse.PERCORSO_IMMAGINE_ACQUA: return "ACQUA";
-            case Risorse.PERCORSO_IMMAGINE_ACQUA_INVISIBILE: return "ACQUA_INVISIBILE";
-
-            default:
-                return null;
+        //metodo per ottenre nome carta dall'URL dell'immagine
+        private static String getNomeCarta(String URL) {
+            switch (URL) {
+                case Risorse.PERCORSO_IMMAGINE_ACQUA:
+                    return "ACQUA";
+                case Risorse.PERCORSO_IMMAGINE_ACQUA_INVISIBILE:
+                    return "ACQUA_INVISIBILE";
+                case Risorse.PERCORSO_IMMAGINE_PALA:
+                    return "PALA";
+                case Risorse.PERCORSO_IMMAGINE_PALA_INVISIBILE:
+                    return "PALA_INVISIBILE";
+                case Risorse.PERCORSO_IMMAGINE_SEME:
+                    return "SEME";
+                case Risorse.PERCORSO_IMMAGINE_SEME_INVISIBILE:
+                    return "SEME_INVISIBILE";
+                case Risorse.PERCORSO_IMMAGINE_LUCE:
+                    return "LUCE";
+                case Risorse.PERCORSO_IMMAGINE_LUCE_INVISIBILE:
+                    return "LUCE_INVISIBILE";
+                case Risorse.PERCORSO_IMMAGINE_FERTILIZZANTE:
+                    return "FERTILIZZANTE";
+                case Risorse.PERCORSO_IMMAGINE_FERTILIZZANTE_INVISIBILE:
+                    return "FERTILIZZANTE_INVISIBILE";
+                case Risorse.PERCORSO_IMMAGINE_CESOIE:
+                    return "CESOIE";
+                case Risorse.PERCORSO_IMMAGINE_CESOIE_INVISIBILE:
+                    return "CESOIE_INVISIBILE";
+                case Risorse.PERCORSO_IMMAGINE_CASSA:
+                    return "CASSA";
+                case Risorse.PERCORSO_IMMAGINE_CASSA_INVISIBILE:
+                    return "CASSA_INVISIBILE";
+                case Risorse.PERCORSO_IMMAGINE_JOLLY:
+                    return "JOLLY";
+                case Risorse.PERCORSO_IMMAGINE_MEGABOOST:
+                    return "MEGABOOST";
+                case Risorse.PERCORSO_IMMAGINE_CAMBIACARTE:
+                    return "CAMBIACARTE";
+                case "carta_assente":
+                    return "CARTA_ASSENTE";
+                default:
+                    return null;
+            }
         }
-    }
 
 
+        public void salvaPartita() {
+            String g1 = giocatore1.getText();
+            String g2 = giocatore2.getText();
+            String g3 = giocatore3.getText();
+            try {
+                // Apre il file in modalità sovrascrittura
+                PrintWriter writer = new PrintWriter(new FileWriter(codice_partita + ".txt", false));
+                // Scrive i nuovi dati nel file
+                //GIOCATORE 1
+                writer.println(g1);
+                writer.println(determinaNomeCarta(g1_riga1_pos1) + "," + determinaNomeCarta(g1_riga1_pos2) + "," + determinaNomeCarta(g1_riga1_pos3));
+                writer.println(getNomeCarta(getPercorsoImmagine(g1_riga2_pos1)) + "," + getNomeCarta(getPercorsoImmagine(g1_riga2_pos2)) + "," + getNomeCarta(getPercorsoImmagine(g1_riga2_pos3)));
+                writer.println(getNomeCarta(getPercorsoImmagine(g1_riga3_pos1)) + "," + getNomeCarta(getPercorsoImmagine(g1_riga3_pos2)));
+                writer.println(getNomeCarta(getPercorsoImmagine(g1_riga4_pos1)) + "," + getNomeCarta(getPercorsoImmagine(g1_riga4_pos2)) + "," + getNomeCarta(getPercorsoImmagine(g1_riga4_pos3)));
+                writer.println(getNomeCarta(getPercorsoImmagine(g1_riga5_pos1)) + "," + getNomeCarta(getPercorsoImmagine(g1_riga5_pos2)));
 
+                //GIOCATORE 2
+                writer.println(g2);
+                writer.println(determinaNomeCarta(g2_riga1_pos1) + "," + determinaNomeCarta(g2_riga1_pos2) + "," + determinaNomeCarta(g2_riga1_pos3));
+                writer.println(getNomeCarta(getPercorsoImmagine(g2_riga2_pos1)) + "," + getNomeCarta(getPercorsoImmagine(g2_riga2_pos2)) + "," + getNomeCarta(getPercorsoImmagine(g2_riga2_pos3)));
+                writer.println(getNomeCarta(getPercorsoImmagine(g2_riga3_pos1)) + "," + getNomeCarta(getPercorsoImmagine(g2_riga3_pos2)));
+                writer.println(getNomeCarta(getPercorsoImmagine(g2_riga4_pos1)) + "," + getNomeCarta(getPercorsoImmagine(g2_riga4_pos2)) + "," + getNomeCarta(getPercorsoImmagine(g2_riga4_pos3)));
+                writer.println(getNomeCarta(getPercorsoImmagine(g2_riga5_pos1)) + "," + getNomeCarta(getPercorsoImmagine(g2_riga5_pos2)));
 
+                //GIOCATORE 3
+                writer.println(g3);
+                writer.println(determinaNomeCarta(g3_riga1_pos1) + "," + determinaNomeCarta(g3_riga1_pos2) + "," + determinaNomeCarta(g3_riga1_pos3));
+                writer.println(getNomeCarta(getPercorsoImmagine(g3_riga2_pos1)) + "," + getNomeCarta(getPercorsoImmagine(g3_riga2_pos2)) + "," + getNomeCarta(getPercorsoImmagine(g3_riga2_pos3)));
+                writer.println(getNomeCarta(getPercorsoImmagine(g3_riga3_pos1)) + "," + getNomeCarta(getPercorsoImmagine(g3_riga3_pos2)));
+                writer.println(getNomeCarta(getPercorsoImmagine(g3_riga4_pos1)) + "," + getNomeCarta(getPercorsoImmagine(g3_riga4_pos2)) + "," + getNomeCarta(getPercorsoImmagine(g3_riga4_pos3)));
+                writer.println(getNomeCarta(getPercorsoImmagine(g3_riga5_pos1)) + "," + getNomeCarta(getPercorsoImmagine(g3_riga5_pos2)));
 
+                writer.println(mazzo.getCarteMazzo() + ",");
 
-
-
-
-    public void salvaPartita() {
-        String g1 = giocatore1.getText();
-        String g2 = giocatore2.getText();
-        String g3 = giocatore3.getText();
-        try {
-            // Apre il file in modalità sovrascrittura
-            PrintWriter writer = new PrintWriter(new FileWriter(codice_partita + ".txt", false));
-            // Scrive i nuovi dati nel file
-            writer.println(g1);
-            writer.println(determinaNomeCarta(g1_riga1_pos1) + "," +  determinaNomeCarta(g1_riga1_pos2) + "," + determinaNomeCarta(g1_riga1_pos3));
-            writer.println(determinaNomeCarta(g1_riga2_pos1) + "," +  determinaNomeCarta(g1_riga2_pos2) + "," + determinaNomeCarta(g1_riga2_pos3));
-            writer.println(determinaNomeCarta(g1_riga3_pos1) + "," +  determinaNomeCarta(g1_riga3_pos2));
-            writer.println(determinaNomeCarta(g1_riga4_pos1) + "," +  determinaNomeCarta(g1_riga4_pos2) + "," + determinaNomeCarta(g1_riga4_pos3));
-            writer.println(determinaNomeCarta(g1_riga5_pos1) + "," +  determinaNomeCarta(g1_riga5_pos2));
-            // Chiude il writer
-            writer.close();
-        } catch (IOException e) {
-            e.printStackTrace();
+                for (Carta element : carteScartate) {
+                    writer.println(element.getId() + ",");
+                }
+                // Chiude il writer
+                writer.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
-    }
-
 }

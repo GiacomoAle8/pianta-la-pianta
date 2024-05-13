@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.effect.Blend?>
+<?import javafx.scene.effect.InnerShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.AccessoGiocatoriController">
+   <children>
+      <Text fill="#0dff00" layoutX="162.0" layoutY="57.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="REGOLE" textAlignment="CENTER" wrappingWidth="276.8000366210938">
+         <font>
+            <Font name="Algerian" size="48.0" />
+         </font>
+         <effect>
+            <Blend mode="COLOR_BURN" />
+         </effect>
+      </Text>
+      <ImageView fitHeight="76.0" fitWidth="75.0" layoutX="525.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../logo_pianta_finito.png" />
+         </image>
+         <effect>
+            <InnerShadow choke="0.1" height="30.0" radius="14.5" width="30.0">
+               <color>
+                  <Color red="0.3263157904148102" green="0.21295127272605896" blue="0.002417153911665082" />
+               </color>
+            </InnerShadow>
+         </effect>
+      </ImageView>
+      <Label layoutX="120.0" layoutY="299.0" text="Label" />
+      <ScrollPane layoutX="10.0" layoutY="95.0" prefHeight="290.0" prefWidth="580.0">
+        <content>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="474.0" prefWidth="564.0">
+               <children>
+                  <Text fill="#0dff00" layoutY="20.0" stroke="#208912" strokeType="OUTSIDE" text="regole generali" textAlignment="CENTER" wrappingWidth="192.0000404357911">
+                     <font>
+                        <Font name="Algerian" size="20.0" />
+                     </font>
+                     <effect>
+                        <Blend mode="COLOR_BURN" />
+                     </effect>
+                  </Text>
+                  <Text fill="#0dff00" layoutX="8.0" layoutY="39.0" stroke="#208912" strokeType="OUTSIDE" text="La partita è composta da tre giocatori che dovranno far crescere la propria pianta. Il campo da gioco è suddiviso in tre parti, una per ogni giocatore. Il campo di un singolo giocatore è formato da 4 livelli da completare, uno alla volta. Il primo giocatore che completerà tutti i livelli sarà il vincitore. Per completare i livelli bisognerà inserire le carte necessarie, che saranno diverse a seconda del livello in cui ci si trova. Le carte nel campo saranno inizialmente trasparenti, così da poter capire quali carte sono necessarie per i rispettivi livelli. All’inizio di ogni turno, un giocatore avrà 2 carte in mano per poi pescarne una terza. Solo dopo aver pescato, a seconda della sua mano e delle carte necessarie per completare il livello in cui si trova, potrà decidere se giocare una carta (se possibile) oppure se scartarne una, nel caso in cui nella sua mano non ci siano carte che può giocare. Dopodiché si passa automaticamente il turno al giocatore successivo" wrappingWidth="547.2000679016114">
+                     <font>
+                        <Font name="Algerian" size="16.0" />
+                     </font>
+                     <effect>
+                        <Blend mode="COLOR_BURN" />
+                     </effect>
+                  </Text>
+               </children>
+            </AnchorPane>
+        </content>
+      </ScrollPane>
+   </children>
+   <stylesheets>
+      <URL value="@../../../sfondo.css" />
+      <URL value="@../../../button.css" />
+   </stylesheets>
+</AnchorPane>
