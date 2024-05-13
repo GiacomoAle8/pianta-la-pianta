@@ -26,6 +26,7 @@ public class AccessoGiocatoriController {
     private Button iniziaPartita;
     public static List<Partecipante> listaGiocatoriPartita2 = new ArrayList<>();
 
+    private static String codice_della_partita;
 
     private String codicePartitaGenerato = "";
 
@@ -93,6 +94,7 @@ public class AccessoGiocatoriController {
         } else if (codice.isEmpty()) {
             mostraAlertErrore("Codice vuoto", "Inserisci un codice valido.");
         } else if (codice.charAt(0) == 'P') {
+            codice_della_partita = codice;
             try {
                 // Carica la vista del gioco da un file FXML
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("campoGioco.fxml"));
@@ -135,6 +137,12 @@ public class AccessoGiocatoriController {
         }
 
     }
+
+
+    public static String getCodice_della_partita(){
+        return codice_della_partita;
+    }
+
 
     public String trovaCodice(String codiceDaCercare) {
         String codiceTrovato = null;

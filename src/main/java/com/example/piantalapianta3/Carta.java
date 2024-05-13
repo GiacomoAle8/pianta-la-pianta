@@ -26,7 +26,7 @@ public class Carta {
     }
 
 
-    private String determinaPercorsoImmagine(String nomeCarta) {
+    private static String determinaPercorsoImmagine(String nomeCarta) {
         // Metodo che determina il percorso dell'immagine in base al nome della carta
         switch (nomeCarta) {
             case "ACQUA":

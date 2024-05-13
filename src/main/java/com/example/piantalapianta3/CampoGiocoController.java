@@ -27,6 +27,10 @@ import java.util.ResourceBundle;
 import javafx.fxml.Initializable;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 
 import java.util.Arrays;
 import java.nio.file.FileSystems;
@@ -74,7 +78,10 @@ public class CampoGiocoController implements Initializable {
     private Label giocatore2;
     @FXML
     private Label giocatore3;
+    @FXML
+    private Label codicePartita;
 
+    private String codice_partita = AccessoGiocatoriController.getCodice_della_partita();
     private Partecipante vincitore;
     private static List<Partecipante> listaGiocatoriCampoGioco = AccessoGiocatoriController.getlistaGiocatoriPartita2();
 
@@ -102,6 +109,7 @@ public class CampoGiocoController implements Initializable {
         giocatore1.setText(listaGiocatoriCampoGioco.get(0).getUsername());
         giocatore2.setText(listaGiocatoriCampoGioco.get(1).getUsername());
         giocatore3.setText(listaGiocatoriCampoGioco.get(2).getUsername());
+        codicePartita.setText(codice_partita);
 
     }
 
@@ -274,12 +282,16 @@ public class CampoGiocoController implements Initializable {
                     // Trova la posizione libera nel campo del giocatore corrente
                     ImageView posizioneLibera = trovaPosizioneLibera(nomeCartaDaGiocare, giocatoreCorrenteIndex, cartaDaGiocare);
                     if (posizioneLibera != null) {
+
                         // Imposta l'immagine della carta da giocare nella posizione libera
                         posizioneLibera.setImage(cartaDaGiocare.getImage());
+                        Carta cartaDaMemorizzare = carteAssociations.get(posizioneLibera);
                         // Rimuovi l'associazione della carta dalla mano del giocatore corrente
                         carteAssociations.remove(cartaDaGiocare);
+                        carteAssociations.put(posizioneLibera, cartaDaMemorizzare);
                         // Rimuovi l'associazione della carta invisibile sostituita dalla mappa
                         carteAssociationsInv.remove(posizioneLibera);// Memorizza l'associazione della carta giocata nel campo del giocatore corrente
+
                         //  carteGiocatoreCorrenteAssociations.put(cartaPosizioneLibera, carteAssociations.get(cartaDaGiocare));
                         //IMPORTANTE SE SERVE RIMETTI                   //  carteGiocatoreCorrenteAssociations.put(posizioneLibera, carteAssociations.get(cartaDaGiocare));
                         // Rimuovi l'immagine della carta giocata dalla mano del giocatore corrente
@@ -819,4 +831,82 @@ public class CampoGiocoController implements Initializable {
             return null;
         }
     }
+
+
+    @FXML
+    public void handleLeaderBoard(ActionEvent event) {
+        try {
+            // Carica il file FXML della nuova schermata
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("LeaderBoard.fxml"));
+            Parent root = loader.load();
+            // Configura la scena
+            Scene scene = new Scene(root);
+            Stage stage = new Stage();
+            stage.setScene(scene);
+
+            // Chiudi la finestra corrente (pagina iniziale)
+//            Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+//            currentStage.close();
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    // Metodo per ottenere il percorso dell'immagine associata all'ImageView
+    private static String getPercorsoImmagine(ImageView imageView) {
+        // Ottieni l'URL dell'immagine
+        String imageUrl = imageView.getImage().getUrl();
+
+        // Rimuovi il prefisso "file:" dall'URL se presente
+        if (imageUrl.startsWith("file:")) {
+            imageUrl = imageUrl.substring(5);
+        }
+
+        // Ritorna l'URL dell'immagine
+        return imageUrl;
+    }
+
+
+    //metodo per ottenre nome carta dall'URL dell'immagine
+    private static String getNomeCarta(String URL){
+        switch (URL){
+            case Risorse.PERCORSO_IMMAGINE_ACQUA: return "ACQUA";
+            case Risorse.PERCORSO_IMMAGINE_ACQUA_INVISIBILE: return "ACQUA_INVISIBILE";
+
+            default:
+                return null;
+        }
+    }
+
+
+
+
+
+
+
+
+
+    public void salvaPartita() {
+        String g1 = giocatore1.getText();
+        String g2 = giocatore2.getText();
+        String g3 = giocatore3.getText();
+        try {
+            // Apre il file in modalità sovrascrittura
+            PrintWriter writer = new PrintWriter(new FileWriter(codice_partita + ".txt", false));
+            // Scrive i nuovi dati nel file
+            writer.println(g1);
+            writer.println(determinaNomeCarta(g1_riga1_pos1) + "," +  determinaNomeCarta(g1_riga1_pos2) + "," + determinaNomeCarta(g1_riga1_pos3));
+            writer.println(determinaNomeCarta(g1_riga2_pos1) + "," +  determinaNomeCarta(g1_riga2_pos2) + "," + determinaNomeCarta(g1_riga2_pos3));
+            writer.println(determinaNomeCarta(g1_riga3_pos1) + "," +  determinaNomeCarta(g1_riga3_pos2));
+            writer.println(determinaNomeCarta(g1_riga4_pos1) + "," +  determinaNomeCarta(g1_riga4_pos2) + "," + determinaNomeCarta(g1_riga4_pos3));
+            writer.println(determinaNomeCarta(g1_riga5_pos1) + "," +  determinaNomeCarta(g1_riga5_pos2));
+            // Chiude il writer
+            writer.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 }

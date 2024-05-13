@@ -27,5 +27,5 @@
 /* Stili per i titoli delle colonne */
 .table-column .label {
     -fx-text-fill: darkgreen; /* Colore del testo */
-    -fx-font-size: 18px;
+    -fx-font-size: 17px;
 }

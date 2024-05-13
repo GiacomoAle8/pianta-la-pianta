@@ -21,7 +21,7 @@ public class Mazzo {
         aggiungiImprevisti();
 
         aggiungiCarte(14, "ACQUA");
-        aggiungiCarte(7, "LUCE");
+        aggiungiCarte(10, "LUCE");
         aggiungiCarte(5, "CESOIE");
         aggiungiCarte(7, "FERTILIZZANTE");
         aggiungiCarte(5, "SEME");
@@ -40,8 +40,8 @@ public class Mazzo {
     }
 
     private void aggiungiImprevisti() {
-        aggiungiCarteImprevisto(6, "JOLLY");
-        aggiungiCarteImprevisto(2,"MEGABOOST");
+        aggiungiCarteImprevisto(7, "JOLLY");
+        aggiungiCarteImprevisto(4,"MEGABOOST");
         aggiungiCarteImprevisto(10,"CAMBIACARTE");
 
     }
