@@ -465,7 +465,7 @@
             </AnchorPane>
             <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="4" GridPane.rowIndex="5">
                <children>
-                  <Button layoutX="21.0" layoutY="16.0" mnemonicParsing="false" prefWidth="132.0" stylesheets="@../../../button_rotondi.css" text="REGOLE">
+                  <Button layoutX="21.0" layoutY="16.0" mnemonicParsing="false" onAction="#handleRegole" prefWidth="132.0" stylesheets="@../../../button_rotondi.css" text="REGOLE">
                      <font>
                         <Font size="11.0" />
                      </font>

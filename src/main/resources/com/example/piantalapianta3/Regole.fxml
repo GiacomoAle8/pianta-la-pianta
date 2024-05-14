@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import java.net.URL?>
-<?import javafx.scene.control.Label?>
 <?import javafx.scene.effect.Blend?>
 <?import javafx.scene.effect.InnerShadow?>
 <?import javafx.scene.image.Image?>
@@ -13,9 +12,9 @@
 
 <AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="715.0" prefWidth="1217.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.AccessoGiocatoriController">
    <children>
-      <Text fill="#0dff00" layoutX="470.0" layoutY="57.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="REGOLE" textAlignment="CENTER" wrappingWidth="276.8000366210938">
+      <Text fill="#0dff00" layoutX="469.0" layoutY="64.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="REGOLE" textAlignment="CENTER" wrappingWidth="276.8000366210938">
          <font>
-            <Font name="Algerian" size="48.0" />
+            <Font name="Algerian" size="56.0" />
          </font>
          <effect>
             <Blend mode="COLOR_BURN" />
@@ -33,8 +32,154 @@
             </InnerShadow>
          </effect>
       </ImageView>
-      <Label layoutX="120.0" layoutY="299.0" text="Label" />
-      <AnchorPane layoutX="518.0" layoutY="288.0" prefHeight="200.0" prefWidth="200.0" stylesheets="@../../../sfondo_regole.css" />
+      <AnchorPane layoutX="58.0" layoutY="101.0" prefHeight="600.0" prefWidth="1100.0" stylesheets="@../../../sfondo_regole.css">
+         <children>
+            <ImageView fitHeight="600.0" fitWidth="1114.0" layoutX="17.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../sfondo_verde.jpg" />
+               </image>
+            </ImageView>
+            <Text layoutX="27.0" layoutY="38.0" strokeType="OUTSIDE" strokeWidth="0.0" text="La partita è composta da tre giocatori che dovranno far crescere la propria pianta. Il campo da gioco è suddiviso in tre parti, una per ogni giocatore. Il campo di un singolo giocatore è formato da 4 livelli da completare, uno alla volta. Il primo giocatore che completerà tutti i livelli sarà il vincitore. Per completare i livelli bisognerà inserire le carte necessarie, che saranno diverse a seconda del livello in cui ci si trova. Le carte nel campo saranno inizialmente trasparenti, così da poter capire quali carte sono necessarie per i rispettivi livelli. All’inizio di ogni turno, un giocatore avrà 2 carte in mano per poi pescarne una terza. Solo dopo aver pescato, a seconda della sua mano e delle carte necessarie per completare il livello in cui si trova, potrà decidere se giocare una carta (se possibile) oppure se scartarne una, nel caso in cui nella sua mano non ci siano carte che può giocare. Dopodiché si passa automaticamente il turno al giocatore successivo." wrappingWidth="1045.866641998291">
+               <font>
+                  <Font name="Algerian" size="15.0" />
+               </font>
+            </Text>
+            <Text layoutX="27.0" layoutY="233.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Il mazzo è composto da un totale di NUMERO carte, che sono:" wrappingWidth="1045.866641998291">
+               <font>
+                  <Font name="Algerian" size="15.0" />
+               </font>
+            </Text>
+            <Text fill="#0dff00" layoutX="22.0" layoutY="20.0" stroke="#12480a" strokeType="OUTSIDE" text="REGOLE GENERALI" wrappingWidth="806.6665649414062">
+               <font>
+                  <Font name="Algerian" size="20.0" />
+               </font>
+            </Text>
+            <Text fill="#0dff00" layoutX="17.0" layoutY="215.0" stroke="#12480a" strokeType="OUTSIDE" text="mazzo di carte" wrappingWidth="806.6665649414062" x="5.0">
+               <font>
+                  <Font name="Algerian" size="20.0" />
+               </font>
+            </Text>
+            <Text fill="WHITE" layoutX="56.0" layoutY="266.0" stroke="BLUE" strokeType="OUTSIDE" text="0 carte acqua" textAlignment="CENTER" wrappingWidth="119.99997253417962">
+               <font>
+                  <Font name="Algerian" size="16.0" />
+               </font>
+            </Text>
+            <ImageView fitHeight="84.0" fitWidth="70.0" layoutX="83.0" layoutY="291.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../acqua_carta_finita.png" />
+               </image>
+            </ImageView>
+            <Text fill="WHITE" layoutX="617.0" layoutY="266.0" stroke="PURPLE" strokeType="OUTSIDE" text="0 carte fertilizzante" textAlignment="CENTER" wrappingWidth="119.99997253417962">
+               <font>
+                  <Font name="Algerian" size="16.0" />
+               </font>
+            </Text>
+            <Text fill="WHITE" layoutX="757.0" layoutY="266.0" stroke="RED" strokeType="OUTSIDE" text="0 carte cesoie" textAlignment="CENTER" wrappingWidth="119.99997253417962">
+               <font>
+                  <Font name="Algerian" size="16.0" />
+               </font>
+            </Text>
+            <Text fill="WHITE" layoutX="909.0" layoutY="263.0" stroke="#964b00" strokeType="OUTSIDE" text="0 carte cassa" textAlignment="CENTER" wrappingWidth="96.80002136230468">
+               <font>
+                  <Font name="Algerian" size="16.0" />
+               </font>
+            </Text>
+            <ImageView fitHeight="84.0" fitWidth="70.0" layoutX="224.0" layoutY="291.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../seme_carta_finita.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="84.0" fitWidth="70.0" layoutX="643.0" layoutY="291.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../fertilizzante_carta_finita.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="84.0" fitWidth="70.0" layoutX="504.0" layoutY="291.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../luce2_carta_finita.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="84.0" fitWidth="70.0" layoutX="364.0" layoutY="291.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../pala_carta_finita.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="84.0" fitWidth="70.0" layoutX="783.0" layoutY="291.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../cesoie_carta_finita.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="84.0" fitWidth="70.0" layoutX="924.0" layoutY="291.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../cassa_carta_finita.png" />
+               </image>
+            </ImageView>
+            <Text layoutX="27.0" layoutY="407.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Il mazzo comprende anche 3 tipi di carte imprevisto, che sono:" wrappingWidth="1045.866641998291">
+               <font>
+                  <Font name="Algerian" size="15.0" />
+               </font>
+            </Text>
+            <Text fill="WHITE" layoutX="99.0" layoutY="429.0" stroke="#fd760d" strokeType="OUTSIDE" text="0 carte jolly" textAlignment="CENTER" wrappingWidth="172.80002136230462">
+               <font>
+                  <Font name="Algerian" size="16.0" />
+               </font>
+            </Text>
+            <ImageView fitHeight="84.0" fitWidth="70.0" layoutX="152.0" layoutY="436.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../jolly_imprevisto_finito.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="84.0" fitWidth="70.0" layoutX="504.0" layoutY="436.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../megaboost_imprevisto_finito.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="84.0" fitWidth="70.0" layoutX="855.0" layoutY="436.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../cambiacarte_imprevisto_finito.png" />
+               </image>
+            </ImageView>
+            <Text layoutX="41.0" layoutY="542.0" strokeType="OUTSIDE" strokeWidth="0.0" text="se giocato, il jolly si andrà a inserire nella prima posizione vuota del livello in cui si trova il giocatore" textAlignment="CENTER" wrappingWidth="287.1999237060546">
+               <font>
+                  <Font name="Algerian" size="14.0" />
+               </font>
+            </Text>
+            <Text fill="WHITE" layoutX="785.0" layoutY="430.0" stroke="#fd760d" strokeType="OUTSIDE" text="0 carte cambia carte" textAlignment="CENTER" wrappingWidth="204.80002136230462">
+               <font>
+                  <Font name="Algerian" size="16.0" />
+               </font>
+            </Text>
+            <Text fill="WHITE" layoutX="451.0" layoutY="430.0" stroke="#fd760d" strokeType="OUTSIDE" text="0 carte megaboost" textAlignment="CENTER" wrappingWidth="172.80002136230462">
+               <font>
+                  <Font name="Algerian" size="16.0" />
+               </font>
+            </Text>
+            <Text layoutX="393.0" layoutY="542.0" strokeType="OUTSIDE" strokeWidth="0.0" text=" se giocato, il giocatore completa immediatamente il livello in cui si trova." textAlignment="CENTER" wrappingWidth="287.1999237060546">
+               <font>
+                  <Font name="Algerian" size="14.0" />
+               </font>
+            </Text>
+            <Text layoutX="716.0" layoutY="542.0" strokeType="OUTSIDE" strokeWidth="0.0" text=" se giocato, scarta tutte le carte nella mano del giocatore, e ne pesca due dal mazzo, passando il turno al giocatore successivo." textAlignment="CENTER" wrappingWidth="343.9999725341796">
+               <font>
+                  <Font name="Algerian" size="14.0" />
+               </font>
+            </Text>
+            <Text fill="WHITE" layoutX="209.0" layoutY="265.0" stroke="GREEN" strokeType="OUTSIDE" text="0 carte seme" textAlignment="CENTER" wrappingWidth="96.80002136230462">
+               <font>
+                  <Font name="Algerian" size="16.0" />
+               </font>
+            </Text>
+            <Text fill="WHITE" layoutX="349.0" layoutY="264.0" stroke="#636363" strokeType="OUTSIDE" text="0 carte pala" textAlignment="CENTER" wrappingWidth="96.80002136230462">
+               <font>
+                  <Font name="Algerian" size="16.0" />
+               </font>
+            </Text>
+            <Text fill="WHITE" layoutX="488.0" layoutY="265.0" stroke="BLACK" strokeType="OUTSIDE" text="0 carte luce" textAlignment="CENTER" wrappingWidth="96.80002136230462">
+               <font>
+                  <Font name="Algerian" size="16.0" />
+               </font>
+            </Text>
+         </children></AnchorPane>
    </children>
    <stylesheets>
       <URL value="@../../../sfondo.css" />

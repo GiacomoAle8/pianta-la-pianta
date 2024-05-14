@@ -83,7 +83,7 @@
                 stage.setScene(scene);
 
                 // Chiudi la finestra corrente (AccessoGiocatori)
-                Stage currentStage = (Stage) handleCaricaPartita.getScene().getWindow();
+                Stage currentStage = (Stage) codiceField.getScene().getWindow();
                 currentStage.close();
 
                 // Mostra la nuova finestra del gioco

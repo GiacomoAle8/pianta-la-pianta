@@ -27,7 +27,7 @@
 
 
 
-      <Button alignment="CENTER" contentDisplay="CENTER" layoutX="325.0" layoutY="269.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="200.0" text="regole" textAlignment="CENTER" textFill="#0c8e19">
+      <Button alignment="CENTER" contentDisplay="CENTER" layoutX="325.0" layoutY="269.0" mnemonicParsing="false" onAction="#handleRegole" prefHeight="50.0" prefWidth="200.0" text="regole" textAlignment="CENTER" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="14.0" />
          </font>
