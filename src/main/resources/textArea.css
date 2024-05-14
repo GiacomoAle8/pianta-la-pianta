@@ -1,9 +1,0 @@
-.text-area {
-    -fx-control-inner-background: #f0fff0; /* Sfondo verde molto chiaro */
-    -fx-text-fill: #0dff00; /* Colore del testo verde chiaro */
-    -fx-text-stroke: #208912; /* Colore dello stroke del testo */
-    -fx-text-stroke-width: 1px; /* Larghezza dello stroke */
-    -fx-font-family: "Algerian";
-    -fx-font-size: 16px;
-    -fx-background-color: transparent; /* Trasparenza dello sfondo */
-}

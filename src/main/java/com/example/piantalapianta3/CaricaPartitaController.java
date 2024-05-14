@@ -71,7 +71,31 @@
             } catch (IOException e) {
                 e.printStackTrace();
             }
+
+            try {
+                // Carica la vista del gioco da un file FXML
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("campoGioco.fxml"));
+                Parent root = loader.load();
+
+                // Configura la scena
+                Scene scene = new Scene(root);
+                Stage stage = new Stage();
+                stage.setScene(scene);
+
+                // Chiudi la finestra corrente (AccessoGiocatori)
+                Stage currentStage = (Stage) handleCaricaPartita.getScene().getWindow();
+                currentStage.close();
+
+                // Mostra la nuova finestra del gioco
+                stage.show();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
+        public static String getCodice_della_partita(){
+            return codicePartita;
+        }
+
     }
         /*public void controllaCodice() {
             String codice = codiceField.getText();

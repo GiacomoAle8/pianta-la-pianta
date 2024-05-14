@@ -1,0 +1,4 @@
+.anchor-pane {
+    -fx-background-image: url('sfondo_verde.jpg');
+    -fx-background-size: cover;
+}
