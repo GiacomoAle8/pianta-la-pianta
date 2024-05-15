@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<stato_gioco>
+    <carta posizione_x="null" posizione_y="null" url="file:/C:/UNIVERSITA/PiantaLaPianta3/target/classes/fertilizzante_carta_finita.png"/>
+    <carta posizione_x="null" posizione_y="null" url="file:/C:/UNIVERSITA/PiantaLaPianta3/target/classes/cambiacarte_imprevisto_finito.png"/>
+    <carta posizione_x="null" posizione_y="null" url="file:/C:/UNIVERSITA/PiantaLaPianta3/target/classes/cambiacarte_imprevisto_finito.png"/>
+    <carta posizione_x="null" posizione_y="null" url="file:/C:/UNIVERSITA/PiantaLaPianta3/target/classes/cassa_carta_finita.png"/>
+    <carta posizione_x="null" posizione_y="null" url="file:/C:/UNIVERSITA/PiantaLaPianta3/target/classes/luce2_carta_finita.png"/>
+    <carta posizione_x="null" posizione_y="null" url="file:/C:/UNIVERSITA/PiantaLaPianta3/target/classes/cassa_carta_finita.png"/>
+</stato_gioco>
