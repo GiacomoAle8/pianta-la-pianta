@@ -1048,6 +1048,33 @@ public class CampoGiocoController implements Initializable {
 //        }
 
 
+    public void caricaCarteScartate(String fileName) {
+        carteScartate.clear();
+        try {
+            BufferedReader lettura = new BufferedReader(new FileReader(fileName));
+            String delims = ",";
+            String riga = null;
+            int lineNumber = 0;
+            while ((riga = lettura.readLine()) != null && lineNumber < 44) {
+                lineNumber++;
+                if (lineNumber == 44) {
+                    String[] elements = riga.split(",");
+                    System.out.print("CARTE SCARTATE CARICATE: ");
+                    for (String element : elements) {
+                        carteScartate.push(new Carta(element.trim()));
+                        System.out.print(element + " -- ");
+                    }
+                    System.out.println();
+                    mazzo.setCarteScartate(carteScartate);
+                }
+            }
+            lettura.close();
+        } catch (IOException E) {
+            E.printStackTrace();
+        }
+    }
+
+
     public void salvaPartita() {
 
         String g1 = giocatore1.getText();
@@ -1126,6 +1153,8 @@ public class CampoGiocoController implements Initializable {
             for(String element : mazzo.getCarteMazzo()) {
                 writer.print(element + ",");
             }
+
+            writer.println();
 
             for (Carta element : carteScartate) {
                 writer.print(element.getId() + ",");
