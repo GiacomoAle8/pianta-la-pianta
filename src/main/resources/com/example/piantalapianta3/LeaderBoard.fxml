@@ -2,18 +2,49 @@
 
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.effect.Blend?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.LeaderBoard">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" stylesheets="@../../../sfondo_pag_iniziale.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.LeaderBoard">
    <children>
-      <TableView fx:id="TableView" layoutX="50.0" layoutY="75.0" prefHeight="250.0" prefWidth="500.0">
+      <Text fill="#0dff00" layoutX="81.0" layoutY="101.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="leaderboard" textAlignment="CENTER" wrappingWidth="439.2000610351563">
+         <font>
+            <Font name="Algerian" size="58.0" />
+         </font>
+         <effect>
+            <Blend mode="COLOR_BURN" />
+         </effect>
+      </Text>
+      <TableView fx:id="TableView" editable="true" fixedCellSize="0.0" layoutX="49.5" layoutY="149.5" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="250.0" prefWidth="552.0" stylesheets="@../../../leaderboard.css">
         <columns>
-          <TableColumn fx:id="columnUsername" prefWidth="100.0" text="Username " />
-          <TableColumn fx:id="columnP_Giocate" prefWidth="100.0" text="P.giocate" />
-            <TableColumn fx:id="columnP_Vinte" prefWidth="100.0" text="P.vinte" />
-            <TableColumn fx:id="columnT_Giocati" prefWidth="100.0" text="T.giocati" />
-            <TableColumn fx:id="columnT_Vinti" prefWidth="100.0" text="T.vinti" />
+          <TableColumn fx:id="columnUsername" prefWidth="111.0" text="Username " />
+          <TableColumn fx:id="columnP_Giocate" prefWidth="110.0" text="partite g." />
+            <TableColumn fx:id="columnP_Vinte" prefWidth="110.0" sortType="DESCENDING" text="partite v." />
+            <TableColumn fx:id="columnT_Giocati" prefWidth="110.0" text="tornei g." />
+            <TableColumn fx:id="columnT_Vinti" prefWidth="110.0" text="Tornei v." />
         </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
       </TableView>
+      <ImageView fitHeight="25.0" fitWidth="35.0" layoutX="20.0" layoutY="188.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../medaglia_primo_posto.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="25.0" fitWidth="35.0" layoutX="20.0" layoutY="220.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../medaglia_secondo_posto.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="25.0" fitWidth="35.0" layoutX="20.0" layoutY="252.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../medaglia_terzo_posto.png" />
+         </image>
+      </ImageView>
    </children>
 </AnchorPane>

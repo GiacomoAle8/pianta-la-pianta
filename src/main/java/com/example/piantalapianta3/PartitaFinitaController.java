@@ -41,14 +41,45 @@ public class PartitaFinitaController implements Initializable {
             Stage stage = new Stage();
             stage.setScene(scene);
 
-            // Chiudi la finestra corrente (pagina iniziale)
-            Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            currentStage.close();
+//            // Chiudi la finestra corrente (pagina iniziale)
+//            Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+//            currentStage.close();
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
+
+    @FXML
+    private void HandleTornaHome(ActionEvent event) {
+
+
+        // Ottieni il riferimento al pulsante premuto
+        Node sourceNode = (Node) event.getSource();
+
+        // Ottieni il riferimento alla finestra principale (Stage)
+        Stage stage = (Stage) sourceNode.getScene().getWindow();
+
+        // Carica il file FXML della nuova scena (PrimaPagina.fxml)
+        Parent root = null;
+        String fxmlFileName = "PrimaPagina.fxml";
+
+        try {
+            // Utilizza il percorso relativo al file FXML rispetto al file del controller
+            root = FXMLLoader.load(getClass().getResource(fxmlFileName));
+            // Crea una nuova scena con il layout caricato
+            Scene scene = new Scene(root);
+            // Imposta la nuova scena sulla finestra principale (Stage)
+            stage.setScene(scene);
+            // Mostra la finestra
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            // Gestisci eventuali eccezioni durante il caricamento del nuovo file FXML
+        }
+    }
+
+
 
 
 }

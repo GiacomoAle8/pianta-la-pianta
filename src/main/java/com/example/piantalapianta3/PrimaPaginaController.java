@@ -85,8 +85,8 @@ public class PrimaPaginaController {
             stage.setScene(scene);
 
             // Chiudi la finestra corrente (pagina iniziale)
-            Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            currentStage.close();
+//            Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+//            currentStage.close();
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();
@@ -94,6 +94,26 @@ public class PrimaPaginaController {
     }
 
 
+
+    @FXML
+    public void handleRegole(ActionEvent event) {
+        try {
+            // Carica il file FXML della nuova schermata
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("Regole.fxml"));
+            Parent root = loader.load();
+            // Configura la scena
+            Scene scene = new Scene(root);
+            Stage stage = new Stage();
+            stage.setScene(scene);
+
+            // Chiudi la finestra corrente
+//            Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+//            currentStage.close();
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
 
 }

@@ -58,14 +58,13 @@ public class BOT extends Partecipante {
         buttonPesca.fire();
     }
     public void giocaCarta(Button buttonGiocare){
+
         buttonGiocare.fire();
     }
     public void scartaCarta(Button buttonScartare){
         buttonScartare.fire();
     }
-    public void giocaBot(ImageView pos1,ImageView pos2, ImageView pos3){
-
-    }
+    //public void giocaBot(ImageView pos1,ImageView pos2, ImageView pos3){}
 
 
 }

@@ -23,10 +23,10 @@ public class Mazzo {
         aggiungiCarte(14, "ACQUA");
         aggiungiCarte(10, "LUCE");
         aggiungiCarte(5, "CESOIE");
-        aggiungiCarte(6, "FERTILIZZANTE");
-        aggiungiCarte(6, "SEME");
-        aggiungiCarte(6, "CASSA");
-        aggiungiCarte(6, "PALA");
+        aggiungiCarte(7, "FERTILIZZANTE");
+        aggiungiCarte(5, "SEME");
+        aggiungiCarte(5, "CASSA");
+        aggiungiCarte(5, "PALA");
         mescolaMazzo();
     }
 
@@ -41,7 +41,8 @@ public class Mazzo {
 
     private void aggiungiImprevisti() {
         aggiungiCarteImprevisto(7, "JOLLY");
-        aggiungiCarteImprevisto(10,"MEGABOOST");
+        aggiungiCarteImprevisto(4,"MEGABOOST");
+        aggiungiCarteImprevisto(10,"CAMBIACARTE");
 
     }
 
@@ -76,9 +77,9 @@ public class Mazzo {
         return mazzo.pop();
     }
     // Metodo per ottenere la pila delle carte scartate
-    public Stack<Carta> getCarteScartate() {
-        return carteScartate;
-    }
+  //  public Stack<Carta> getCarteScartate() {
+  //      return carteScartate;
+  //  }
 
     public void setCarteScartate(Stack<Carta> nuoveCarteScartate){
         this.carteScartate = nuoveCarteScartate;

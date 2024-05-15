@@ -26,7 +26,7 @@ public class Carta {
     }
 
 
-    private String determinaPercorsoImmagine(String nomeCarta) {
+    private static String determinaPercorsoImmagine(String nomeCarta) {
         // Metodo che determina il percorso dell'immagine in base al nome della carta
         switch (nomeCarta) {
             case "ACQUA":
@@ -47,6 +47,10 @@ public class Carta {
                 return Risorse.PERCORSO_IMMAGINE_JOLLY;
             case"MEGABOOST":
                 return Risorse.PERCORSO_IMMAGINE_MEGABOOST;
+            case"CAMBIACARTE":
+                return Risorse.PERCORSO_IMMAGINE_CAMBIACARTE;
+            case "RETROCARTE":
+                return Risorse.PERCORSO_IMMAGINE_RETRO;
             default:
                 return null;
         }

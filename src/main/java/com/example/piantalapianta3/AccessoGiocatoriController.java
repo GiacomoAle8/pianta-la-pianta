@@ -1,5 +1,4 @@
 package com.example.piantalapianta3;
-
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -7,10 +6,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,30 +18,22 @@ import java.util.Optional;
 
 public class AccessoGiocatoriController {
     private static final String FILE_GIOCATORI = "giocatori.txt"; //Leaderboard
-
     @FXML
     private TextField codiceField;
-
-   @FXML private Button tornaIndietro;
-
+    @FXML
+    private Button tornaIndietro;
     @FXML
     private Button iniziaPartita;
-
     public static List<Partecipante> listaGiocatoriPartita2 = new ArrayList<>();
 
+    private static String codice_della_partita;
 
     private String codicePartitaGenerato = "";
-
-
-//   public AccessoGiocatoriController(){
-//        listaGiocatoriPartita2 = new ArrayList<>();
-//    }
 
     // Metodo per ottenere la lista condivisa
     public static List<Partecipante> getlistaGiocatoriPartita2() {
         return listaGiocatoriPartita2;
     }
-
 
     @FXML
     public void iniziaPartita(ActionEvent event) {
@@ -67,8 +56,6 @@ public class AccessoGiocatoriController {
             System.out.println(giocatore.getUsername());
         }
     }
-
-
 
     @FXML
     public void tornaIndietro(ActionEvent event) {
@@ -107,6 +94,7 @@ public class AccessoGiocatoriController {
         } else if (codice.isEmpty()) {
             mostraAlertErrore("Codice vuoto", "Inserisci un codice valido.");
         } else if (codice.charAt(0) == 'P') {
+            codice_della_partita = codice;
             try {
                 // Carica la vista del gioco da un file FXML
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("campoGioco.fxml"));
@@ -150,6 +138,12 @@ public class AccessoGiocatoriController {
 
     }
 
+
+    public static String getCodice_della_partita(){
+        return codice_della_partita;
+    }
+
+
     public String trovaCodice(String codiceDaCercare) {
         String codiceTrovato = null;
 
@@ -166,9 +160,10 @@ public class AccessoGiocatoriController {
             System.err.println("Errore durante la lettura del file LISTA DELLE PARTITE.txt: " + e.getMessage());
         }
         System.out.println( " capirew"  + codiceTrovato);
-
+        System.out.println("CAPIRE" + codiceTrovato);
         return codiceTrovato;
     }
+
     public void popolaListaGiocatori() {
         String codice = codiceField.getText();
         try (BufferedReader reader = new BufferedReader(new FileReader(codice + ".txt"))) {
@@ -193,9 +188,6 @@ public class AccessoGiocatoriController {
             System.err.println("CODICE NON ESISTENTE: " + e.getMessage());
         }
     }
-
-
-
 
     private void mostraAlertErrore(String titolo, String messaggio) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
