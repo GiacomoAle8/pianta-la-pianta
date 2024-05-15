@@ -8,6 +8,7 @@ import java.util.Random;
 
 public class Torneo {
 
+
     private final String codiceTorneo;
     public final List<Partecipante> giocatori;
     private final List<Partita> partite;

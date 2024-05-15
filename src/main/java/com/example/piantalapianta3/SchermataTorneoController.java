@@ -24,7 +24,6 @@ import javafx.scene.control.TextField;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-import java.io.IOException;
 import java.net.URL;
 import java.util.List;
 import java.util.Random;
@@ -279,6 +278,56 @@ public class SchermataTorneoController {
         Scene scene = new Scene(root);
         stage.setScene(scene);
         stage.show();
+    }
+
+    public static boolean cercaCodice(String codiceDaCercare) {
+        //se trova il codice restituisce true, altrimenti restituisce false
+        try {
+            FileReader fileReader = new FileReader("LISTA DELLE PARTITE.txt");
+            BufferedReader bufferedReader = new BufferedReader(fileReader);
+            String riga;
+
+            while ((riga = bufferedReader.readLine()) != null) {
+                if (riga.contains(codiceDaCercare)) {
+                    bufferedReader.close();
+                    return true;
+                }
+            }
+
+            bufferedReader.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        return false;
+    }
+
+
+    public void stampaContenutoFile(String nomeFile) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(nomeFile))) {
+            String linea;
+            while ((linea = reader.readLine()) != null) {
+                System.out.println(linea);
+            }
+        } catch (IOException e) {
+            System.err.println("Errore durante la lettura del file: " + e.getMessage());
+        }
+    }
+
+
+
+
+
+    private void aggiungiTorneoAlFileListaPartita(String codicePartita) {
+        String nomeFileListaPartite = "LISTA DELLE PARTITE.txt";
+
+        try (BufferedWriter writerListaPartite = new BufferedWriter(new FileWriter(nomeFileListaPartite, true))) {
+            writerListaPartite.write(codicePartita);
+            writerListaPartite.newLine(); // Vai a capo dopo il codice della partita
+            System.out.println("Codice della partita aggiunto al file: " + nomeFileListaPartite);
+        } catch (IOException e) {
+            System.err.println("Errore durante l'aggiunta del codice della partita al file: " + e.getMessage());
+        }
     }
 
     //metodo per tornare indietro

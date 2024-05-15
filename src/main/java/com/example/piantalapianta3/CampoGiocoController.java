@@ -80,6 +80,7 @@ public class CampoGiocoController implements Initializable {
     private Label giocatore3;
     @FXML
     private Label codicePartita;
+    private static boolean finish=false;
 
     private String codice_partita = AccessoGiocatoriController.getCodice_della_partita();
     private Partecipante vincitore;
@@ -91,6 +92,7 @@ public class CampoGiocoController implements Initializable {
     private boolean puoiToccare = true;
 
     public static String getGiocatoreVincente() {
+         finish=true;
         return listaGiocatoriCampoGioco.get(giocatoreCorrenteIndex).getUsername();
     }
 
@@ -543,23 +545,27 @@ public class CampoGiocoController implements Initializable {
 
     //Passa il turno
     private void passaAlProssimoGiocatore() {
-        buttonPesca.setVisible(true);
-        buttonGiocare.setVisible(false);
-        buttonScartare.setVisible(false);
-        resetOtherCards(cartaIngrandita);
-        // Incrementa l'indice del giocatore corrente e verifica se è necessario tornare al primo giocatore
-        giocatoreCorrenteIndex = (giocatoreCorrenteIndex + 1) % 3;// listaGiocatoriPartita.size();
-        gestisciVisibilitaCarte(giocatoreCorrenteIndex);
-        //System.out.println(listaGiocatoriCampoGioco.get(giocatoreCorrenteIndex).getUsername());
-        haPescato = false; // Resetta il flag dopo che il giocatore ha giocato o scartato una carta
-        if (listaGiocatoriCampoGioco.get(giocatoreCorrenteIndex) instanceof BOT) {
-            puoiToccare = false;
-            BOT bot = (BOT) listaGiocatoriCampoGioco.get(giocatoreCorrenteIndex);
-            GiocaBot(bot);
-        } else {
-            puoiToccare = true;
+        if(!finish) {
+            buttonPesca.setVisible(true);
+            buttonGiocare.setVisible(false);
+            buttonScartare.setVisible(false);
+            resetOtherCards(cartaIngrandita);
+            // Incrementa l'indice del giocatore corrente e verifica se è necessario tornare al primo giocatore
+            giocatoreCorrenteIndex = (giocatoreCorrenteIndex + 1) % 3;// listaGiocatoriPartita.size();
+            gestisciVisibilitaCarte(giocatoreCorrenteIndex);
+            //System.out.println(listaGiocatoriCampoGioco.get(giocatoreCorrenteIndex).getUsername());
+            haPescato = false; // Resetta il flag dopo che il giocatore ha giocato o scartato una carta
+            if (listaGiocatoriCampoGioco.get(giocatoreCorrenteIndex) instanceof BOT) {
+                puoiToccare = false;
+                BOT bot = (BOT) listaGiocatoriCampoGioco.get(giocatoreCorrenteIndex);
+                GiocaBot(bot);
+            } else {
+                puoiToccare = true;
+            }
+            System.out.println("Passaggio al giocatore successivo");
+        }else {
+            System.out.println("PARTITA FINITA");
         }
-        System.out.println("Passaggio al giocatore successivo");
     }
 
     public void GiocaBot(BOT bot) {
@@ -882,8 +888,8 @@ public class CampoGiocoController implements Initializable {
         } else {
             String imageUrl = imageView.getImage().getUrl();
             // Ottieni l'ultima parte dell'URL, che dovrebbe essere il nome del file
-            String[] parts = imageUrl.split("/");
-            return parts[parts.length - 1];
+            String[] url = imageUrl.split("/");
+            return url[url.length - 1];
         }
 
     }
@@ -1077,13 +1083,16 @@ public class CampoGiocoController implements Initializable {
 
     public void salvaPartita() {
 
-        String g1 = giocatore1.getText();
-        String g2 = giocatore2.getText();
-        String g3 = giocatore3.getText();
-        try {
-            // Apre il file in modalità sovrascrittura
-            PrintWriter writer = new PrintWriter(new FileWriter(codice_partita + ".txt", false));
-            // Scrive i nuovi dati nel file
+        if (giocatoreCorrenteIndex == 0 && !haPescato) {
+            String g1 = giocatore1.getText();
+            String g2 = giocatore2.getText();
+            String g3 = giocatore3.getText();
+
+            System.out.println(codicePartita.getText());
+            try {
+                // Apre il file in modalità sovrascrittura
+                PrintWriter writer = new PrintWriter(new FileWriter(codicePartita.getText() + ".txt", false));
+                // Scrive i nuovi dati nel file
 
             //LISTA GIOCATORI
             writer.println(g1);
