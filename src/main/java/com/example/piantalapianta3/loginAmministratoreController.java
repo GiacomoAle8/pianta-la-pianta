@@ -28,13 +28,6 @@ public class loginAmministratoreController {
     @FXML
     private Button enterButton;
 
-    /*@FXML
-    private Label errorLabel;*/
-
-    @FXML
-    private Text errorText;
-
-    // Aggiungi qui i metodi e la logica necessari
     @FXML
     private void handleEnterButtonClick() {
         String username = usernameField.getText();

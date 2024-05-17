@@ -78,13 +78,13 @@ public class GestioneGiocatoriController {
     }
 
     public String generareCodiceCasuale() {
-        int lunghezzaCodice = 6;
+        int lunghezzaCodice = 5;
         String caratteriPossibili = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
         Random random = new Random();
         StringBuilder codiceCasuale = new StringBuilder();
 
         // Aggiungi la lettera "P" come primo carattere del codice casuale
-        codiceCasuale.append('P');
+        codiceCasuale.append("PC");
 
         for (int i = 0; i < lunghezzaCodice; i++) {
             int index = random.nextInt(caratteriPossibili.length());
@@ -147,8 +147,8 @@ public class GestioneGiocatoriController {
         else if (usernameGiocatore.isEmpty()) {
             mostraMessaggioErrore("Inserire un username");
         }
-        else if (usernameGiocatore.length() > 9){
-            mostraMessaggioErrore("La lunghezza massima dell'username è 9 caratteri");
+        else if (usernameGiocatore.length() > 8){
+            mostraMessaggioErrore("La lunghezza massima dell'username è 8 caratteri");
             usernameField.clear();
         }
 

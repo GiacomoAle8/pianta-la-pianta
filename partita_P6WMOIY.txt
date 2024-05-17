@@ -1,4 +1,0 @@
-Username             Tornei Giocati       Tornei Vinti        
-dcdcdcdccd           0                    0                   
-Bot1                 0                    0                   
-Bot2                 0                    0                   

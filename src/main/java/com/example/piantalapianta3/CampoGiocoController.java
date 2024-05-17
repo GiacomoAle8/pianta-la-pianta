@@ -27,14 +27,7 @@ import java.util.ResourceBundle;
 import javafx.fxml.Initializable;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.PrintWriter;
 
-import java.util.Arrays;
-import java.nio.file.FileSystems;
-import java.nio.file.Path;
 public class CampoGiocoController implements Initializable {
     @FXML
     private ImageView mazzoCarte;
@@ -72,6 +65,7 @@ public class CampoGiocoController implements Initializable {
     //private Map<ImageView, Carta> carteGiocatoreCorrenteAssociations = new HashMap<>();
     private Map<ImageView, CartaInvisibile> carteAssociationsInv = new HashMap<>();
 
+ //  private static String codiceTorneo;
     @FXML
     private Label giocatore1;
     @FXML
@@ -783,15 +777,38 @@ public class CampoGiocoController implements Initializable {
                 Stage currentStage = (Stage) mazzoCarte.getScene().getWindow();
                 currentStage.close();
 
-                // Mostra la nuova finestra del gioco
-                stage.show();
-            } catch (Exception e) {
-                e.printStackTrace();
+                    // Mostra la nuova finestra del gioco
+                    stage.show();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            } else {
+                ModTorneoController.aggiornaSchermataTorneo(getGiocatoreVincente());
+
+                try {
+                    // Carica la vista del gioco da un file FXML
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("ModTorneo.fxml"));
+                    Parent root = loader.load();
+
+                    // Configura la scena
+                    Scene scene = new Scene(root);
+                    Stage stage = new Stage();
+                    stage.setScene(scene);
+
+                    // Chiudi la finestra corrente (AccessoGiocatori)
+                    Stage currentStage = (Stage) mazzoCarte.getScene().getWindow();
+                    currentStage.close();
+
+                    // Mostra la nuova finestra del gioco
+                    stage.show();
+                } catch (Exception e) {
+                    System.out.println("errore in partitafinita");
+                    e.printStackTrace();
+                }
             }
+
         }));
         vediCampoFinito.play();
-
-
     }
 
     private void gestisciVisibilitaCarte(int giocatoreCorrenteIndex) {

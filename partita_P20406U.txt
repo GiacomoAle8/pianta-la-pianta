@@ -1,4 +1,0 @@
-Username             Tornei Giocati       Tornei Vinti        
-THOMAS               0                    0                   
-GIACOMO              0                    0                   
-LORENZO              0                    0                   

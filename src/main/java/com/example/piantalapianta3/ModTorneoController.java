@@ -1,11 +1,25 @@
 package com.example.piantalapianta3;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+
+import java.io.*;
+import java.net.URL;
 import java.util.List;
 import java.util.ArrayList;
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.stage.Stage;
 
-public class ModTorneoController {
+import java.util.ResourceBundle;
+
+public class ModTorneoController implements Initializable {
 
     @FXML
     private Label giocatore1Label;
@@ -33,6 +47,8 @@ public class ModTorneoController {
 
     @FXML
     private Label giocatore9Label;
+
+    @FXML
     private Label labelVincitorePartita1;
 
     @FXML
@@ -44,87 +60,309 @@ public class ModTorneoController {
     @FXML
     private Label labelVincitoreFinale;
 
+    public static boolean torneoIniziato = false;
+
+    @FXML
+    private Button partita1;
+    @FXML
+    private Button partita2;
+    @FXML
+    private Button partita3;
+    @FXML
+    private Button partita4;
+
+    @FXML
+    private Label codiceLabel1;
+    @FXML
+    private Label codiceLabel2;
+    @FXML
+    private Label codiceLabel3;
+    @FXML
+    private Label codiceLabel4;
+    @FXML
+    private Label codiceTorneoLabel;
+
+    private static String codiceFilePartita;
+    private String g1FilePartita;
+    private String g2FilePartita;
+    private String g3FilePartita;
+
+
     // Lista dei partecipanti del torneo
-    private List<Partecipante> partecipanti;
+    private static List<Partecipante> listaGiocatoriPartita2 = new ArrayList<>(3);
 
     // Lista per memorizzare gli username dei vincitori delle partite
     private List<String> vincitoriPartite = new ArrayList<>();
+    private static String fileName = AccessoGiocatoriController.getCodice_della_partita() + ".txt";
+
+   // private static String fileNameTorneoIniziato = CampoGiocoController.getCodiceTorneoIniziato();
 
 
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        //if(torneoIniziato == false)
+        readFileAndSetLabels(fileName);
+       // else readFileAndSetLabels(fileNameTorneoIniziato);
+    }
 
-    // Metodo per aggiungere i giocatori al layout
-    public void aggiungiGiocatori(List<Partecipante> listaGiocatori) {
-        // Assicurati che la lista dei giocatori non sia più lunga del numero di label disponibili
-        int numGiocatori = listaGiocatori.size();
-        if (numGiocatori > 9) {
-            throw new IllegalArgumentException("Numero di giocatori troppo grande per il layout attuale");
-        }
-
-        // Aggiungi i giocatori ai label
-        for (int i = 0; i < numGiocatori; i++) {
-            Partecipante giocatore = listaGiocatori.get(i);
-            String username = giocatore.getUsername();
-            switch (i) {
-                case 0:
-                    giocatore1Label.setText(username);
+    private void readFileAndSetLabels(String filePath) {
+        System.out.println(fileName);
+        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
+            // LEGGE LE PRIME 18 RIGHE
+            for (int i = 0; i < 18; i++) {
+                String line = br.readLine();
+                if (line == null) {
                     break;
-                case 1:
-                    giocatore2Label.setText(username);
-                    break;
-                case 2:
-                    giocatore3Label.setText(username);
-                    break;
-                case 3:
-                    giocatore4Label.setText(username);
-                    break;
-                case 4:
-                    giocatore5Label.setText(username);
-                    break;
-                case 5:
-                    giocatore6Label.setText(username);
-                    break;
-                case 6:
-                    giocatore7Label.setText(username);
-                    break;
-                case 7:
-                    giocatore8Label.setText(username);
-                    break;
-                case 8:
-                    giocatore9Label.setText(username);
-                    break;
+                }
+                setLabelText(i, line);
             }
+
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 
-    // Metodo per impostare il vincitore della partita
-    public void setVincitorePartita(int numeroPartita, String usernameVincitore) {
-        // Aggiorna l'username del vincitore nella lista dei vincitori delle partite
-        vincitoriPartite.add(usernameVincitore);
 
-        // Trova il partecipante corrispondente all'username del vincitore
-        Partecipante vincitore = null;
-        for (Partecipante partecipante : partecipanti) {
-            if (partecipante.getUsername().equals(usernameVincitore)) {
-                vincitore = partecipante;
+    private void setLabelText(int index, String text) {
+        switch (index) {
+            case 0 -> codiceTorneoLabel.setText(text);
+            case 1 -> giocatore1Label.setText(text);
+            case 2 -> giocatore2Label.setText(text);
+            case 3 -> giocatore3Label.setText(text);
+            case 4 -> giocatore4Label.setText(text);
+            case 5 -> giocatore5Label.setText(text);
+            case 6 -> giocatore6Label.setText(text);
+            case 7 -> giocatore7Label.setText(text);
+            case 8 -> giocatore8Label.setText(text);
+            case 9 -> giocatore9Label.setText(text);
+            case 10 -> codiceLabel1.setText(text);
+            case 11 -> codiceLabel2.setText(text);
+            case 12 -> codiceLabel3.setText(text);
+            case 13 -> codiceLabel4.setText(text);
+            case 14 -> setLabelVincitori(text);
+            case 15 -> setLabelVincitori(text);
+            case 16 -> setLabelVincitori(text);
+            case 17 -> labelVincitoreFinale.setText(text);
+            default -> throw new IllegalArgumentException("Invalid index: " + index);
+        }
+    }
+
+
+    private void setLabelVincitori(String vincitore) {
+        if(vincitore.equals(giocatore1Label.getText()) || vincitore.equals(giocatore2Label.getText()) || vincitore.equals(giocatore3Label.getText()))
+            labelVincitorePartita1.setText(vincitore);
+        else if (vincitore.equals(giocatore4Label.getText()) || vincitore.equals(giocatore5Label.getText()) || vincitore.equals(giocatore6Label.getText()))
+            labelVincitorePartita2.setText(vincitore);
+        else if (vincitore.equals(giocatore7Label.getText()) || vincitore.equals(giocatore8Label.getText()) || vincitore.equals(giocatore9Label.getText()))
+            labelVincitorePartita3.setText(vincitore);
+    }
+
+
+    @FXML
+    private void handleButtonClick(ActionEvent event) {
+        System.out.println("HAI CLICCATO UN PULSANTE!");
+        Button clickedButton = (Button) event.getSource();
+        String fileName = "";
+
+        switch (clickedButton.getId()) {
+            case "partita1":
+                System.out.println("entro in partita 1");
+                fileName = codiceLabel1.getText() + ".txt";
+                codiceFilePartita = codiceLabel1.getText();
+                g1FilePartita = giocatore1Label.getText();
+                g2FilePartita = giocatore2Label.getText();
+                g3FilePartita = giocatore3Label.getText();
+                riconosciChi();
                 break;
-            }
+            case "partita2":
+                System.out.println("entro in partita 2");
+                fileName = codiceLabel2.getText() + ".txt";
+                codiceFilePartita = codiceLabel2.getText();
+                g1FilePartita = giocatore4Label.getText();
+                g2FilePartita = giocatore5Label.getText();
+                g3FilePartita = giocatore6Label.getText();
+                riconosciChi();
+
+                break;
+            case "partita3":
+                System.out.println("entro in partita 3");
+                fileName = codiceLabel3.getText() + ".txt";
+                codiceFilePartita = codiceLabel3.getText();
+                g1FilePartita = giocatore7Label.getText();
+                g2FilePartita = giocatore8Label.getText();
+                g3FilePartita = giocatore9Label.getText();
+                riconosciChi();
+
+                break;
+            case "partita4":
+                System.out.println("entro in partita 4");
+                fileName = codiceLabel4.getText() + ".txt";
+                codiceFilePartita = codiceLabel4.getText();
+                g1FilePartita = labelVincitorePartita1.getText();
+                g2FilePartita = labelVincitorePartita2.getText();
+                g3FilePartita = labelVincitorePartita3.getText();
+                riconosciChi();
+
+                break;
+            default:
+                System.out.println("Unknown button clicked");
+
+                return;
         }
-        if (vincitore != null) {
-            // Aggiorna il label corrispondente con l'username del vincitore
-            switch (numeroPartita) {
-                case 1:
-                    labelVincitorePartita1.setText(vincitore.getUsername());
-                    break;
-                case 2:
-                    labelVincitorePartita2.setText(vincitore.getUsername());
-                    break;
-                case 3:
-                    labelVincitorePartita3.setText(vincitore.getUsername());
-                    break;
-                default:
-                    // Gestione dell'errore nel caso in cui il numero della partita non sia valido
-                    break;
-            }
+
+        createFile(fileName, codiceFilePartita, g1FilePartita, g2FilePartita, g3FilePartita);
+
+        loadGameField(event);
+    }
+
+    public static String getCodice() {
+        return codiceFilePartita;
+    }
+
+    private void createFile(String fileName, String codiceFilePartita, String giocatore1, String giocatore2, String giocatore3) {
+        try {
+            FileWriter fileWriter = new FileWriter(fileName);
+            fileWriter.write(codiceFilePartita + "\n");
+            fileWriter.write(giocatore1 + "\n");
+            fileWriter.write(giocatore2 + "\n");
+            fileWriter.write(giocatore3 + "\n");
+            //fileWriter.write(codTorneo + "\n");
+
+
+            fileWriter.close();
+        } catch (IOException e) {
+            System.out.println("An error occurred.");
+            e.printStackTrace();
         }
     }
-}
+
+    private void loadGameField(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("campogioco.fxml"));
+            Parent root = loader.load();
+            Stage stage = (Stage) ((Button) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void riconosciChi() {
+        Partecipante partecipante;
+        listaGiocatoriPartita2.clear();
+        if (g1FilePartita.startsWith("Bot")) {
+            partecipante = new BOT(g1FilePartita);
+        } else {
+            partecipante = new Giocatore(g1FilePartita);
+        }
+        listaGiocatoriPartita2.add(partecipante);
+        if (g2FilePartita.startsWith("Bot")) {
+            partecipante = new BOT(g2FilePartita);
+        } else {
+            partecipante = new Giocatore(g2FilePartita);
+        }
+        listaGiocatoriPartita2.add(partecipante);
+        if (g3FilePartita.startsWith("Bot")) {
+            partecipante = new BOT(g3FilePartita);
+        } else {
+            partecipante = new Giocatore(g3FilePartita);
+        }
+        listaGiocatoriPartita2.add(partecipante);
+        for(int i=0;i<3;i++) {
+            System.out.println(listaGiocatoriPartita2.get(i).getUsername());//si può cancellare
+        }
+
+    }
+    public static List<Partecipante> getlistaGiocatoriPartita2() {
+        return listaGiocatoriPartita2;
+    }
+    public static String getFileTorneo(){
+        return fileName;
+    }
+
+    public void updateWinnersAndReload() {
+        readFileAndSetLabels(fileName); // Rilegge il file per aggiornare le etichette
+        reloadTournamentScreen();       // Ricarica la schermata del torneo
+    }
+
+    private void reloadTournamentScreen() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("modTorneo.fxml"));
+            Parent root = loader.load();
+            Stage stage = (Stage) codiceTorneoLabel.getScene().getWindow();
+            stage.setScene(new Scene(root));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    public static void aggiornaSchermataTorneo(String giocatore_vincente){
+       // torneoIniziato = true;
+        System.out.println(giocatore_vincente + "prima del try");
+        System.out.println("METODO AGGIORNASCHERMATATORNEO arrivo al metodo aggiornaschermatatorneo");
+        try{
+            BufferedWriter scrivo = new BufferedWriter(new FileWriter(fileName, true));
+        System.out.println(fileName);
+            scrivo.write(giocatore_vincente + "\n");
+            System.out.println(giocatore_vincente + " dentro il try");
+            System.out.println("METODO AGGIORNASCHERMATATORNEO Entrato nel try");
+            scrivo.close();
+        }catch (IOException e){
+            System.out.println("METODO AGGIORNASCHERMATATORNEO errore nella lettura file");
+            e.printStackTrace();
+        }
+        System.out.println(giocatore_vincente + "dopo il try");
+
+
+        }
+
+    }
+
+
+
+
+        /*public void salvaTorneo(){
+            String codicePartite;
+             String giocatore;
+            for(int i=0;i<3;i++){
+
+                String g1 = giocatore1Label.getText();
+
+
+                System.out.println(codicePartita.getText());
+                try {
+                    // Apre il file in modalità sovrascrittura
+                    PrintWriter writer = new PrintWriter(new FileWriter(codicePartita.getText() + ".txt", false));
+                    // Scrive i nuovi dati nel file
+
+                    //LISTA GIOCATORI
+                    writer.println(g1);
+                    writer.println(g2);
+                    writer.println(g3);
+
+                    //MANO G1
+                    writer.println(determinaNomeCarta(g1_riga1_pos1)
+                    // Chiude il writer
+
+
+    //                writer.flush();
+                    writer.close();
+
+                    System.out.println("SALVATAGGIO ESEGUITO CON SUCCESSO");
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+                //} else {
+                //    System.out.println("per salvare la partita deve essere il turno del primo giocatore e non deve ancora aver pescato");
+                //}
+
+                // Implementa la logica di salvataggio del gioco qui
+                System.out.println("Partita salvata!");
+                System.exit(0); // Chiude l'applicazione
+            }
+        }*/
+
+
+
+

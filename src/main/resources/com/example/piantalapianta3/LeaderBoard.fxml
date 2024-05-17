@@ -3,15 +3,17 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.effect.Blend?>
+<?import javafx.scene.effect.InnerShadow?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.paint.Color?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" stylesheets="@../../../sfondo_pag_iniziale.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.LeaderBoard">
    <children>
-      <Text fill="#0dff00" layoutX="81.0" layoutY="101.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="leaderboard" textAlignment="CENTER" wrappingWidth="439.2000610351563">
+      <Text fill="#0dff00" layoutX="106.0" layoutY="130.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="leaderboard" textAlignment="CENTER" wrappingWidth="439.2000610351563">
          <font>
             <Font name="Algerian" size="58.0" />
          </font>
@@ -45,6 +47,26 @@
          <image>
             <Image url="@../../../medaglia_terzo_posto.png" />
          </image>
+      </ImageView>
+      <Text fill="#0dff00" layoutX="30.0" layoutY="66.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="S.P.A.C.C.A." textAlignment="CENTER" wrappingWidth="346.4000465393067">
+         <font>
+            <Font name="Algerian" size="58.0" />
+         </font>
+         <effect>
+            <Blend mode="COLOR_BURN" />
+         </effect>
+      </Text>
+      <ImageView fitHeight="76.0" fitWidth="75.0" layoutX="526.5" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../logo_pianta_finito.png" />
+         </image>
+         <effect>
+            <InnerShadow choke="0.1" height="30.0" radius="14.5" width="30.0">
+               <color>
+                  <Color red="0.3263157904148102" green="0.21295127272605896" blue="0.002417153911665082" />
+               </color>
+            </InnerShadow>
+         </effect>
       </ImageView>
    </children>
 </AnchorPane>

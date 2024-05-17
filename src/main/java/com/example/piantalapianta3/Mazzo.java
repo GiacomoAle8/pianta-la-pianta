@@ -30,8 +30,6 @@ public class Mazzo {
         mescolaMazzo();
     }
 
-
-
     private void aggiungiCarte(int cicli, String nome) {
         for (int i = 0; i < cicli; i++) {
             Carta carta = new Carta(nome);

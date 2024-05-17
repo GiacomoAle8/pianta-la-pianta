@@ -1,4 +1,0 @@
-PO0BSTS
-gioc1
-gioc2
-Bot1

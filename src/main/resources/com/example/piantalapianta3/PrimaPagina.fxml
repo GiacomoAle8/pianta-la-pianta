@@ -32,9 +32,9 @@
             <Font name="Algerian" size="14.0" />
          </font>
       </Button>
-      <Text fill="#0dff00" layoutX="172.0" layoutY="85.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="5.5" text="PIANTA LA PIANTA" textAlignment="CENTER" wrappingWidth="255.93789672851562">
+      <Text fill="#0dff00" layoutX="235.0" layoutY="150.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="3.0" text="PIANTA LA PIANTA" textAlignment="CENTER" wrappingWidth="130.33792114257812">
          <font>
-            <Font name="Algerian" size="52.0" />
+            <Font name="Algerian" size="26.0" />
          </font>
          <effect>
             <Blend mode="COLOR_BURN" />
@@ -57,6 +57,14 @@
             </InnerShadow>
          </effect>
       </ImageView>
+      <Text fill="#0dff00" layoutX="99.0" layoutY="71.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="5.5" text="S.P.A.C.C.A." textAlignment="CENTER" wrappingWidth="399.1379699707031">
+         <font>
+            <Font name="Algerian" size="64.0" />
+         </font>
+         <effect>
+            <Blend mode="COLOR_BURN" />
+         </effect>
+      </Text>
    </children>
    <stylesheets>
       <URL value="@../../../sfondo_pag_iniziale.css" />
