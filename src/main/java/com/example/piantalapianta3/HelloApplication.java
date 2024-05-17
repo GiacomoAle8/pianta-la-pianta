@@ -1,5 +1,4 @@
 package com.example.piantalapianta3;
-
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -12,7 +11,6 @@ public class HelloApplication extends Application {
     public static Stage primaryStage;
 
     @Override
-
     public void start(Stage stage) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("PrimaPagina.fxml"));
         Parent root = loader.load();
@@ -21,11 +19,9 @@ public class HelloApplication extends Application {
         stage.show();
     }
 
-
     public static void main(String[] args) {
         launch();
     }
-
 
     // Metodo per cambiare alla nuova schermata
     public static void changeScene(String fxml) throws IOException {

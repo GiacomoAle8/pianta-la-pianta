@@ -1,22 +1,12 @@
 package com.example.piantalapianta3;
-
-
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
-import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import java.io.*;
 import java.util.ArrayList;
@@ -24,7 +14,6 @@ import java.util.List;
 import java.util.Random;
 
 public class SchermataTorneoController {
-
     @FXML
     private TextField codicePartitaField;
     private String usernameGiocatore;
@@ -33,7 +22,6 @@ public class SchermataTorneoController {
     private String codiceTorneo;
     private static List<Partecipante> giocatoriTorneo = new ArrayList<>();
     private final int NUMERO_GIOCATORI_MAX = 9;
-
 
     // Metodo per generare il codice casuale del torneo
     private String generareCodiceCasuale() {
@@ -153,7 +141,6 @@ public class SchermataTorneoController {
 
         return false;
     }
-
 
     public void stampaContenutoFile(String nomeFile) {
         try (BufferedReader reader = new BufferedReader(new FileReader(nomeFile))) {
@@ -279,5 +266,4 @@ public class SchermataTorneoController {
         else{ mostraMessaggioErrore("Non hai generato un codice per il torneo o non hai inserito tutti i partecipanti");
         }
     }
-
 }

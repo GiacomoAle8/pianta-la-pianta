@@ -1,9 +1,7 @@
 package com.example.piantalapianta3;
-
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-public class CartaInvisibile {
 
+public class CartaInvisibile {
     private String id;
     private ImageView imageView;
 
@@ -13,13 +11,13 @@ public class CartaInvisibile {
     }
 
     public String getId() {
-
         return this.id;
     }
 
-    public ImageView getImageView() {
+    /*public ImageView getImageView() {
         return this.imageView;
-    }
+    }*/
+
     private String determinaPercorsoImmagineInvisibile(String nomeCarta) {
         switch (nomeCarta) {
             case "ACQUA":

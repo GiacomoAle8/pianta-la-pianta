@@ -11,10 +11,6 @@ import javafx.stage.Stage;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
-
-import java.util.Optional;
 
 public class AccessoGiocatoriController {
 
@@ -40,8 +36,7 @@ public class AccessoGiocatoriController {
         SceltaModalitaPartiteController.setIndice(0);
         if (listaGiocatoriPartita2.isEmpty()) {
             popolaListaGiocatori();
-        }
-        else {
+        } else {
             listaGiocatoriPartita2.clear();
             popolaListaGiocatori();
         }
@@ -51,6 +46,7 @@ public class AccessoGiocatoriController {
         ModificaLeaderBoard leaderBoard = new ModificaLeaderBoard();
         leaderBoard.aggiornaDatiGiocatori(listaGiocatoriPartita2);
     }
+
     public void stampaListaGiocatoriPartita() {
         System.out.println("Lista dei giocatori della partita:");
         for (Partecipante giocatore : listaGiocatoriPartita2) {
@@ -174,7 +170,6 @@ public class AccessoGiocatoriController {
     public static String getCodice_della_partita(){
         return codice_della_partita;
     }
-
 
     public String trovaCodice(String codiceDaCercare) {
         String codiceTrovato = null;

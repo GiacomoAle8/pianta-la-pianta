@@ -1,5 +1,4 @@
 package com.example.piantalapianta3;
-
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -12,19 +11,12 @@ import java.io.IOException;
 import javafx.event.ActionEvent;
 import javafx.scene.Node;
 import javafx.scene.Parent;
-//import javafx.scene.control.Alert;
-//import javafx.scene.control.Alert.AlertType;
-//import javafx.scene.control.Label;
-import javafx.scene.text.Text;
-
 
 public class loginAmministratoreController {
     @FXML
     private TextField usernameField;
-
     @FXML
     private PasswordField passwordField;
-
     @FXML
     private Button enterButton;
 
@@ -33,14 +25,13 @@ public class loginAmministratoreController {
         String username = usernameField.getText();
         String password = passwordField.getText();
 
-        // Aggiungi qui la logica di autenticazione
+        //logica di autenticazione
         boolean authenticationSuccessful = authenticate(username, password);
-
         if (authenticationSuccessful) {
-            // Carica la nuova schermata
+            //Carica la nuova schermata
             loadSceltaModalitaPartite();
         } else {
-            // Mostra un messaggio di errore o gestisci diversamente l'autenticazione fallita
+            //Mostra un messaggio di errore o gestisci diversamente l'autenticazione fallita
             mostraMessaggioErrore("Username o password errati");
         }
     }
@@ -54,7 +45,7 @@ public class loginAmministratoreController {
     }
 
     private boolean authenticate(String username, String password) {
-        // Restituisci true se l'autenticazione è riuscita, altrimenti false
+        //Restituisce true se l'autenticazione è riuscita, altrimenti false
         return username.equals("1") && password.equals("2");
     }
 

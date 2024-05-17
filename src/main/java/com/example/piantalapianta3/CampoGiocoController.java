@@ -74,7 +74,7 @@ public class CampoGiocoController implements Initializable {
     private Label giocatore3;
     @FXML
     private Label codicePartita;
-    private static boolean finish=false;
+    private static boolean finish;
 
     private String codice_partita = AccessoGiocatoriController.getCodice_della_partita();
     private Partecipante vincitore;
@@ -761,21 +761,23 @@ public class CampoGiocoController implements Initializable {
         buttonPesca.setVisible(false); // Nascondi il pulsante "Pesca"
         buttonScartare.setVisible(false); // Nascondi il pulsante "Scartare"
         buttonGiocare.setVisible(false); // Nascondi il pulsante "Giocare"
+
         Timeline vediCampoFinito = new Timeline(new KeyFrame(Duration.seconds(1.5), event -> {
-            try {
+            if (codicePartita.getText().startsWith("PC")) { //controllo che non sia una partita di un torneo
+                try {
 
-                // Carica la vista del gioco da un file FXML
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("Partita_Finita.fxml"));
-                Parent root = loader.load();
+                    // Carica la vista del gioco da un file FXML
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("Partita_Finita.fxml"));
+                    Parent root = loader.load();
 
-                // Configura la scena
-                Scene scene = new Scene(root);
-                Stage stage = new Stage();
-                stage.setScene(scene);
+                    // Configura la scena
+                    Scene scene = new Scene(root);
+                    Stage stage = new Stage();
+                    stage.setScene(scene);
 
-                // Chiudi la finestra corrente (AccessoGiocatori)
-                Stage currentStage = (Stage) mazzoCarte.getScene().getWindow();
-                currentStage.close();
+                    // Chiudi la finestra corrente (AccessoGiocatori)
+                    Stage currentStage = (Stage) mazzoCarte.getScene().getWindow();
+                    currentStage.close();
 
                     // Mostra la nuova finestra del gioco
                     stage.show();

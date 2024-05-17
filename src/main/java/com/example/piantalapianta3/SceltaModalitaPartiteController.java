@@ -1,8 +1,6 @@
 package com.example.piantalapianta3;
-
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -15,6 +13,7 @@ public class SceltaModalitaPartiteController {
     @FXML private Button torneoButton;
     @FXML private Button caricaPartitaButton;
     @FXML private Button gestisciGiocatori;
+    public static int indice=0;
 
     @FXML
     private void cambiaScena(javafx.event.ActionEvent event) {
@@ -24,10 +23,13 @@ public class SceltaModalitaPartiteController {
             // Determina quale pulsante è stato premuto e imposta il file FXML di conseguenza
             if (event.getSource() == partitaClassicaButton) {
                 fxmlFileName = "GestioneGiocatori.fxml";
+                indice=0;
             } else if (event.getSource() == torneoButton) {
                 fxmlFileName = "SchermataTorneo.fxml";
+                indice=2;
             } else if (event.getSource() == caricaPartitaButton) {
                 fxmlFileName = "CaricaPartita.fxml";
+                indice=1;
             } else if (event.getSource() == gestisciGiocatori) {
                 fxmlFileName = "GestisciGiocatori.fxml";
             }
@@ -47,7 +49,8 @@ public class SceltaModalitaPartiteController {
         Stage currentStage = (Stage) rootPane.getScene().getWindow();
         currentStage.setScene(newScene);
     }
-
-
+    public static int getIndice(){
+        return indice;
+    }
+    public static void setIndice(int nuovoIndice){indice = nuovoIndice;}
 }
-

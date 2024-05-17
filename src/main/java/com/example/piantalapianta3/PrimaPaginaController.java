@@ -1,5 +1,4 @@
 package com.example.piantalapianta3;
-
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -14,8 +13,6 @@ import java.io.IOException;
 public class PrimaPaginaController {
     @FXML
     private Button amministratore0;
-
-
     @FXML
     private Button giocatore;
     @FXML private Button handleLeaderBoard;
@@ -71,8 +68,6 @@ public class PrimaPaginaController {
         }
     }
 
-
-
     @FXML
     public void handleLeaderBoard(ActionEvent event) {
         try {
@@ -83,17 +78,11 @@ public class PrimaPaginaController {
             Scene scene = new Scene(root);
             Stage stage = new Stage();
             stage.setScene(scene);
-
-            // Chiudi la finestra corrente (pagina iniziale)
-//            Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-//            currentStage.close();
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
-
-
 
     @FXML
     public void handleRegole(ActionEvent event) {
@@ -105,15 +94,9 @@ public class PrimaPaginaController {
             Scene scene = new Scene(root);
             Stage stage = new Stage();
             stage.setScene(scene);
-
-            // Chiudi la finestra corrente
-//            Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-//            currentStage.close();
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
-
-
 }

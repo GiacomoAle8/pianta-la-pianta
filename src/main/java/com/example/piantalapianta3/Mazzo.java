@@ -2,9 +2,7 @@ package com.example.piantalapianta3;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.List;
 import java.util.Stack;
-import javafx.scene.image.ImageView;
 
 public class Mazzo {
     private Stack<Carta> mazzo;
@@ -19,7 +17,6 @@ public class Mazzo {
         mazzo = new Stack<>();
         imprevisti = new Stack<>();
         aggiungiImprevisti();
-
         aggiungiCarte(14, "ACQUA");
         aggiungiCarte(10, "LUCE");
         aggiungiCarte(5, "CESOIE");
@@ -55,14 +52,9 @@ public class Mazzo {
 
 
     public void mescolaMazzo() {
-        // Unisci le carte scartate al mazzo
-        // mazzo.addAll(carteScartate);
         // Rimescola il mazzo completo (incluso le carte scartate)
         Collections.shuffle(mazzo);
-        // Svuota le carte scartate dopo averle aggiunte al mazzo
-        //carteScartate.clear();
     }
-
 
     public Carta pesca() {
         if (mazzo.isEmpty()) {
@@ -86,8 +78,7 @@ public class Mazzo {
         for (Carta element : carteScartate) {
             System.out.print(element.getId() + " --- ");
         }
-        System.out.println(); // Aggiungi una nuova riga alla fine
-
+        System.out.println();
     }
 
 

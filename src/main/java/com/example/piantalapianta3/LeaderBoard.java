@@ -1,5 +1,4 @@
 package com.example.piantalapianta3;
-
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -8,20 +7,15 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
-
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.net.URL;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.ResourceBundle;
 import java.util.Scanner;
 import javafx.scene.control.Alert;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.fxml.FXMLLoader;
-
-import java.io.IOException;
 
 public class LeaderBoard implements Initializable {
     @FXML
@@ -65,10 +59,15 @@ public class LeaderBoard implements Initializable {
         columnUsername.setCellValueFactory(new PropertyValueFactory<>("Username"));
         columnP_Vinte.setCellValueFactory(new PropertyValueFactory<>("PartiteVinte"));
         columnP_Giocate.setCellValueFactory(new PropertyValueFactory<>("PartiteGiocate"));
-// Nuove associazioni per le colonne aggiunte
+        // Nuove associazioni per le colonne aggiunte
         columnT_Giocati.setCellValueFactory(new PropertyValueFactory<>("torneiGiocati"));
         columnT_Vinti.setCellValueFactory(new PropertyValueFactory<>("torneiVinti"));
         TableView.setItems(listaGiocatori);
+
+        // Imposta l'ordinamento sulla colonna delle partite vinte
+        TableView.getSortOrder().add(columnP_Vinte);
+        columnP_Vinte.setSortType(TableColumn.SortType.DESCENDING); // Ordine decrescente
+        TableView.sort();
     }
 
 
@@ -102,31 +101,4 @@ public class LeaderBoard implements Initializable {
         alert.setContentText(contenuto.toString());
         alert.showAndWait();
     }
-
-
 }
-
-
-    // Metodo per gestire il click sul pulsante per passare ad un'altra schermata
-/*    @FXML
-    public void handleLeaderBoard() {
-        try {
-            // Carica il file FXML della nuova schermata
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("LeaderBoard.fxml"));
-            Parent root = loader.load();
-
-            // Crea una nuova scena
-            Scene scene = new Scene(root);
-
-            // Ottieni il riferimento alla scena attuale
-            Stage stage = (Stage) TableView.getScene().getWindow();
-
-            // Imposta la nuova scena
-            stage.setScene(scene);
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-       }
-  */
-
-

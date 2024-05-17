@@ -1,11 +1,9 @@
     package com.example.piantalapianta3;
-
     import javafx.event.ActionEvent;
     import javafx.fxml.FXML;
     import javafx.fxml.FXMLLoader;
     import javafx.scene.Parent;
     import javafx.scene.Scene;
-    import javafx.scene.control.Alert;
     import javafx.scene.control.Button;
     import javafx.scene.control.TextField;
     import javafx.stage.Stage;
@@ -26,7 +24,7 @@
         private Button handleCaricaPartita;
         public static List<Partecipante> listaGiocatoriPartita2 = new ArrayList<>();
 
-        private static String codice_della_partita;
+        private static String codicePartita;
 
         private String codicePartitaGenerato = "";
 
@@ -58,15 +56,21 @@
             }
         }
 
-        public void handleCaricaPartita (ActionEvent event){
-            String codicePartita = codiceField.getText();
+        public void handleCaricaPartita(ActionEvent event) {
+            codicePartita = codiceField.getText();
             try {
                 String fileName = codicePartita + ".txt";
                 BufferedReader reader = new BufferedReader(new FileReader(fileName));
-                for (int i = 0; i < 14; i = i + 7) {
+                for (int i = 0; i < 3; i++) {
                     String nomeGiocatore = (reader.readLine());
-                    listaGiocatoriPartita2.add(new Giocatore(nomeGiocatore));
-                    System.out.println(listaGiocatoriPartita2.get(i).getUsername());
+                    Partecipante partecipante;
+                    if (nomeGiocatore.startsWith("Bot")) {
+                        partecipante = new BOT(nomeGiocatore);
+                    } else {
+                        partecipante = new Giocatore(nomeGiocatore);
+                    }
+                    listaGiocatoriPartita2.add(partecipante);
+                    System.out.println(listaGiocatoriPartita2.get(i).getUsername());//si può cancellare
                 }
             } catch (IOException e) {
                 e.printStackTrace();
@@ -179,33 +183,4 @@
             System.out.println(" capirew" + codiceTrovato);
             System.out.println("CAPIRE" + codiceTrovato);
             return codiceTrovato;
-        }
-
-        public void popolaListaGiocatori() {
-            String codice = codiceField.getText();
-            try (BufferedReader reader = new BufferedReader(new FileReader(codice + ".txt"))) {
-                // Salta la prima linea che contiene il codice della partita
-                reader.readLine();
-
-                String nomeGiocatore;
-                int i = 0;//si può cancellare
-                while ((nomeGiocatore = reader.readLine()) != null && !nomeGiocatore.isEmpty()) {
-                    // Creazione dell'oggetto partecipante e aggiunta alla lista
-                    Partecipante partecipante;
-                    if (nomeGiocatore.startsWith("Bot")) {
-                        partecipante = new BOT(nomeGiocatore);
-                    } else {
-                        partecipante = new Giocatore(nomeGiocatore);
-                    }
-                    listaGiocatoriPartita2.add(partecipante);
-                    System.out.println(listaGiocatoriPartita2.get(i).getUsername());//si può cancellare
-                    i++;//si può cancellare
-                }
-            } catch (IOException e) {
-                System.err.println("CODICE NON ESISTENTE: " + e.getMessage());
-            }
-        }
-    }*/
-
-
-
+        }*/
