@@ -1,16 +1,15 @@
 package com.example.piantalapianta3;
-
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Stack;
 
 public class Mazzo {
     private Stack<Carta> mazzo;
-    private Stack <Imprevisto> imprevisti;
-    public  Stack<Carta> carteScartate;
-
-
-
+    private Stack<Imprevisto> imprevisti;
+    public Stack<Carta> carteScartate;
     public static boolean mazzoRimescolato = false;
 
     public Mazzo() {
@@ -36,8 +35,8 @@ public class Mazzo {
 
     private void aggiungiImprevisti() {
         aggiungiCarteImprevisto(7, "JOLLY");
-        aggiungiCarteImprevisto(4,"MEGABOOST");
-        aggiungiCarteImprevisto(10,"CAMBIACARTE");
+        aggiungiCarteImprevisto(20, "MEGABOOST");
+        aggiungiCarteImprevisto(10, "CAMBIACARTE");
 
     }
 
@@ -66,12 +65,8 @@ public class Mazzo {
         // Pesca e ritorna la prima carta dal mazzo
         return mazzo.pop();
     }
-    // Metodo per ottenere la pila delle carte scartate
-  //  public Stack<Carta> getCarteScartate() {
-  //      return carteScartate;
-  //  }
 
-    public void setCarteScartate(Stack<Carta> nuoveCarteScartate){
+    public void setCarteScartate(Stack<Carta> nuoveCarteScartate) {
         this.carteScartate = nuoveCarteScartate;
         // Stampa la Stack utilizzando System.out.print
         System.out.print("Contenuto della Stack: ");
@@ -81,6 +76,39 @@ public class Mazzo {
         System.out.println();
     }
 
+    public ArrayList<String> getCarteMazzo() {
+        ArrayList<String> vettoreMazzo = new ArrayList<>();
+        for (Carta carta : mazzo) {
+            vettoreMazzo.add(carta.getId());
+        }
+        return vettoreMazzo;
+    }
 
+    public void pulisci() {
+        mazzo.clear();
+    }
 
+    public void aggiungi(String fileName) {
+        try {
+            BufferedReader lettura = new BufferedReader(new FileReader(fileName));
+            String delims = ",";
+            String riga = null;
+            int lineNumber = 0;
+            while ((riga = lettura.readLine()) != null && lineNumber < 43) {
+                lineNumber++;
+                if (lineNumber == 43) {
+                    String[] elements = riga.split(",");
+                    System.out.print("MAZZO CARICATO: ");
+                    for (String element : elements) {
+                        System.out.print(element + " -- ");
+                        mazzo.push(new Carta(element.trim()));
+                    }
+                    System.out.println();
+                }
+            }
+            lettura.close();
+        } catch (IOException E) {
+            E.printStackTrace();
+        }
+    }
 }
