@@ -11,6 +11,7 @@ import java.util.Scanner;
 
 public class ModificaLeaderBoard {
 
+
     public void aggiungiGiocatoreLeaderBoard(String giocatore) throws IOException {
         File file = new File("LeaderBoardFile.csv");
         FileWriter scrivo = new FileWriter(file, true);
@@ -73,7 +74,7 @@ public class ModificaLeaderBoard {
     }
 
     // Metodo per caricare i dati della leaderboard da file
-    private List<Giocatore> caricaLeaderBoardDaFile() {
+    public List<Giocatore> caricaLeaderBoardDaFile() {
         List<Giocatore> giocatoriCorrenti = new ArrayList<>();
         try (Scanner scanner = new Scanner(new File("LeaderBoardFile.csv"))) {
             while (scanner.hasNextLine()) {

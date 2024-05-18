@@ -46,7 +46,7 @@
             <Blend mode="COLOR_BURN" />
          </effect>
       </Text>
-      <Button fx:id="gestisciGiocatori1" layoutX="200.0" layoutY="325.0" mnemonicParsing="false" onAction="#cambiaScena" prefHeight="40.0" prefWidth="200.0" text="gestisci giocatore" textFill="#0c8e19">
+      <Button fx:id="gestisciGiocatori" layoutX="200.0" layoutY="325.0" mnemonicParsing="false" onAction="#cambiaScena" prefHeight="40.0" prefWidth="200.0" text="gestisci giocatore" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="14.0" />
          </font>

@@ -31,7 +31,7 @@ public class SceltaModalitaPartiteController {
                 fxmlFileName = "CaricaPartita.fxml";
                 indice=1;
             } else if (event.getSource() == gestisciGiocatori) {
-                fxmlFileName = "GestisciGiocatori.fxml";
+                fxmlFileName = "Elimina_Modifica_Giocatore.fxml";
             }
 
             // Carica la scena corrispondente
