@@ -21,7 +21,7 @@
             <Blend mode="COLOR_BURN" />
          </effect>
       </Text>
-      <TableView fx:id="Tableview" editable="true" fixedCellSize="0.0" layoutX="49.5" layoutY="149.5" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="250.0" prefWidth="552.0" stylesheets="@../../../leaderboard.css">
+      <TableView fx:id="TableView" editable="true" fixedCellSize="0.0" layoutX="49.5" layoutY="149.5" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="250.0" prefWidth="552.0" stylesheets="@../../../leaderboard.css">
         <columns>
           <TableColumn fx:id="columnUsername" prefWidth="111.0" text="Username " />
           <TableColumn fx:id="columnP_Giocate" prefWidth="110.0" text="partite g." />
