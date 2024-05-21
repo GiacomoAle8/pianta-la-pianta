@@ -497,7 +497,7 @@
             </HBox>
             <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="6" GridPane.rowIndex="7">
                <children>
-                  <Button alignment="CENTER" contentDisplay="CENTER" layoutX="1.0" layoutY="82.0" mnemonicParsing="false" onAction="#salvaPartita" prefHeight="40.0" prefWidth="130.0" text="SALVA E ESCI" textAlignment="CENTER" wrapText="true">
+                  <Button fx:id="buttonSalva" alignment="CENTER" contentDisplay="CENTER" layoutX="1.0" layoutY="82.0" mnemonicParsing="false" onAction="#salvaPartita" prefHeight="40.0" prefWidth="130.0" text="SALVA E ESCI" textAlignment="CENTER" wrapText="true">
                      <font>
                         <Font size="11.0" />
                      </font>

@@ -13,11 +13,11 @@
 
 <AnchorPane fx:id="rootPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.SceltaModalitaPartiteController">
    <children>
-      <Button fx:id="partitaClassicaButton" layoutX="200.0" layoutY="145.0" mnemonicParsing="false" onAction="#cambiaScena" prefHeight="40.0" prefWidth="200.0" text="crea Partita " textFill="#0c8e19">
+      <Button fx:id="partitaClassicaButton" layoutX="200.0" layoutY="129.0" mnemonicParsing="false" onAction="#cambiaScena" prefHeight="40.0" prefWidth="200.0" text="crea Partita " textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="14.0" />
          </font></Button>
-      <Button fx:id="torneoButton" layoutX="200.0" layoutY="205.0" mnemonicParsing="false" onAction="#cambiaScena" prefHeight="40.0" prefWidth="200.0" text="crea Torneo" textFill="#0c8e19">
+      <Button fx:id="torneoButton" layoutX="200.0" layoutY="181.0" mnemonicParsing="false" onAction="#cambiaScena" prefHeight="40.0" prefWidth="200.0" text="crea Torneo" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="14.0" />
          </font></Button>
@@ -33,7 +33,7 @@
             </InnerShadow>
          </effect>
       </ImageView>
-      <Button fx:id="caricaPartitaButton" layoutX="200.0" layoutY="265.0" mnemonicParsing="false" onAction="#cambiaScena" prefHeight="40.0" prefWidth="200.0" text="carica partita" textFill="#0c8e19">
+      <Button fx:id="caricaPartitaButton" layoutX="200.0" layoutY="238.0" mnemonicParsing="false" onAction="#cambiaScena" prefHeight="40.0" prefWidth="200.0" text="carica partita" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="14.0" />
          </font>
@@ -46,7 +46,17 @@
             <Blend mode="COLOR_BURN" />
          </effect>
       </Text>
-      <Button fx:id="gestisciGiocatori" layoutX="200.0" layoutY="325.0" mnemonicParsing="false" onAction="#cambiaScena" prefHeight="40.0" prefWidth="200.0" text="gestisci giocatore" textFill="#0c8e19">
+      <Button fx:id="gestisciGiocatori" layoutX="200.0" layoutY="346.0" mnemonicParsing="false" onAction="#cambiaScena" prefHeight="40.0" prefWidth="200.0" text="gestisci giocatore" textFill="#0c8e19">
+         <font>
+            <Font name="Algerian" size="14.0" />
+         </font>
+      </Button>
+      <Button fx:id="logoutButton" layoutX="475.0" layoutY="345.0" mnemonicParsing="false" onAction="#HandlelogOut" prefWidth="100.0" text="Logout" textFill="#0c8e19" underline="true">
+         <font>
+            <Font name="Algerian" size="16.0" />
+         </font>
+      </Button>
+      <Button fx:id="caricaTorneoButton" layoutX="200.0" layoutY="292.0" mnemonicParsing="false" onAction="#cambiaScena" prefHeight="40.0" prefWidth="200.0" text="carica TORNEO" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="14.0" />
          </font>

@@ -25,11 +25,6 @@
             <Font name="System Italic" size="12.0" />
          </font>
       </TextField>
-      <Button fx:id="tornaIndietro" alignment="CENTER" contentDisplay="CENTER" layoutX="392.0" layoutY="354.0" mnemonicParsing="false" onAction="#tornaIndietro" prefHeight="40.0" prefWidth="202.0" text="TORNA INDIETRO" textAlignment="CENTER" textFill="#0c8e19">
-         <font>
-            <Font name="Algerian" size="16.0" />
-         </font>
-      </Button>
       <Text fill="#0dff00" layoutX="161.0" layoutY="103.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="inserire codice partita" textAlignment="CENTER" wrappingWidth="276.8000366210938">
          <font>
             <Font name="Algerian" size="32.0" />
@@ -51,6 +46,11 @@
          </effect>
       </ImageView>
       <Label layoutX="120.0" layoutY="299.0" text="Label" />
+      <Button layoutX="419.0" layoutY="346.0" mnemonicParsing="false" onAction="#handleBtnIndietro" text="torna indietro" textFill="#0c8e19">
+         <font>
+            <Font name="Algerian" size="16.0" />
+         </font>
+      </Button>
    </children>
    <stylesheets>
       <URL value="@../../../sfondo.css" />

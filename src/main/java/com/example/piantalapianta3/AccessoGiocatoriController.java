@@ -128,7 +128,6 @@ public class AccessoGiocatoriController {
                 mostraAlertErrore("Partita già iniziata", "La partita è già stata iniziata, per contniuarla l'amministratore deve accedere alla sezione 'CARICA PARTITA'");
             }
         } else if (codice.charAt(0) == 'T') {
-
             codice_della_partita = codice;
             lineCount = 0;
 
@@ -163,8 +162,9 @@ public class AccessoGiocatoriController {
             } else {
                 mostraAlertErrore("Torneo già iniziato", "Il torneo è già stato iniziato, per contniuarlo l'amministratore deve acceddere alla sezione 'CARICA PARTITA'");
             }
-            // else mostraAlertErrore("Codice non trovato", "Inserisci un codice valido.");
+
         }
+            // else mostraAlertErrore("Codice non trovato", "Inserisci un codice valido.");
     }
 
     public static String getCodice_della_partita(){

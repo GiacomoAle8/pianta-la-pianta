@@ -86,6 +86,7 @@ public class ModTorneoController implements Initializable {
     private String g1FilePartita;
     private String g2FilePartita;
     private String g3FilePartita;
+    private static String fileName;
 
 
     // Lista dei partecipanti del torneo
@@ -93,7 +94,8 @@ public class ModTorneoController implements Initializable {
 
     // Lista per memorizzare gli username dei vincitori delle partite
     private List<String> vincitoriPartite = new ArrayList<>();
-    private static String fileName = AccessoGiocatoriController.getCodice_della_partita() + ".txt";
+
+    private static String codiceTorneo = AccessoGiocatoriController.getCodice_della_partita();
 
     // private static String fileNameTorneoIniziato = CampoGiocoController.getCodiceTorneoIniziato();
 
@@ -101,12 +103,12 @@ public class ModTorneoController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         //if(torneoIniziato == false)
-        readFileAndSetLabels(fileName);
+        readFileAndSetLabels(codiceTorneo + ".txt");
         // else readFileAndSetLabels(fileNameTorneoIniziato);
     }
 
     private void readFileAndSetLabels(String filePath) {
-        System.out.println(fileName);
+        System.out.println(codiceTorneo);
         try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
             // LEGGE LE PRIME 18 RIGHE
             for (int i = 0; i < 18; i++) {
@@ -162,7 +164,7 @@ public class ModTorneoController implements Initializable {
     private void handleButtonClick(ActionEvent event) {
         System.out.println("HAI CLICCATO UN PULSANTE!");
         Button clickedButton = (Button) event.getSource();
-        String fileName = "";
+        fileName = "";
 
         switch (clickedButton.getId()) {
             case "partita1":
@@ -209,10 +211,42 @@ public class ModTorneoController implements Initializable {
 
                 return;
         }
-
-        createFile(fileName, codiceFilePartita, g1FilePartita, g2FilePartita, g3FilePartita);
+        boolean partitaSalvata=false;
+        try (BufferedReader reader = new BufferedReader(new FileReader("LISTA DELLE PARTITE.txt"))) {
+            String linea;
+            while ((linea = reader.readLine()) != null && !linea.isEmpty()) {
+                // Controlla se la linea contiene il codice cercato
+                if (linea.equals(fileName)) {
+                    String codiceTrovato = linea;
+                    System.out.println("CODICE" + codiceTrovato + "TROVATO CON SUCCESSO NELLA LISTA DELLE PARTITE");
+                    CampoGiocoController.indiceModalitaPartita = 2;
+                    partitaSalvata=true;
+                    break;
+                }
+            }
+        }catch (IOException e) {
+                System.err.println("Errore durante la lettura del file LISTA DELLE PARTITE.txt: " + e.getMessage());
+        }
+        if(!partitaSalvata) {
+            CampoGiocoController.indiceModalitaPartita = 0;
+            createFile(fileName, codiceFilePartita, g1FilePartita, g2FilePartita, g3FilePartita);
+            ModificaLeaderBoard modificaLeaderBoard = new ModificaLeaderBoard();
+            modificaLeaderBoard.aggiornaDatiGiocatori(listaGiocatoriPartita2);
+            aggiungiPartitaAlFileListaPartita(codiceFilePartita);
+        }
 
         loadGameField(event);
+    }
+    private void aggiungiPartitaAlFileListaPartita(String codicePartita) {
+        String nomeFileListaPartite = "LISTA DELLE PARTITE.txt";
+
+        try (BufferedWriter writerListaPartite = new BufferedWriter(new FileWriter(nomeFileListaPartite, true))) {
+            writerListaPartite.write(codicePartita);
+            writerListaPartite.newLine(); // Vai a capo dopo il codice della partita
+            System.out.println("Codice della partita aggiunto al file: " + nomeFileListaPartite);
+        } catch (IOException e) {
+            System.err.println("Errore durante l'aggiunta del codice della partita al file: " + e.getMessage());
+        }
     }
 
     public static String getCodice() {
@@ -238,7 +272,7 @@ public class ModTorneoController implements Initializable {
 
     private void loadGameField(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("campogioco.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("campoGioco.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) ((Button) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
@@ -276,12 +310,12 @@ public class ModTorneoController implements Initializable {
     public static List<Partecipante> getlistaGiocatoriPartita2() {
         return listaGiocatoriPartita2;
     }
-    public static String getFileTorneo(){
-        return fileName;
+    public static String getCodiceTorneo(){
+        return codiceTorneo;
     }
 
     public void updateWinnersAndReload() {
-        readFileAndSetLabels(fileName); // Rilegge il file per aggiornare le etichette
+        readFileAndSetLabels(codiceTorneo); // Rilegge il file per aggiornare le etichette
         reloadTournamentScreen();       // Ricarica la schermata del torneo
     }
 
@@ -302,8 +336,8 @@ public class ModTorneoController implements Initializable {
         System.out.println(giocatore_vincente + "prima del try");
         System.out.println("METODO AGGIORNASCHERMATATORNEO arrivo al metodo aggiornaschermatatorneo");
         try{
-            BufferedWriter scrivo = new BufferedWriter(new FileWriter(fileName, true));
-            System.out.println(fileName);
+            BufferedWriter scrivo = new BufferedWriter(new FileWriter(codiceTorneo + ".txt", true));
+            System.out.println(codiceTorneo + ".txt");
             scrivo.write(giocatore_vincente + "\n");
             System.out.println(giocatore_vincente + " dentro il try");
             System.out.println("METODO AGGIORNASCHERMATATORNEO Entrato nel try");
@@ -335,16 +369,8 @@ public class ModTorneoController implements Initializable {
             e.printStackTrace();
         }
     }
-
-
-
-
-}
-
-
-
-
-        /*public void salvaTorneo(){
+    /*
+        public void salvaTorneo(){
             String codicePartite;
              String giocatore;
             for(int i=0;i<3;i++){
@@ -384,7 +410,7 @@ public class ModTorneoController implements Initializable {
                 System.exit(0); // Chiude l'applicazione
             }
         }*/
-
+}
 
 
 

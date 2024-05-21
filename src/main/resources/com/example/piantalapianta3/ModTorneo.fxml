@@ -96,7 +96,7 @@
             <Font name="Algerian" size="16.0" />
          </font>
       </Button>
-      <Button alignment="CENTER" contentDisplay="CENTER" layoutX="833.0" layoutY="46.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="202.0" stylesheets="@../../../button.css" text="LEADERBOARD" textAlignment="CENTER" textFill="#0c8e19">
+      <Button alignment="CENTER" contentDisplay="CENTER" layoutX="833.0" layoutY="46.0" mnemonicParsing="false" onAction="#handleLeaderBoard" prefHeight="40.0" prefWidth="202.0" stylesheets="@../../../button.css" text="LEADERBOARD" textAlignment="CENTER" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="16.0" />
          </font>
