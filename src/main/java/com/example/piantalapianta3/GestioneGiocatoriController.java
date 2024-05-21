@@ -79,7 +79,11 @@ public class GestioneGiocatoriController {
             mostraMessaggioErrore("Inserire un username");
         }
         else if (usernameGiocatore.length() > 8){
-            mostraMessaggioErrore("La lunghezza massima dell'username è 8 caratteri");
+            mostraMessaggioErrore("La lunghezza massima dell'username è di 8 caratteri");
+            usernameField.clear();
+        }
+        else if (usernameGiocatore.substring(0,3).equalsIgnoreCase("bot")){
+            mostraMessaggioErrore("L'username non puo' iniziare con 'bot'");
             usernameField.clear();
         }
 

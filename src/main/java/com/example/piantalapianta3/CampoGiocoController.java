@@ -9,7 +9,9 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
-
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 import java.io.*;
 import java.util.*;
 import java.util.Stack;
@@ -78,6 +80,7 @@ public class CampoGiocoController implements Initializable {
     private Label giocatore3;
     @FXML
     private Label codicePartita;
+
     private static boolean finish;
 
     private String codice_partita = AccessoGiocatoriController.getCodice_della_partita();
@@ -109,7 +112,8 @@ public class CampoGiocoController implements Initializable {
             else if (codice_partita.startsWith("T"))
                     initializePartitaTorneo();
             }
-        else if (indiceModalitaPartita == 1) {
+        else if (indiceModalitaPartita == 1 || indiceModalitaPartita == 2) {
+                System.out.println("indice e' "+ indiceModalitaPartita);
                 initializeCaricaPartita();
 
             }
@@ -127,6 +131,7 @@ public class CampoGiocoController implements Initializable {
     public void initializePartitaClassica() {
         listaGiocatoriCampoGioco = AccessoGiocatoriController.getlistaGiocatoriPartita2();
         //Inizializza lo stato dei bottoni
+
         buttonPesca.setVisible(false); // Nascondi il pulsante "Pesca"
         buttonScartare.setVisible(false); // Nascondi il pulsante "Scartare"
         buttonGiocare.setVisible(false); // Nascondi il p
@@ -1285,6 +1290,7 @@ public class CampoGiocoController implements Initializable {
 
 
     public void salvaPartita() {
+        Label label;
         if (giocatoreCorrenteIndex == 0 && !haPescato) {
             Stage confirmationStage = new Stage();
             confirmationStage.initModality(Modality.APPLICATION_MODAL);
@@ -1393,7 +1399,7 @@ public class CampoGiocoController implements Initializable {
             writer.println(getNomeCarta(getPercorsoImmagine(g3_riga5_pos1)));
             writer.println(getNomeCarta(getPercorsoImmagine(g3_riga5_pos2)));
 
-            for(String element : mazzo.getCarteMazzo()) {
+            for (String element : mazzo.getCarteMazzo()) {
                 writer.print(element + ",");
             }
 

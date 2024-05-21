@@ -110,6 +110,7 @@ public class ModTorneoController implements Initializable {
     private void readFileAndSetLabels(String filePath) {
         System.out.println(codiceTorneo);
         try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
+            codiceTorneoLabel.setText(codiceTorneo);
             // LEGGE LE PRIME 18 RIGHE
             for (int i = 0; i < 18; i++) {
                 String line = br.readLine();
@@ -117,6 +118,7 @@ public class ModTorneoController implements Initializable {
                     break;
                 }
                 setLabelText(i, line);
+
             }
 
         } catch (IOException e) {
@@ -127,7 +129,7 @@ public class ModTorneoController implements Initializable {
 
     private void setLabelText(int index, String text) {
         switch (index) {
-            case 0 -> codiceTorneoLabel.setText(text);
+            case 0 -> System.out.println(text);
             case 1 -> giocatore1Label.setText(text);
             case 2 -> giocatore2Label.setText(text);
             case 3 -> giocatore3Label.setText(text);
@@ -157,6 +159,8 @@ public class ModTorneoController implements Initializable {
             labelVincitorePartita2.setText(vincitore);
         else if (vincitore.equals(giocatore7Label.getText()) || vincitore.equals(giocatore8Label.getText()) || vincitore.equals(giocatore9Label.getText()))
             labelVincitorePartita3.setText(vincitore);
+        else if(vincitore.equals("TORNEO SALVATO"))
+            System.out.println("QUESTO è UN TORNEO SALVATO");
     }
 
 
@@ -249,7 +253,7 @@ public class ModTorneoController implements Initializable {
         }
     }
 
-    public static String getCodice() {
+    public static String getCodicePartitaTorneo() {
         return codiceFilePartita;
     }
 
@@ -265,7 +269,7 @@ public class ModTorneoController implements Initializable {
 
             fileWriter.close();
         } catch (IOException e) {
-            System.out.println("An error occurred.");
+            System.out.println("errore.");
             e.printStackTrace();
         }
     }
@@ -353,9 +357,6 @@ public class ModTorneoController implements Initializable {
 
     @FXML
     public void handleLeaderBoard(ActionEvent event) {
-        String nomeVincente = labelVincitoreFinale.getText();
-        ModificaLeaderBoard mod = new ModificaLeaderBoard();
-        mod.aggiornaDatiVincitoreTorneo(nomeVincente);
         try {
             // Carica il file FXML della nuova schermata
             FXMLLoader loader = new FXMLLoader(getClass().getResource("LeaderBoard.fxml"));
@@ -384,17 +385,15 @@ public class ModTorneoController implements Initializable {
                     PrintWriter writer = new PrintWriter(new FileWriter(codicePartita.getText() + ".txt", false));
                     // Scrive i nuovi dati nel file
 
+
+
                     //LISTA GIOCATORI
                     writer.println(g1);
                     writer.println(g2);
                     writer.println(g3);
 
-                    //MANO G1
-                    writer.println(determinaNomeCarta(g1_riga1_pos1)
-                    // Chiude il writer
 
-
-    //                writer.flush();
+                    writer.flush();
                     writer.close();
 
                     System.out.println("SALVATAGGIO ESEGUITO CON SUCCESSO");

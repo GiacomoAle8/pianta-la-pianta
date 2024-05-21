@@ -12,7 +12,8 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class AccessoGiocatoriController {
+public class
+AccessoGiocatoriController {
 
     @FXML
     private TextField codiceField;
@@ -104,6 +105,8 @@ public class AccessoGiocatoriController {
                 e.printStackTrace();
             }
             if (lineCount == 4) {
+                ModificaLeaderBoard leaderBoard = new ModificaLeaderBoard();
+                leaderBoard.aggiornaDatiGiocatori(listaGiocatoriPartita2);
                 try {
                     System.out.println("Caricamento campoGioco.fxml");
                     // Carica la vista del gioco da un file FXML

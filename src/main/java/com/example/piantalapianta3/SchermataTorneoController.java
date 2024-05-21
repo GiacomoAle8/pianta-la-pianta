@@ -82,6 +82,15 @@ public class SchermataTorneoController {
             mostraMessaggioErrore("La lunghezza massima dell'username è 8 caratteri");
             usernameField.clear();
         }
+        else if (usernameGiocatore.length() < 3){
+            mostraMessaggioErrore("La lunghezza minima dell'username è di 3 caratteri");
+            usernameField.clear();
+        }
+        else if (usernameGiocatore.substring(0,3).equalsIgnoreCase("bot")){
+            mostraMessaggioErrore("L'username non puo' iniziare con 'bot'");
+            usernameField.clear();
+        }
+
 
         else {
             Giocatore giocatoreAggiunto = new Giocatore(usernameGiocatore);
@@ -94,6 +103,8 @@ public class SchermataTorneoController {
     // Metodo chiamato quando si fa il logout
     @FXML
     private void logOut(ActionEvent event) {
+        giocatoriTorneo.clear();
+        codiceTorneo = null;
         // Implementa la logica per il logout
         // Ottieni il riferimento al pulsante premuto
         Node sourceNode = (Node) event.getSource();
@@ -182,6 +193,8 @@ public class SchermataTorneoController {
 
     //metodo per tornare indietro
     public void handleBtnIndietro(ActionEvent event) {
+        giocatoriTorneo.clear();
+        codiceTorneo = null;
         // Recupera la finestra attuale
         Stage stageAttuale = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
