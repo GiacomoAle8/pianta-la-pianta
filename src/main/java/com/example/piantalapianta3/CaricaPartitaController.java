@@ -4,6 +4,7 @@
     import javafx.fxml.FXMLLoader;
     import javafx.scene.Parent;
     import javafx.scene.Scene;
+    import javafx.scene.control.Alert;
     import javafx.scene.control.Button;
     import javafx.scene.control.TextField;
     import javafx.stage.Stage;
@@ -25,6 +26,7 @@
         public static List<Partecipante> listaGiocatoriPartita2 = new ArrayList<>();
 
         private static String codicePartita;
+        private int lineCount;
 
         private String codicePartitaGenerato = "";
 
@@ -56,114 +58,6 @@
             }
         }
 
-        public void handleCaricaPartita(ActionEvent event) {
-            codicePartita = codiceField.getText();
-            try {
-                String fileName = codicePartita + ".txt";
-                BufferedReader reader = new BufferedReader(new FileReader(fileName));
-                for (int i = 0; i < 3; i++) {
-                    String nomeGiocatore = (reader.readLine());
-                    Partecipante partecipante;
-                    if (nomeGiocatore.startsWith("Bot")) {
-                        partecipante = new BOT(nomeGiocatore);
-                    } else {
-                        partecipante = new Giocatore(nomeGiocatore);
-                    }
-                    listaGiocatoriPartita2.add(partecipante);
-                    System.out.println(listaGiocatoriPartita2.get(i).getUsername());//si può cancellare
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-
-            try {
-                // Carica la vista del gioco da un file FXML
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("campoGioco.fxml"));
-                Parent root = loader.load();
-
-                // Configura la scena
-                Scene scene = new Scene(root);
-                Stage stage = new Stage();
-                stage.setScene(scene);
-
-                // Chiudi la finestra corrente (AccessoGiocatori)
-                Stage currentStage = (Stage) codiceField.getScene().getWindow();
-                currentStage.close();
-
-                // Mostra la nuova finestra del gioco
-                stage.show();
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }
-        public static String getCodice_della_partita(){
-            return codicePartita;
-        }
-
-    }
-        /*public void controllaCodice() {
-            String codice = codiceField.getText();
-            System.out.println("Codice pass: " + codice);
-            String codiceTrovato = trovaCodice(codice);
-            // Controllo se il codice è stato trovato nel file
-            if (codiceTrovato != null) {
-                codicePartitaGenerato = codiceTrovato;
-            }
-            // Controllo se il codice inserito è corretto
-            if (!codice.equals(codicePartitaGenerato)) {
-                mostraAlertErrore("Codice errato", "Inserisci un codice valido.");
-            } else if (codice.isEmpty()) {
-                mostraAlertErrore("Codice vuoto", "Inserisci un codice valido.");
-            } else if (codice.charAt(0) == 'P') {
-                codice_della_partita = codice;
-                try {
-                    // Carica la vista del gioco da un file FXML
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("campoGioco.fxml"));
-                    Parent root = loader.load();
-
-                    // Configura la scena
-                    Scene scene = new Scene(root);
-                    Stage stage = new Stage();
-                    stage.setScene(scene);
-
-                    // Chiudi la finestra corrente (AccessoGiocatori)
-                    Stage currentStage = (Stage) iniziaPartita.getScene().getWindow();
-                    currentStage.close();
-
-                    // Mostra la nuova finestra del gioco
-                    stage.show();
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            } else {
-                try {
-                    // Carica la vista del gioco da un file FXML
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("ModTorneo.fxml"));
-                    Parent root = loader.load();
-
-                    // Configura la scena
-                    Scene scene = new Scene(root);
-                    Stage stage = new Stage();
-                    stage.setScene(scene);
-
-                    // Chiudi la finestra corrente (AccessoGiocatori)
-                    Stage currentStage = (Stage) iniziaPartita.getScene().getWindow();
-                    currentStage.close();
-
-                    // Mostra la nuova finestra del gioco
-                    stage.show();
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            }
-
-        }
-
-
-        public static String getCodice_della_partita() {
-            return codice_della_partita;
-        }
-
 
         public String trovaCodice(String codiceDaCercare) {
             String codiceTrovato = null;
@@ -174,13 +68,94 @@
                     // Controlla se la linea contiene il codice cercato
                     if (linea.equals(codiceDaCercare)) {
                         codiceTrovato = linea;
+                        System.out.println("CODICE" + codiceTrovato + "TROVATO CON SUCCESSO NELLA LISTA DELLE PARTITE");
                         break;
                     }
                 }
             } catch (IOException e) {
                 System.err.println("Errore durante la lettura del file LISTA DELLE PARTITE.txt: " + e.getMessage());
             }
-            System.out.println(" capirew" + codiceTrovato);
-            System.out.println("CAPIRE" + codiceTrovato);
+            System.out.println("CODICE" + codiceTrovato);
             return codiceTrovato;
-        }*/
+        }
+
+        public void handleCaricaPartita(ActionEvent event) {
+            codicePartita = codiceField.getText();
+            String codiceTrovato = trovaCodice(codicePartita);
+            if (codiceTrovato != null) {
+                codicePartitaGenerato = codiceTrovato;
+            }
+            if (codicePartita.isEmpty()) {
+                mostraAlertErrore("Codice vuoto", "Inserisci un codice valido.");
+            }
+            // Controllo se il codice inserito è corretto
+            else if (!codicePartita.equals(codicePartitaGenerato)) {
+                mostraAlertErrore("Codice errato", "Inserisci un codice valido.");
+            } else if (codicePartita.charAt(0) == 'P') {
+                lineCount = 0;
+
+                try (BufferedReader br = new BufferedReader(new FileReader(codicePartita + ".txt"))) {
+                    while (br.readLine() != null) {
+                        lineCount++;
+                    }
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+                if (lineCount > 4) {
+                    try {
+                        String fileName = codicePartita + ".txt";
+                        BufferedReader reader = new BufferedReader(new FileReader(fileName));
+                        for (int i = 0; i < 3; i++) {
+                            String nomeGiocatore = (reader.readLine());
+                            Partecipante partecipante;
+                            if (nomeGiocatore.startsWith("Bot")) {
+                                partecipante = new BOT(nomeGiocatore);
+                            } else {
+                                partecipante = new Giocatore(nomeGiocatore);
+                            }
+                            listaGiocatoriPartita2.add(partecipante);
+                            System.out.println(listaGiocatoriPartita2.get(i).getUsername());//si può cancellare
+                        }
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+
+                    try {
+                        // Carica la vista del gioco da un file FXML
+                        FXMLLoader loader = new FXMLLoader(getClass().getResource("campoGioco.fxml"));
+                        Parent root = loader.load();
+
+                        // Configura la scena
+                        Scene scene = new Scene(root);
+                        Stage stage = new Stage();
+                        stage.setScene(scene);
+
+                        // Chiudi la finestra corrente (AccessoGiocatori)
+                        Stage currentStage = (Stage) codiceField.getScene().getWindow();
+                        currentStage.close();
+
+                        // Mostra la nuova finestra del gioco
+                        stage.show();
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                } else {
+                    mostraAlertErrore("Partita ancora non iniziata", "La partita non è ancora stata iniziata, per iniziarla si deve accedere alla sezione 'GIOCATORE'");
+                }
+            }
+        }
+
+        public static String getCodice_della_partita(){
+            return codicePartita;
+        }
+
+
+        private void mostraAlertErrore(String titolo, String messaggio) {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle(titolo);
+                alert.setHeaderText(null);
+                alert.setContentText(messaggio);
+                alert.showAndWait();
+        }
+
+    }

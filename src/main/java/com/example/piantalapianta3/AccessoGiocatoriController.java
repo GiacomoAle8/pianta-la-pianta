@@ -180,14 +180,14 @@ public class AccessoGiocatoriController {
                 // Controlla se la linea contiene il codice cercato
                 if (linea.equals(codiceDaCercare)) {
                     codiceTrovato = linea;
+                    System.out.println("CODICE" + codiceTrovato + "TROVATO CON SUCCESSO NELLA LISTA DELLE PARTITE");
                     break;
                 }
             }
         } catch (IOException e) {
             System.err.println("Errore durante la lettura del file LISTA DELLE PARTITE.txt: " + e.getMessage());
         }
-        System.out.println( " capirew"  + codiceTrovato);
-        System.out.println("CAPIRE" + codiceTrovato);
+        System.out.println("CODICE" + codiceTrovato);
         return codiceTrovato;
     }
 
