@@ -27,9 +27,9 @@ public class LeaderBoard implements Initializable {
     @FXML
     private TableColumn<Giocatore, Integer> columnP_Vinte;
     @FXML
-    private TableColumn<Giocatore, Integer> columnT_Giocati;
-    @FXML
     private TableColumn<Giocatore, Integer> columnT_Vinti;
+    @FXML
+    private TableColumn<Giocatore, Integer> columnVittorieTotali;
 
     private ObservableList<Giocatore> giocatori;
     private Stage stage;
@@ -60,8 +60,8 @@ public class LeaderBoard implements Initializable {
         columnP_Vinte.setCellValueFactory(new PropertyValueFactory<>("PartiteVinte"));
         columnP_Giocate.setCellValueFactory(new PropertyValueFactory<>("PartiteGiocate"));
         // Nuove associazioni per le colonne aggiunte
-        columnT_Giocati.setCellValueFactory(new PropertyValueFactory<>("torneiGiocati"));
         columnT_Vinti.setCellValueFactory(new PropertyValueFactory<>("torneiVinti"));
+        columnVittorieTotali.setCellValueFactory(new PropertyValueFactory<>("W totali"));
         TableView.setItems(listaGiocatori);
 
         // Imposta l'ordinamento sulla colonna delle partite vinte
@@ -90,8 +90,8 @@ public class LeaderBoard implements Initializable {
             contenuto.append(giocatore.getUsername()).append("\t")
                     .append(giocatore.getPartiteVinte()).append("\t")
                     .append(giocatore.getPartiteGiocate()).append("\n")
-                    .append(giocatore.getTorneiGiocati()).append("\t")
-                    .append(giocatore.getTorneiVinti()).append("\t");
+                    .append(giocatore.getTorneiVinti()).append("\t")
+                    .append(giocatore.getVittorieTotali()).append("\t");
         }
 
         // Mostra il contenuto in un Alert

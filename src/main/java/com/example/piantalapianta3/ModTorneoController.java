@@ -95,14 +95,14 @@ public class ModTorneoController implements Initializable {
     private List<String> vincitoriPartite = new ArrayList<>();
     private static String fileName = AccessoGiocatoriController.getCodice_della_partita() + ".txt";
 
-   // private static String fileNameTorneoIniziato = CampoGiocoController.getCodiceTorneoIniziato();
+    // private static String fileNameTorneoIniziato = CampoGiocoController.getCodiceTorneoIniziato();
 
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         //if(torneoIniziato == false)
         readFileAndSetLabels(fileName);
-       // else readFileAndSetLabels(fileNameTorneoIniziato);
+        // else readFileAndSetLabels(fileNameTorneoIniziato);
     }
 
     private void readFileAndSetLabels(String filePath) {
@@ -298,12 +298,12 @@ public class ModTorneoController implements Initializable {
 
 
     public static void aggiornaSchermataTorneo(String giocatore_vincente){
-       // torneoIniziato = true;
+        // torneoIniziato = true;
         System.out.println(giocatore_vincente + "prima del try");
         System.out.println("METODO AGGIORNASCHERMATATORNEO arrivo al metodo aggiornaschermatatorneo");
         try{
             BufferedWriter scrivo = new BufferedWriter(new FileWriter(fileName, true));
-        System.out.println(fileName);
+            System.out.println(fileName);
             scrivo.write(giocatore_vincente + "\n");
             System.out.println(giocatore_vincente + " dentro il try");
             System.out.println("METODO AGGIORNASCHERMATATORNEO Entrato nel try");
@@ -315,9 +315,31 @@ public class ModTorneoController implements Initializable {
         System.out.println(giocatore_vincente + "dopo il try");
 
 
-        }
-
     }
+
+    @FXML
+    public void handleLeaderBoard(ActionEvent event) {
+        String nomeVincente = labelVincitoreFinale.getText();
+        ModificaLeaderBoard mod = new ModificaLeaderBoard();
+        mod.aggiornaDatiVincitoreTorneo(nomeVincente);
+        try {
+            // Carica il file FXML della nuova schermata
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("LeaderBoard.fxml"));
+            Parent root = loader.load();
+            // Configura la scena
+            Scene scene = new Scene(root);
+            Stage stage = new Stage();
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+
+
+}
 
 
 

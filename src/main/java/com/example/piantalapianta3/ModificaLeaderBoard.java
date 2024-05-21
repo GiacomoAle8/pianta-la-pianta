@@ -65,8 +65,19 @@ public class ModificaLeaderBoard {
         List<Giocatore> giocatoriCorrenti = caricaLeaderBoardDaFile();
         for (Giocatore giocatore : giocatoriCorrenti){
             if (giocatore.getUsername().equals(nomeVincente)) {
-               giocatore.setPartiteVinte(giocatore.getPartiteVinte()+1);
-               break;
+                giocatore.setPartiteVinte(giocatore.getPartiteVinte()+1);
+                break;
+            }
+        }
+        aggiornaLeaderBoardSuFile(giocatoriCorrenti);
+
+    }
+    public void aggiornaDatiVincitoreTorneo(String nomeVincente){
+        List<Giocatore> giocatoriCorrenti = caricaLeaderBoardDaFile();
+        for (Giocatore giocatore : giocatoriCorrenti){
+            if (giocatore.getUsername().equals(nomeVincente)) {
+                giocatore.setTorneiVinti(giocatore.getTorneiVinti()+1);
+                break;
             }
         }
         aggiornaLeaderBoardSuFile(giocatoriCorrenti);
