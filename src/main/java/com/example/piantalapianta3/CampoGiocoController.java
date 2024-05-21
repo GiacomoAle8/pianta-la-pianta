@@ -974,7 +974,6 @@ public class CampoGiocoController implements Initializable {
                 }
             } else {
                 ModTorneoController.aggiornaSchermataTorneo(getGiocatoreVincente());
-
                 try {
                     // Carica la vista del gioco da un file FXML
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("ModTorneo.fxml"));

@@ -62,6 +62,7 @@ public class ModificaLeaderBoard {
         aggiornaLeaderBoardSuFile(giocatoriCorrenti);
 
     }
+
     public void aggiornaDatiVincitore(String nomeVincente){
         List<Giocatore> giocatoriCorrenti = caricaLeaderBoardDaFile();
         for (Giocatore giocatore : giocatoriCorrenti){

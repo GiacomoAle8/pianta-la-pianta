@@ -32,10 +32,9 @@ public class Giocatore  extends Partecipante {
         this.username = s;
         this.partiteGiocate = i;
         this.partiteVinte = i1;
-        this.VittorieTotali = i2;
-        this.TVinte = i3;
+        this.TVinte = i2;
+        this.VittorieTotali = i3;
     }
-
     public int getPartiteGiocate() {
         return partiteGiocate;
     }
@@ -54,14 +53,15 @@ public class Giocatore  extends Partecipante {
     }
 
     public int getVittorieTotali() {
-        return VittorieTotali = TVinte + partiteVinte;
+        return  getPartiteVinte()+getTorneiVinti();
     }
+    public void setVittorieTotali(int vittorieTotali){this.VittorieTotali = vittorieTotali;}
 
     public int getTorneiVinti() {
         return TVinte;
     }
 
     public String toCSVFormat() {
-        return username + "," + partiteGiocate + "," + partiteVinte + "," + TVinte + "," +VittorieTotali;
+        return username + "," + partiteGiocate + "," + partiteVinte + "," + TVinte + "," + VittorieTotali;
     }
 }

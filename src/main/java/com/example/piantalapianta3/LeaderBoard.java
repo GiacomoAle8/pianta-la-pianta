@@ -29,7 +29,7 @@ public class LeaderBoard implements Initializable {
     @FXML
     private TableColumn<Giocatore, Integer> columnT_Vinti;
     @FXML
-    private TableColumn<Giocatore, Integer> columnVittorieTotali;
+    private TableColumn<Giocatore, Integer> columnV_Totali;
 
     private ObservableList<Giocatore> giocatori;
     private Stage stage;
@@ -61,7 +61,7 @@ public class LeaderBoard implements Initializable {
         columnP_Giocate.setCellValueFactory(new PropertyValueFactory<>("PartiteGiocate"));
         // Nuove associazioni per le colonne aggiunte
         columnT_Vinti.setCellValueFactory(new PropertyValueFactory<>("torneiVinti"));
-        columnVittorieTotali.setCellValueFactory(new PropertyValueFactory<>("W totali"));
+        columnV_Totali.setCellValueFactory(new PropertyValueFactory<>("vittorieTotali"));
         TableView.setItems(listaGiocatori);
 
         // Imposta l'ordinamento sulla colonna delle partite vinte

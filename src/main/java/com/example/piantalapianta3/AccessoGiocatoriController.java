@@ -44,8 +44,7 @@ AccessoGiocatoriController {
         //CampoGiocoController campoGiocoController = new CampoGiocoController(listaGiocatoriPartita2);
         stampaListaGiocatoriPartita();
         controllaCodice();
-        ModificaLeaderBoard leaderBoard = new ModificaLeaderBoard();
-        leaderBoard.aggiornaDatiGiocatori(listaGiocatoriPartita2);
+
     }
 
     public void stampaListaGiocatoriPartita() {
@@ -93,7 +92,6 @@ AccessoGiocatoriController {
         else if (!codice.equals(codicePartitaGenerato)) {
             mostraAlertErrore("Codice errato", "Inserisci un codice valido.");
         } else if (codice.charAt(0) == 'P') {
-
             codice_della_partita = codice;
             lineCount = 0;
 

@@ -146,7 +146,7 @@ public class ModTorneoController implements Initializable {
             case 14 -> setLabelVincitori(text);
             case 15 -> setLabelVincitori(text);
             case 16 -> setLabelVincitori(text);
-            case 17 -> labelVincitoreFinale.setText(text);
+            case 17 -> aggiornaVincitoreTorneo(text);
             default -> throw new IllegalArgumentException("Invalid index: " + index);
         }
     }
@@ -161,6 +161,13 @@ public class ModTorneoController implements Initializable {
             labelVincitorePartita3.setText(vincitore);
         else if(vincitore.equals("TORNEO SALVATO"))
             System.out.println("QUESTO è UN TORNEO SALVATO");
+    }
+    private  void aggiornaVincitoreTorneo(String vincitore){
+        ModificaLeaderBoard modificaLeaderBoard = new ModificaLeaderBoard();
+        if (vincitore.equals(labelVincitorePartita1.getText()) || vincitore.equals(labelVincitorePartita2.getText()) || vincitore.equals(labelVincitorePartita3.getText())){
+            modificaLeaderBoard.aggiornaDatiVincitoreTorneo(vincitore);
+            labelVincitoreFinale.setText(vincitore);
+        }
     }
 
 
@@ -338,6 +345,8 @@ public class ModTorneoController implements Initializable {
     public static void aggiornaSchermataTorneo(String giocatore_vincente){
         // torneoIniziato = true;
         System.out.println(giocatore_vincente + "prima del try");
+        ModificaLeaderBoard modificaLeaderBoard = new ModificaLeaderBoard();
+        modificaLeaderBoard.aggiornaDatiVincitore(giocatore_vincente);
         System.out.println("METODO AGGIORNASCHERMATATORNEO arrivo al metodo aggiornaschermatatorneo");
         try{
             BufferedWriter scrivo = new BufferedWriter(new FileWriter(codiceTorneo + ".txt", true));
