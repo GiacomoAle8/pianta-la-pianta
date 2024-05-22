@@ -87,24 +87,32 @@ public class GestioneGiocatoriController {
             usernameField.clear();
         }
 
-        else {
-            Giocatore giocatoreAggiunto = new Giocatore(usernameGiocatore);
-            listaGiocatoriPartita.add(giocatoreAggiunto);
-            // Aggiorna la label corrispondente alla prossima label
-            switch (prossimaLabel) {
-                case 1:
-                    giocatore1.setText(usernameGiocatore);
-                    break;
-                case 2:
-                    giocatore2.setText(usernameGiocatore);
-                    break;
-                case 3:
-                    giocatore3.setText(usernameGiocatore);
-                    break;
+            if (contains) {
+                mostraMessaggioErrore("L'username scelto è già in utilizzo");
             }
-            prossimaLabel++;
-            usernameField.clear();
-            System.out.println(giocatoreAggiunto.getUsername());
+//        } else if (listaGiocatoriPartita.get(0).getUsername().contains(usernameField.getText())) {
+//            mostraMessaggioErrore("L'username scelto è già in utilizzo");
+//            usernameField.clear();
+            else {
+                Giocatore giocatoreAggiunto = new Giocatore(usernameGiocatore);
+                listaGiocatoriPartita.add(giocatoreAggiunto);
+                // Aggiorna la label corrispondente alla prossima label
+                switch (prossimaLabel) {
+                    case 1:
+                        giocatore1.setText(usernameGiocatore);
+                        break;
+                    case 2:
+                        giocatore2.setText(usernameGiocatore);
+                        break;
+                    case 3:
+                        giocatore3.setText(usernameGiocatore);
+                        break;
+                }
+                prossimaLabel++;
+                usernameField.clear();
+                System.out.println(giocatoreAggiunto.getUsername());
+
+            }
         }
     }
 
@@ -215,8 +223,10 @@ public class GestioneGiocatoriController {
         String nomeFileListaPartite = "LISTA DELLE PARTITE.txt";
 
         try (BufferedWriter writerListaPartite = new BufferedWriter(new FileWriter(nomeFileListaPartite, true))) {
+
             writerListaPartite.write(codicePartita);
-            writerListaPartite.newLine(); // Vai a capo dopo il codice della partita
+            writerListaPartite.newLine();
+
             System.out.println("Codice della partita aggiunto al file: " + nomeFileListaPartite);
         } catch (IOException e) {
             System.err.println("Errore durante l'aggiunta del codice della partita al file: " + e.getMessage());

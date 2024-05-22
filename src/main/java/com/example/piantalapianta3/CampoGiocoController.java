@@ -473,7 +473,6 @@ public class CampoGiocoController implements Initializable {
 
     // Metodo per gestire il gioco di una carta
     public void handleGiocare() {
-        nonGiocata = 0;
         if (haPescato && cartaIngrandita != null) {
             ImageView cartaDaGiocare = null;
             for (ImageView carta : getManoGiocatoreCorrente()) {
@@ -732,6 +731,7 @@ public class CampoGiocoController implements Initializable {
             buttonGiocare.setVisible(false);
             buttonScartare.setVisible(false);
             resetOtherCards(cartaIngrandita);
+            cartaIngrandita=null;
             // Incrementa l'indice del giocatore corrente e verifica se è necessario tornare al primo giocatore
             giocatoreCorrenteIndex = (giocatoreCorrenteIndex + 1) % 3;// listaGiocatoriPartita.size();
             gestisciVisibilitaCarte(giocatoreCorrenteIndex);
@@ -761,25 +761,35 @@ public class CampoGiocoController implements Initializable {
             timeline.play();
             Timeline timeline1 = new Timeline(new KeyFrame(Duration.seconds(3), event -> {
                 if(!finish) {
+                    nonGiocata=0;
                     cartaIngrandita = getManoGiocatoreCorrente()[0];
                     cartaIngrandita.setFitWidth(cartaIngrandita.getFitWidth() * 1.2);
                     cartaIngrandita.setFitHeight(cartaIngrandita.getFitHeight() * 1.2);
                     cardStates.put(cartaIngrandita, true);
                     bot.giocaCarta(buttonGiocare);
 
+                    if(nonGiocata==1) {
+                        resetOtherCards(cartaIngrandita);
+                        cartaIngrandita = null;
+                        cartaIngrandita = getManoGiocatoreCorrente()[1];
+                        bot.giocaCarta(buttonGiocare);
+                    }
+
+                    if(nonGiocata==2) {
+                        resetOtherCards(cartaIngrandita);
+                        cartaIngrandita = null;
+                        cartaIngrandita = getManoGiocatoreCorrente()[2];
+                        bot.giocaCarta(buttonGiocare);
+                    }
                     resetOtherCards(cartaIngrandita);
                     cartaIngrandita = null;
-                    cartaIngrandita = getManoGiocatoreCorrente()[1];
-                    bot.giocaCarta(buttonGiocare);
-                    cartaIngrandita = null;
-                    cartaIngrandita = getManoGiocatoreCorrente()[2];
-                    bot.giocaCarta(buttonGiocare);
-                    cartaIngrandita = null;
 
-                    Random random = new Random();
-                    int i = random.nextInt(3);
-                    cartaIngrandita = getManoGiocatoreCorrente()[i];
-                    bot.scartaCarta(buttonScartare);
+                    if(nonGiocata==3) {
+                        Random random = new Random();
+                        int i = random.nextInt(3);
+                        cartaIngrandita = getManoGiocatoreCorrente()[i];
+                        bot.scartaCarta(buttonScartare);
+                    }
                 }else System.out.println("BLOCCATO");
             }));
             timeline1.play();

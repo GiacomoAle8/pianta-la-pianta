@@ -183,8 +183,10 @@ public class SchermataTorneoController {
         String nomeFileListaPartite = "LISTA DELLE PARTITE.txt";
 
         try (BufferedWriter writerListaPartite = new BufferedWriter(new FileWriter(nomeFileListaPartite, true))) {
+
             writerListaPartite.write(codicePartita);
             writerListaPartite.newLine(); // Vai a capo dopo il codice della partita
+
             System.out.println("Codice della partita aggiunto al file: " + nomeFileListaPartite);
         } catch (IOException e) {
             System.err.println("Errore durante l'aggiunta del codice della partita al file: " + e.getMessage());
