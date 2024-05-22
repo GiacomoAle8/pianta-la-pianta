@@ -93,10 +93,24 @@ public class SchermataTorneoController {
 
 
         else {
-            Giocatore giocatoreAggiunto = new Giocatore(usernameGiocatore);
-            giocatoriTorneo.add(giocatoreAggiunto);
-            usernameField.clear();
-            System.out.println(giocatoreAggiunto.getUsername());
+            boolean contains = false;
+            for (Partecipante partecipante : giocatoriTorneo) {
+                if (partecipante.getUsername().equals(usernameField.getText())) {
+                    contains = true;
+                    break;
+                }
+            }
+
+            if (contains) {
+                mostraMessaggioErrore("L'username scelto è già in utilizzo");
+            }
+            else{
+                Giocatore giocatoreAggiunto = new Giocatore(usernameGiocatore);
+                giocatoriTorneo.add(giocatoreAggiunto);
+                usernameField.clear();
+                System.out.println(giocatoreAggiunto.getUsername());
+            }
+
         }
     }
 

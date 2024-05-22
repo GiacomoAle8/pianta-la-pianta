@@ -167,7 +167,6 @@ public class CampoGiocoController implements Initializable {
         codicePartita.setText(codice_partita_caricata);
         String fileName = codice_partita_caricata + ".txt";
         System.out.println(fileName);
-        //String fileName = "PS676UC.txt";
         ImageView[] arrayManoGiocatori=new ImageView[]{
                 g1_riga1_pos1, g1_riga1_pos2, g1_riga1_pos3,
                 g2_riga1_pos1, g2_riga1_pos2, g2_riga1_pos3,
@@ -454,7 +453,7 @@ public class CampoGiocoController implements Initializable {
                     break;
                 }
             }
-        } else System.out.println("NON TOCCARE");
+        } else System.out.println("Rispetta i turni");
     }
     /*In questo modo, quando una carta viene ingrandita, memorizziamo il riferimento
      a quella carta nella variabile cartaIngrandita. Quando si clicca su "Scartare",

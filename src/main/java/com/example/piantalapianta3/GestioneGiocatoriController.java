@@ -77,15 +77,20 @@ public class GestioneGiocatoriController {
         // Aggiungi giocatori umani alla partita
         else if (usernameGiocatore.isEmpty()) {
             mostraMessaggioErrore("Inserire un username");
-        }
-        else if (usernameGiocatore.length() > 8){
+        } else if (usernameGiocatore.length() > 8) {
             mostraMessaggioErrore("La lunghezza massima dell'username è di 8 caratteri");
             usernameField.clear();
-        }
-        else if (usernameGiocatore.substring(0,3).equalsIgnoreCase("bot")){
+        } else if (usernameGiocatore.substring(0, 3).equalsIgnoreCase("bot")) {
             mostraMessaggioErrore("L'username non puo' iniziare con 'bot'");
             usernameField.clear();
-        }
+        } else {
+            boolean contains = false;
+            for (Partecipante partecipante : listaGiocatoriPartita) {
+                if (partecipante.getUsername().equals(usernameField.getText())) {
+                    contains = true;
+                    break;
+                }
+            }
 
             if (contains) {
                 mostraMessaggioErrore("L'username scelto è già in utilizzo");

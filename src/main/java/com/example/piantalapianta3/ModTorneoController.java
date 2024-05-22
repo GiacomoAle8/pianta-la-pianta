@@ -265,6 +265,7 @@ public class ModTorneoController implements Initializable {
         boolean partitaSalvata=false;
         try (BufferedReader reader = new BufferedReader(new FileReader("LISTA DELLE PARTITE.txt"))) {
             String linea;
+
             while ((linea = reader.readLine()) != null && !linea.isEmpty()) {
                 // Controlla se la linea contiene il codice cercato
 
