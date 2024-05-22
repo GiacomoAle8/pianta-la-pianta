@@ -80,7 +80,7 @@ public class CampoGiocoController implements Initializable {
     private Label giocatore3;
     @FXML
     private Label codicePartita;
-
+    
     private static boolean finish;
 
     private String codice_partita = AccessoGiocatoriController.getCodice_della_partita();
@@ -131,7 +131,7 @@ public class CampoGiocoController implements Initializable {
     public void initializePartitaClassica() {
         listaGiocatoriCampoGioco = AccessoGiocatoriController.getlistaGiocatoriPartita2();
         //Inizializza lo stato dei bottoni
-
+        
         buttonPesca.setVisible(false); // Nascondi il pulsante "Pesca"
         buttonScartare.setVisible(false); // Nascondi il pulsante "Scartare"
         buttonGiocare.setVisible(false); // Nascondi il p
@@ -369,6 +369,7 @@ public class CampoGiocoController implements Initializable {
     }
 
     public void handleiniziaPartita() {
+        buttonSalva.setVisible(true);
 
         // Distribuisci 2 carte casuali ad ogni giocatore
         distribuisciCarte(g1_riga1_pos1, g1_riga1_pos2, g1_riga1_pos3);
@@ -377,7 +378,6 @@ public class CampoGiocoController implements Initializable {
         gestisciVisibilitaCarte(0);
         handleButtonInizia.setVisible(false);
         buttonPesca.setVisible(true); // Mostra il pulsante "Pesca"
-        buttonSalva.setVisible(true);
         // Imposta il primo giocatore come giocatore corrente
         giocatoreCorrenteIndex = 0;
         if (listaGiocatoriCampoGioco.get(giocatoreCorrenteIndex) instanceof BOT) {  // ?
@@ -738,9 +738,11 @@ public class CampoGiocoController implements Initializable {
             //System.out.println(listaGiocatoriCampoGioco.get(giocatoreCorrenteIndex).getUsername());
             haPescato = false; // Resetta il flag dopo che il giocatore ha giocato o scartato una carta
             if (listaGiocatoriCampoGioco.get(giocatoreCorrenteIndex) instanceof BOT) {
-                puoiToccare = false;
-                BOT bot = (BOT) listaGiocatoriCampoGioco.get(giocatoreCorrenteIndex);
-                GiocaBot(bot);
+                if(!finish) {
+                    puoiToccare = false;
+                    BOT bot = (BOT) listaGiocatoriCampoGioco.get(giocatoreCorrenteIndex);
+                    GiocaBot(bot);
+                }else System.out.println("BLOCCATO");
             } else {
                 puoiToccare = true;
             }
@@ -751,35 +753,36 @@ public class CampoGiocoController implements Initializable {
     }
 
     public void GiocaBot(BOT bot) {
+            Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(2), event -> {
+                if(!finish) {
+                    bot.pescaCarta(buttonPesca);
+                }else System.out.println("BLOCCATO");
+            }));
+            timeline.play();
+            Timeline timeline1 = new Timeline(new KeyFrame(Duration.seconds(3), event -> {
+                if(!finish) {
+                    cartaIngrandita = getManoGiocatoreCorrente()[0];
+                    cartaIngrandita.setFitWidth(cartaIngrandita.getFitWidth() * 1.2);
+                    cartaIngrandita.setFitHeight(cartaIngrandita.getFitHeight() * 1.2);
+                    cardStates.put(cartaIngrandita, true);
+                    bot.giocaCarta(buttonGiocare);
 
-        Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(2), event -> {
-            bot.pescaCarta(buttonPesca);
-        }));
-        timeline.play();
-        Timeline timeline1 = new Timeline(new KeyFrame(Duration.seconds(3), event -> {
-            cartaIngrandita = getManoGiocatoreCorrente()[0];
-            cartaIngrandita.setFitWidth(cartaIngrandita.getFitWidth() * 1.2);
-            cartaIngrandita.setFitHeight(cartaIngrandita.getFitHeight() * 1.2);
-            cardStates.put(cartaIngrandita, true);
-            bot.giocaCarta(buttonGiocare);
+                    resetOtherCards(cartaIngrandita);
+                    cartaIngrandita = null;
+                    cartaIngrandita = getManoGiocatoreCorrente()[1];
+                    bot.giocaCarta(buttonGiocare);
+                    cartaIngrandita = null;
+                    cartaIngrandita = getManoGiocatoreCorrente()[2];
+                    bot.giocaCarta(buttonGiocare);
+                    cartaIngrandita = null;
 
-            resetOtherCards(cartaIngrandita);
-            cartaIngrandita = null;
-            cartaIngrandita = getManoGiocatoreCorrente()[1];
-            bot.giocaCarta(buttonGiocare);
-            cartaIngrandita = null;
-            cartaIngrandita = getManoGiocatoreCorrente()[2];
-            bot.giocaCarta(buttonGiocare);
-            cartaIngrandita = null;
-
-            Random random = new Random();
-            int i = random.nextInt(3);
-            cartaIngrandita = getManoGiocatoreCorrente()[i];
-            bot.scartaCarta(buttonScartare);
-        }));
-        timeline1.play();
-
-
+                    Random random = new Random();
+                    int i = random.nextInt(3);
+                    cartaIngrandita = getManoGiocatoreCorrente()[i];
+                    bot.scartaCarta(buttonScartare);
+                }else System.out.println("BLOCCATO");
+            }));
+            timeline1.play();
     }
 
 

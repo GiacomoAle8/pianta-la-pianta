@@ -81,6 +81,7 @@ public class CaricaTorneoController {
     }
 
     public void handleCaricaTorneo(ActionEvent event) {
+        System.out.println("CLICCATO");
         codiceTorneo = codiceField.getText();
         String codiceTrovato = trovaCodice(codiceTorneo);
         if (codiceTrovato != null) {
@@ -92,34 +93,12 @@ public class CaricaTorneoController {
         // Controllo se il codice inserito è corretto
         else if (!codiceTorneo.equals(codiceTorneoGenerato)) {
             mostraAlertErrore("Codice errato", "Inserisci un codice valido.");
-        } else if (codiceTorneo.charAt(0) == 'P') {
-            lineCount = 0;
-
-            try (BufferedReader br = new BufferedReader(new FileReader(codiceTorneo + ".txt"))) {
-                while (br.readLine() != null) {
-                    lineCount++;
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-            if (lineCount > 14) {
-                try {
-                    String fileName = codiceTorneo + ".txt";
-                    BufferedReader reader = new BufferedReader(new FileReader(fileName));
-                    for (int i = 1; i < 10; i++) {
-                        String nomeGiocatore = (reader.readLine());
-                        Partecipante partecipante;
-                        if (nomeGiocatore.startsWith("Bot")) {
-                            partecipante = new BOT(nomeGiocatore);
-                        } else {
-                            partecipante = new Giocatore(nomeGiocatore);
-                        }
-                        listaGiocatoriPartita2.add(partecipante);
-                        System.out.println(listaGiocatoriPartita2.get(i).getUsername());//si può cancellare
-                    }
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
+        }
+        else if (codiceTorneo.charAt(0) == 'P') mostraAlertErrore("Codice Errato", "Devi inserire il codice di un torneo,  non di una partita");
+        else if (leggiPrimaRiga(codiceTorneo + ".txt").equals("TORNEO SALVATO")) {
+           // lineCount = 0;
+            System.out.println("CODICE GIUSTO, INDICE=1");
+            ModTorneoController.indiceTorneo = 1;
 
                 try {
                     // Carica la vista del gioco da un file FXML

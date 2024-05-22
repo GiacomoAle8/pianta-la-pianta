@@ -227,14 +227,20 @@ public class ModTorneoController implements Initializable {
             String linea;
             while ((linea = reader.readLine()) != null && !linea.isEmpty()) {
                 // Controlla se la linea contiene il codice cercato
-                if (linea.equals(fileName)) {
+
+                if (linea.equals(codiceFilePartita)) {
                     String codiceTrovato = linea;
                     System.out.println("CODICE" + codiceTrovato + "TROVATO CON SUCCESSO NELLA LISTA DELLE PARTITE");
-                    CampoGiocoController.indiceModalitaPartita = 2;
+                    if(!partitaTorneoSalvata(fileName)) {
+                        CampoGiocoController.indiceModalitaPartita = 0;
+                    }
+                    else CampoGiocoController.indiceModalitaPartita = 2;
+
                     partitaSalvata=true;
                     break;
                 }
             }
+            reader.close();
         }catch (IOException e) {
                 System.err.println("Errore durante la lettura del file LISTA DELLE PARTITE.txt: " + e.getMessage());
         }
