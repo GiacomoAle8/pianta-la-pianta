@@ -92,7 +92,9 @@
             // Controllo se il codice inserito è corretto
             else if (!codicePartita.equals(codicePartitaGenerato)) {
                 mostraAlertErrore("Codice errato", "Inserisci un codice valido.");
-            } else if (codicePartita.charAt(0) == 'P') {
+            }
+             else if (codicePartita.charAt(0) == 'T') mostraAlertErrore("Codice Errato", "Devi inserire il codice di un torneo,  non di una partita");
+             else if (codicePartita.charAt(0) == 'P') {
                 lineCount = 0;
 
                 try (BufferedReader br = new BufferedReader(new FileReader(codicePartita + ".txt"))) {

@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -104,6 +105,7 @@ public class CampoGiocoController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        buttonSalva.setVisible(false);
         System.out.println(indiceModalitaPartita);
         finish=false;
         if (indiceModalitaPartita == 0){
@@ -113,19 +115,10 @@ public class CampoGiocoController implements Initializable {
                     initializePartitaTorneo();
             }
         else if (indiceModalitaPartita == 1 || indiceModalitaPartita == 2) {
-                System.out.println("indice e' "+ indiceModalitaPartita);
-                initializeCaricaPartita();
+            System.out.println("indice e' " + indiceModalitaPartita);
+            initializeCaricaPartita();
 
-            }
-
-       /* else{
-            System.out.println("numero elementi lista dei giocatori del campo gioco = " + listaGiocatoriCampoGioco.size());
-            giocatore1.setText(listaGiocatoriCaricaPartita.get(0).getUsername());
-            giocatore2.setText(listaGiocatoriCaricaPartita.get(1).getUsername());
-            giocatore3.setText(listaGiocatoriCaricaPartita.get(2).getUsername());
-            codicePartita.setText(codice_partita_caricata);
-
-        }*/
+        }
     }
 
     public void initializePartitaClassica() {
@@ -134,9 +127,8 @@ public class CampoGiocoController implements Initializable {
         
         buttonPesca.setVisible(false); // Nascondi il pulsante "Pesca"
         buttonScartare.setVisible(false); // Nascondi il pulsante "Scartare"
-        buttonGiocare.setVisible(false); // Nascondi il p
-        buttonSalva.setVisible(false);
-        // ulsante "Giocare"
+        buttonGiocare.setVisible(false); // Nascondi il pulsante "giocare"
+        // pulsante "Giocare"
         // Inizializza lo stato delle carte
         initializeCardStates();
         // Inizializza le carte invisibili
@@ -150,6 +142,7 @@ public class CampoGiocoController implements Initializable {
     }
 
     public void initializeCaricaPartita() {
+        buttonSalva.setVisible(true);
         //if("CaricaPartitaController".equals(openedBy)) {
         if(indiceModalitaPartita==1){
             System.out.println("entrato da caricapartita");
@@ -1304,35 +1297,49 @@ public class CampoGiocoController implements Initializable {
     public void salvaPartita() {
         Label label;
         if (giocatoreCorrenteIndex == 0 && !haPescato) {
-            Stage confirmationStage = new Stage();
-            confirmationStage.initModality(Modality.APPLICATION_MODAL);
-            confirmationStage.setTitle("Conferma Salva ed Esci");
+            if (!(listaGiocatoriCampoGioco.get(giocatoreCorrenteIndex) instanceof BOT)) {
+                Stage confirmationStage = new Stage();
+                confirmationStage.initModality(Modality.APPLICATION_MODAL);
+                confirmationStage.setTitle("Conferma Salva ed Esci");
 
 
-            if(!codicePartita.getText().startsWith("PT")) {
-                label =new Label("Vuoi davvero salvare e uscire dal gioco?");
-            }
-            else label = new Label("Vuoi davvero salvare la partita e tornare alla schermata del torneo?");
-            Button btnAnnulla = new Button("Annulla");
-            Button btnSi = new Button("Sì");
+                if (!codicePartita.getText().startsWith("PT")) {
+                    label = new Label("Vuoi davvero salvare e uscire dal gioco?");
+                } else label = new Label("Vuoi davvero salvare la partita e tornare alla schermata del torneo?");
+                Button btnAnnulla = new Button("Annulla");
+                Button btnSi = new Button("Sì");
 
-            btnAnnulla.setOnAction(event -> confirmationStage.close());
-            btnSi.setOnAction(event -> {
+                btnAnnulla.setOnAction(event -> confirmationStage.close());
+                btnSi.setOnAction(event -> {
+                    saveAndExit();
+                    confirmationStage.close();
+                });
+
+                HBox buttonBox = new HBox(10, btnAnnulla, btnSi);
+                VBox vbox = new VBox(10, label, buttonBox);
+                vbox.setSpacing(10);
+                vbox.setStyle("-fx-padding: 10; -fx-alignment: center;");
+
+                Scene scene = new Scene(vbox);
+                confirmationStage.setScene(scene);
+                confirmationStage.showAndWait();
+            } else {
+                finish=true;
                 saveAndExit();
-                confirmationStage.close();
-            });
-
-            HBox buttonBox = new HBox(10, btnAnnulla, btnSi);
-            VBox vbox = new VBox(10, label, buttonBox);
-            vbox.setSpacing(10);
-            vbox.setStyle("-fx-padding: 10; -fx-alignment: center;");
-
-            Scene scene = new Scene(vbox);
-            confirmationStage.setScene(scene);
-            confirmationStage.showAndWait();
-        } else {
+            }
+        }
+                else {
+            mostraAlertErrore("SALVATAGGIO NON RIUSCITO", "per salvare la partita deve essere il turno del primo giocatore e non deve ancora aver pescato");
             System.out.println("per salvare la partita deve essere il turno del primo giocatore e non deve ancora aver pescato");
         }
+    }
+
+    private void mostraAlertErrore(String titolo, String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
     }
 
     private void saveAndExit() {

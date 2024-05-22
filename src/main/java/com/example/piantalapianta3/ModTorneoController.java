@@ -11,6 +11,9 @@ import javafx.scene.control.Label;
 
 import java.io.*;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 import java.util.List;
 import java.util.ArrayList;
 import javafx.fxml.FXML;
@@ -18,6 +21,7 @@ import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
 import java.util.ResourceBundle;
+import javafx.application.Platform;
 
 public class ModTorneoController implements Initializable {
 
@@ -49,16 +53,16 @@ public class ModTorneoController implements Initializable {
     private Label giocatore9Label;
 
     @FXML
-    private Label labelVincitorePartita1;
+    private Label labelVincitorePartita1 = null;
 
     @FXML
-    private Label labelVincitorePartita2;
+    private Label labelVincitorePartita2= null;
 
     @FXML
-    private Label labelVincitorePartita3;
+    private Label labelVincitorePartita3 = null;
 
     @FXML
-    private Label labelVincitoreFinale;
+    private Label labelVincitoreFinale = null;
 
     public static boolean torneoIniziato = false;
 
@@ -88,6 +92,8 @@ public class ModTorneoController implements Initializable {
     private String g3FilePartita;
     private static String fileName;
 
+    public static int indiceTorneo;
+
 
     // Lista dei partecipanti del torneo
     private static List<Partecipante> listaGiocatoriPartita2 = new ArrayList<>(3);
@@ -95,17 +101,51 @@ public class ModTorneoController implements Initializable {
     // Lista per memorizzare gli username dei vincitori delle partite
     private List<String> vincitoriPartite = new ArrayList<>();
 
-    private static String codiceTorneo = AccessoGiocatoriController.getCodice_della_partita();
+    private static String codiceTorneo;
 
     // private static String fileNameTorneoIniziato = CampoGiocoController.getCodiceTorneoIniziato();
 
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        //if(torneoIniziato == false)
-        readFileAndSetLabels(codiceTorneo + ".txt");
-        // else readFileAndSetLabels(fileNameTorneoIniziato);
+        partita4.setVisible(false);
+        System.out.println("Labela numero 1:"+labelVincitorePartita1.getText());
+        System.out.println("LABEL NUMERO 2:"+labelVincitorePartita2.getText());
+        System.out.println(labelVincitorePartita3.getText());
+        System.out.println("INDICE DEL TORNEO" + indiceTorneo);
+        if(indiceTorneo == 0) {
+            codiceTorneo = AccessoGiocatoriController.getCodice_della_partita();
+            readFileAndSetLabels(codiceTorneo + ".txt");
+            setBottoni();
+        }
+        else if(indiceTorneo == 1){
+            codiceTorneo = CaricaTorneoController.getCodice_della_partita();
+            readFileAndSetLabels(codiceTorneo + ".txt");
+            setBottoni();
+
+        }
+        else{
+            System.out.println("ne 0 ne 1");
+        }
     }
+    public void setBottoni(){
+        if(!labelVincitorePartita1.getText().isEmpty()) partita1.setVisible(false);
+        if(!labelVincitorePartita2.getText().isEmpty()) partita2.setVisible(false);
+        if(!labelVincitorePartita3.getText().isEmpty()) partita3.setVisible(false);
+        if(!labelVincitorePartita1.getText().isEmpty() && !labelVincitorePartita2.getText().isEmpty() && !labelVincitorePartita3.getText().isEmpty() && labelVincitoreFinale.getText().isEmpty())
+            partita4.setVisible(true);
+    }
+
+//    public static String leggiPrimaRiga(String nomeFile) {
+//        String primaRiga = null;
+//        try (BufferedReader br = new BufferedReader(new FileReader(nomeFile))) {
+//            primaRiga = br.readLine();
+//        } catch (IOException e) {
+//            e.printStackTrace();
+//        }
+//        return primaRiga;
+//    }
+
 
     private void readFileAndSetLabels(String filePath) {
         System.out.println(codiceTorneo);
@@ -268,6 +308,23 @@ public class ModTorneoController implements Initializable {
         }
     }
 
+    public boolean partitaTorneoSalvata(String nomeFile){
+        boolean partita_salvata = false;
+        int lineCount = 0;
+        try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
+            while (br.readLine() != null) {
+                lineCount++;
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        if (lineCount > 4) {
+            partita_salvata = true;
+
+        }
+        return partita_salvata;
+    }
+
     public static String getCodicePartitaTorneo() {
         return codiceFilePartita;
     }
@@ -387,46 +444,30 @@ public class ModTorneoController implements Initializable {
             e.printStackTrace();
         }
     }
-    /*
-        public void salvaTorneo(){
-            String codicePartite;
-             String giocatore;
-            for(int i=0;i<3;i++){
 
-                String g1 = giocatore1Label.getText();
+    @FXML
+    private void salvaTorneo(){
+            System.out.println(codiceTorneo + ".txt");
+            String newFirstLine = "TORNEO SALVATO";
 
+            try {
+                List<String> lines = Files.readAllLines(Paths.get(codiceTorneo + ".txt"));
 
-                System.out.println(codicePartita.getText());
-                try {
-                    // Apre il file in modalità sovrascrittura
-                    PrintWriter writer = new PrintWriter(new FileWriter(codicePartita.getText() + ".txt", false));
-                    // Scrive i nuovi dati nel file
-
-
-
-                    //LISTA GIOCATORI
-                    writer.println(g1);
-                    writer.println(g2);
-                    writer.println(g3);
-
-
-                    writer.flush();
-                    writer.close();
-
-                    System.out.println("SALVATAGGIO ESEGUITO CON SUCCESSO");
-                } catch (IOException e) {
-                    e.printStackTrace();
+                // Modifica la prima riga
+                if (!lines.isEmpty()) {
+                    lines.set(0, newFirstLine);
                 }
-                //} else {
-                //    System.out.println("per salvare la partita deve essere il turno del primo giocatore e non deve ancora aver pescato");
-                //}
 
-                // Implementa la logica di salvataggio del gioco qui
-                System.out.println("Partita salvata!");
-                System.exit(0); // Chiude l'applicazione
+                // Scrivi nuovamente tutte le righe nel file
+                Files.write(Paths.get(codiceTorneo + ".txt"), lines, StandardOpenOption.TRUNCATE_EXISTING); //StandardOpenOption.TRUNCATE_EXISTING serve a cancellare tutto il vecchio contenuto del file così da essere sicuri che ci sarà solo il nuovo
+
+                System.out.println("La prima riga è stata aggiornata con successo.");
+            } catch (IOException e) {
+                e.printStackTrace();
             }
-        }*/
-}
+        Platform.exit();
 
+        }
+    }
 
 

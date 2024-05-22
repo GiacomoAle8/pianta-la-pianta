@@ -129,17 +129,19 @@ AccessoGiocatoriController {
                 mostraAlertErrore("Partita già iniziata", "La partita è già stata iniziata, per contniuarla l'amministratore deve accedere alla sezione 'CARICA PARTITA'");
             }
         } else if (codice.charAt(0) == 'T') {
+            if (!leggiPrimaRiga(codice + ".txt").equals("TORNEO SALVATO")) {
             codice_della_partita = codice;
-            lineCount = 0;
+            ModTorneoController.indiceTorneo = 0;
+           // lineCount = 0;
 
-            try (BufferedReader br = new BufferedReader(new FileReader(codice + ".txt"))) {
-                while (br.readLine() != null) {
-                    lineCount++;
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-            if (lineCount == 14) {
+//            try (BufferedReader br = new BufferedReader(new FileReader(codice + ".txt"))) {
+//                while (br.readLine() != null) {
+//                    lineCount++;
+//                }
+//            } catch (IOException e) {
+//                e.printStackTrace();
+//            }
+//            if (lineCount == 14) {
                 try {
                     System.out.println("Caricamento ModTorneo.fxml");
                     // Carica la vista del gioco da un file FXML
@@ -166,6 +168,16 @@ AccessoGiocatoriController {
 
         }
             // else mostraAlertErrore("Codice non trovato", "Inserisci un codice valido.");
+    }
+
+    public static String leggiPrimaRiga(String nomeFile) {
+        String primaRiga = null;
+        try (BufferedReader br = new BufferedReader(new FileReader(nomeFile))) {
+            primaRiga = br.readLine();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return primaRiga;
     }
 
     public static String getCodice_della_partita(){

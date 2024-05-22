@@ -32,7 +32,7 @@ public class ModificaLeaderBoard {
                 }
             }
             if (!presente)
-                scrivo.append("\n" + giocatore + "," + 0 + "," + 0 + "," + 0 + "," + 0);
+                scrivo.append(giocatore + "," + 0 + "," + 0 + "," + 0 + "," + 0 + "\n");
 
 
         }
@@ -107,6 +107,7 @@ public class ModificaLeaderBoard {
     private void aggiornaLeaderBoardSuFile(List<Giocatore> giocatori) {
         try (FileWriter writer = new FileWriter("LeaderBoardFile.csv")) {
             for (Giocatore giocatore : giocatori) {
+
                 writer.write(giocatore.toCSVFormat() + "\n");
             }
         } catch (IOException e) {

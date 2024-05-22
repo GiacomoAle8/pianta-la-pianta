@@ -123,6 +123,17 @@ public class CaricaTorneoController {
                 mostraAlertErrore("Torneo ancora non iniziato", "Il torneo non è ancora stao iniziato, per iniziarlo si deve accedere alla sezione 'GIOCATORE'");
             }
         }
+
+
+
+    public static String leggiPrimaRiga(String nomeFile) {
+        String primaRiga = null;
+        try (BufferedReader br = new BufferedReader(new FileReader(nomeFile))) {
+            primaRiga = br.readLine();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return primaRiga;
     }
 
     public static String getCodice_della_partita(){
