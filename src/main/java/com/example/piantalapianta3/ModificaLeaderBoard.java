@@ -49,7 +49,7 @@ public class ModificaLeaderBoard {
             if (partecipante instanceof Giocatore) {
                 Giocatore giocatoreAggiornato = (Giocatore) partecipante;
                 for (Giocatore g : giocatoriCorrenti) {
-                    if (g.getUsername().equals(giocatoreAggiornato.getUsername())) {
+                    if (g.getUsername().equalsIgnoreCase(giocatoreAggiornato.getUsername())) {
                         //Il giocatore è gia presente nella leaderBoard, quindi aggiornami le partite giocate
                         g.setPartiteGiocate(g.getPartiteGiocate() + 1);
                         break;
@@ -66,7 +66,7 @@ public class ModificaLeaderBoard {
     public void aggiornaDatiVincitore(String nomeVincente){
         List<Giocatore> giocatoriCorrenti = caricaLeaderBoardDaFile();
         for (Giocatore giocatore : giocatoriCorrenti){
-            if (giocatore.getUsername().equals(nomeVincente)) {
+            if (giocatore.getUsername().equalsIgnoreCase(nomeVincente)) {
                 giocatore.setPartiteVinte(giocatore.getPartiteVinte()+1);
                 break;
             }
@@ -77,7 +77,7 @@ public class ModificaLeaderBoard {
     public void aggiornaDatiVincitoreTorneo(String nomeVincente){
         List<Giocatore> giocatoriCorrenti = caricaLeaderBoardDaFile();
         for (Giocatore giocatore : giocatoriCorrenti){
-            if (giocatore.getUsername().equals(nomeVincente)) {
+            if (giocatore.getUsername().equalsIgnoreCase(nomeVincente)) {
                 giocatore.setTorneiVinti(giocatore.getTorneiVinti()+1);
                 break;
             }

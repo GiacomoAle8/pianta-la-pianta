@@ -46,7 +46,7 @@ public class loginAmministratoreController {
 
     private boolean authenticate(String username, String password) {
         //Restituisce true se l'autenticazione è riuscita, altrimenti false
-        return username.equals("1") && password.equals("2");
+        return username.equals("admin") && password.equals("Pianta");
     }
 
     private void loadSceltaModalitaPartite() {
@@ -61,10 +61,10 @@ public class loginAmministratoreController {
         }
     }
 
-    // Metodo per gestire il clic del bottone "Indietro"
+
     @FXML
     public void handleBtnIndietro(ActionEvent event) {
-        // Recupera la finestra attuale
+
         Stage stageAttuale = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
         try {

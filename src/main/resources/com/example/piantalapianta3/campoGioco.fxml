@@ -41,24 +41,11 @@
          <children>
             <AnchorPane prefHeight="82.0" prefWidth="278.0" GridPane.columnIndex="3" GridPane.rowIndex="2">
                <children>
-                  <ImageView fx:id="mazzoCarte" fitHeight="84.0" fitWidth="70.0" layoutX="197.0" layoutY="2.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../RetroCarta.png" />
-                     </image>
-                  </ImageView>
                   <Label fx:id="giocatore2" alignment="CENTER" layoutX="83.0" layoutY="80.0" prefHeight="15.0" prefWidth="110.0" text="ooooooooo" textFill="WHITE">
                      <font>
                         <Font name="Algerian" size="18.0" />
                      </font></Label>
-                  <Text fill="#0dff00" layoutX="109.0" layoutY="50.0" stroke="#1b5913" strokeType="OUTSIDE" text="mazzo" textAlignment="CENTER" wrappingWidth="83.13790893554688">
-                     <font>
-                        <Font name="Algerian" size="20.0" />
-                     </font>
-                     <effect>
-                        <Blend mode="COLOR_BURN" />
-                     </effect>
-                  </Text>
-                  <Button fx:id="handleButtonInizia" alignment="CENTER" layoutX="61.0" layoutY="24.0" mnemonicParsing="false" onAction="#handleiniziaPartita" prefWidth="132.0" text="Inizia Partita" />
+                  <Button fx:id="handleButtonInizia" alignment="CENTER" layoutX="34.0" layoutY="14.0" mnemonicParsing="false" onAction="#handleiniziaPartita" prefHeight="55.0" prefWidth="220.0" text="Inizia Partita" />
                </children>
             </AnchorPane>
             <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="5" GridPane.rowIndex="2">
@@ -84,7 +71,7 @@
             </AnchorPane>
             <AnchorPane prefHeight="88.0" prefWidth="321.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
                <children>
-                  <Text fill="#0dff00" layoutX="91.0" layoutY="32.0" stroke="#1b5913" strokeType="OUTSIDE" text="CARTE SCARTATE" textAlignment="CENTER" wrappingWidth="107.93789672851562">
+                  <Text fill="#0dff00" layoutX="71.0" layoutY="29.0" stroke="#1b5913" strokeType="OUTSIDE" text="Mazzo" textAlignment="CENTER" wrappingWidth="107.93789672851562">
                      <font>
                         <Font name="Algerian" size="20.0" />
                      </font>
@@ -92,7 +79,7 @@
                         <Blend mode="COLOR_BURN" />
                      </effect>
                   </Text>
-                  <ImageView fitHeight="84.0" fitWidth="70.0" layoutX="14.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="mazzoCarte" fitHeight="84.0" fitWidth="70.0" layoutX="14.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../RetroCarta.png" />
                      </image>
@@ -497,7 +484,7 @@
             </HBox>
             <AnchorPane prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="6" GridPane.rowIndex="7">
                <children>
-                  <Button fx:id="buttonSalva" alignment="CENTER" contentDisplay="CENTER" layoutX="1.0" layoutY="82.0" mnemonicParsing="false" onAction="#salvaPartita" prefHeight="40.0" prefWidth="130.0" text="SALVA E ESCI" textAlignment="CENTER" wrapText="true">
+                  <Button fx:id="buttonSalva" alignment="CENTER" contentDisplay="CENTER" layoutX="1.0" layoutY="78.0" mnemonicParsing="false" onAction="#salvaPartita" prefHeight="40.0" prefWidth="130.0" text="SALVA E ESCI" textAlignment="CENTER" wrapText="true">
                      <font>
                         <Font size="11.0" />
                      </font>

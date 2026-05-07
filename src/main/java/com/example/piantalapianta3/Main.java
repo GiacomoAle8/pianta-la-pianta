@@ -6,7 +6,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import javafx.scene.Parent;
 
-public class HelloApplication extends Application {
+public class Main extends Application {
     private static Scene scene;
     public static Stage primaryStage;
 
@@ -25,7 +25,7 @@ public class HelloApplication extends Application {
 
     // Metodo per cambiare alla nuova schermata
     public static void changeScene(String fxml) throws IOException {
-        FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("PrimaPagina.fxml"));
+        FXMLLoader loader = new FXMLLoader(Main.class.getResource("PrimaPagina.fxml"));
         scene = new Scene(loader.load());
 
         //primaryStage.setFullScreen(true);

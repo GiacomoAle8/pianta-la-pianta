@@ -12,6 +12,7 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import javafx.scene.control.Button;
 
 public class SchermataTorneoController {
     @FXML
@@ -22,6 +23,7 @@ public class SchermataTorneoController {
     private String codiceTorneo;
     private static List<Partecipante> giocatoriTorneo = new ArrayList<>();
     private final int NUMERO_GIOCATORI_MAX = 9;
+    @FXML private Button buttonAdmin;
 
     // Metodo per generare il codice casuale del torneo
     private String generareCodiceCasuale() {
@@ -47,7 +49,7 @@ public class SchermataTorneoController {
         Random random = new Random();
         StringBuilder codiceCasuale = new StringBuilder();
 
-        // Aggiungi la lettera "P" come primo carattere del codice casuale
+        // Aggiungi le lettere "PT" come primi caratteri del codice casuale
         codiceCasuale.append("PT");
 
         for (int i = 0; i < lunghezzaCodice; i++) {
@@ -64,6 +66,19 @@ public class SchermataTorneoController {
     private void generaCodice() {
         codiceTorneo = generareCodiceCasuale();
         codicePartitaField.setText(codiceTorneo);
+    }
+
+    @FXML
+    private void aggiungiAdmin(){
+        String usernameAdmin = "admin";
+        Giocatore giocatoreAdmin = new Giocatore(usernameAdmin);
+        if (giocatoriTorneo.size() == 9){
+            mostraMessaggioErrore("La partita ha già il numero max di giocatori");
+        }else {
+            giocatoriTorneo.add(giocatoreAdmin);
+        }
+        System.out.println("admin aggiunto");
+        buttonAdmin.setVisible(false);
     }
 
     // Metodo chiamato quando si aggiunge un giocatore al torneo
@@ -89,10 +104,10 @@ public class SchermataTorneoController {
         else if (usernameGiocatore.substring(0,3).equalsIgnoreCase("bot")){
             mostraMessaggioErrore("L'username non puo' iniziare con 'bot'");
             usernameField.clear();
+        } else if(usernameGiocatore.equalsIgnoreCase("admin".trim())){
+            mostraMessaggioErrore("Il tuo username non piò essere 'admin'");
         }
-
-
-        else {
+            else {
             boolean contains = false;
             for (Partecipante partecipante : giocatoriTorneo) {
                 if (partecipante.getUsername().equals(usernameField.getText())) {
@@ -119,27 +134,22 @@ public class SchermataTorneoController {
     private void logOut(ActionEvent event) {
         giocatoriTorneo.clear();
         codiceTorneo = null;
-        // Implementa la logica per il logout
-        // Ottieni il riferimento al pulsante premuto
+        // Ottiene il riferimento al pulsante premuto
         Node sourceNode = (Node) event.getSource();
 
-        // Ottieni il riferimento alla finestra principale (Stage)
+        // Ottiene il riferimento alla finestra principale (Stage)
         Stage stage = (Stage) sourceNode.getScene().getWindow();
 
-        // Carica il file FXML della nuova scena (PrimaPagina.fxml)
         Parent root = null;
         String fxmlFileName = "PrimaPagina.fxml";
 
         try {
-            // Utilizza il percorso relativo al file FXML rispetto al file del controller
             root = FXMLLoader.load(getClass().getResource(fxmlFileName));
         } catch (IOException e) {
             e.printStackTrace();
-            // Gestisci eventuali eccezioni durante il caricamento del nuovo file FXML
+
         }
 
-
-        // Crea una nuova scena con il nuovo layout e la imposta sulla finestra principale
         Scene scene = new Scene(root);
         stage.setScene(scene);
         stage.show();
@@ -181,7 +191,7 @@ public class SchermataTorneoController {
     private void aggiungiBot() {
         // Aggiungi i bot alla partita
         if(giocatoriTorneo.size() < NUMERO_GIOCATORI_MAX) {
-            // Se ci sono giocatori reali, controlla se sono meno di 3 e aggiungi i bot necessari
+            // Se ci sono giocatori reali, controlla se sono meno di 9 e aggiungi i bot necessari
             int numGiocatori = giocatoriTorneo.size();
             int numBotDaAggiungere = NUMERO_GIOCATORI_MAX - numGiocatori;
             for (int i = 0; i < numBotDaAggiungere; i++) {
@@ -245,18 +255,8 @@ public class SchermataTorneoController {
         alert.showAndWait();
     }
 
-    // Metodo per mostrare un messaggio di conferma
-    private void mostraMessaggioConferma(String messaggio) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Conferma");
-        alert.setHeaderText(null);
-        alert.setContentText(messaggio);
-        alert.showAndWait();
-    }
-
     @FXML
     public void CreaTorneoButton() {
-        //   setLeaderboardController(this.leaderboard);
         CreaTorneo1(codiceTorneo, giocatoriTorneo);
     }
 
@@ -278,9 +278,8 @@ public class SchermataTorneoController {
                     for(int i = 0; i<4; i++){
                         writer.write(generareCodiceCasualePartita());
                         writer.newLine();
-                        System.out.println(generareCodiceCasualePartita());
                     }
-                    System.out.println("Partita salvata con successo nel file: " + nomeFile);
+                    System.out.println("Partita "+ nomeFile + " salvata con successo nel file LISTA DELLE PARTITE");
                     aggiungiTorneoAlFileListaPartita(codicePartita);
                     stampaContenutoFile(nomeFile);
                     stampaContenutoFile("LeaderBoardFile.csv");

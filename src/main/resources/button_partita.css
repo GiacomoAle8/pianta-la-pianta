@@ -2,13 +2,13 @@
 
 /* Stile di base per il bottone */
 .button {
-    -fx-background-color: #0c3300; /* Colore di sfondo */
-    -fx-text-fill: #0dff00; /* Colore del testo */
+    -fx-background-color: #9d1f00; /* Colore di sfondo */
+    -fx-text-fill: #ffffff; /* Colore del testo */
     -fx-font-size: 15px; /* Dimensione del testo */
     -fx-font-weight: bold; /* Grassetto */
     -fx-padding: 8px 8px; /* Spaziatura interna */
     -fx-border-width: 2px; /* Spessore del bordo */
-    -fx-border-color: #0dff00; /* Colore del bordo */
+    -fx-border-color: #ffffff; /* Colore del bordo */
     -fx-border-radius: 0px; /* Raggio di arrotondamento degli angoli */
     -fx-cursor: hand; /* Cambio del cursore quando si passa sopra il bottone */
     -fx-font-family: "Algerian"; /* Tipo di carattere del testo */
@@ -16,12 +16,12 @@
 
 /* Stile quando il cursore passa sopra il bottone */
 .button:hover {
-    -fx-background-color: #0dff00; /* Cambio di colore di sfondo */
-    -fx-text-fill: #0c3300; /* Colore del testo */
-    -fx-border-color: #0c3300; /* Colore del bordo */
+    -fx-background-color: #ffffff; /* Cambio di colore di sfondo */
+    -fx-text-fill: #9d1f00; /* Colore del testo */
+    -fx-border-color: #9d1f00; /* Colore del bordo */
 }
 
 /* Stile quando il bottone viene premuto */
 .button:pressed {
-    -fx-background-color: #367C39; /* Cambio di colore di sfondo */
+    -fx-background-color: #ff3a2e; /* Cambio di colore di sfondo */
 }

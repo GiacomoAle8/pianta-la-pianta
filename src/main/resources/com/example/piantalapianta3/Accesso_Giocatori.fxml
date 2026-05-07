@@ -15,12 +15,12 @@
 
 <AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.AccessoGiocatoriController">
    <children>
-      <Button fx:id="iniziaPartita" alignment="CENTER" contentDisplay="CENTER" layoutX="198.0" layoutY="251.0" mnemonicParsing="false" onAction="#iniziaPartita" prefHeight="40.0" prefWidth="202.0" text="INIZIA PARTITA" textAlignment="CENTER" textFill="#0c8e19">
+      <Button fx:id="iniziaPartita" alignment="CENTER" contentDisplay="CENTER" layoutX="198.0" layoutY="238.0" mnemonicParsing="false" onAction="#iniziaPartita" prefHeight="40.0" prefWidth="202.0" text="INIZIA" textAlignment="CENTER" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="16.0" />
          </font>
       </Button>
-      <TextField fx:id="codiceField" alignment="CENTER" layoutX="194.0" layoutY="187.0" prefHeight="26.0" prefWidth="211.0" promptText="CODICE PARTITA">
+      <TextField fx:id="codiceField" alignment="CENTER" layoutX="194.0" layoutY="187.0" prefHeight="26.0" prefWidth="211.0" promptText="CODICE">
          <font>
             <Font name="System Italic" size="12.0" />
          </font>
@@ -33,12 +33,12 @@
             <Blend mode="COLOR_BURN" />
          </effect>
       </Text>
-      <Button fx:id="tornaIndietro" alignment="CENTER" contentDisplay="CENTER" layoutX="392.0" layoutY="354.0" mnemonicParsing="false" onAction="#tornaIndietro" prefHeight="40.0" prefWidth="202.0" text="TORNA INDIETRO" textAlignment="CENTER" textFill="#0c8e19">
+      <Button fx:id="tornaIndietro" alignment="CENTER" contentDisplay="CENTER" layoutX="419.0" layoutY="346.0" mnemonicParsing="false" onAction="#tornaIndietro" prefHeight="40.0" prefWidth="160.8" text="TORNA INDIETRO" textAlignment="CENTER" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="16.0" />
          </font>
       </Button>
-      <Text fill="#0dff00" layoutX="161.0" layoutY="103.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="inserire codice partita" textAlignment="CENTER" wrappingWidth="276.8000366210938">
+      <Text fill="#0dff00" layoutX="139.0" layoutY="103.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="inserire codice partita o torneo" textAlignment="CENTER" wrappingWidth="320.0">
          <font>
             <Font name="Algerian" size="32.0" />
          </font>

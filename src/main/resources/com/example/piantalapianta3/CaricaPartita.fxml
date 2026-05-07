@@ -51,6 +51,14 @@
             <Font name="Algerian" size="16.0" />
          </font>
       </Button>
+      <Text fill="#0dff00" layoutX="14.0" layoutY="32.0" stroke="#208912" strokeType="OUTSIDE" text="CARICA PARTITA" wrappingWidth="148.7999671936036">
+         <font>
+            <Font name="Algerian" size="16.0" />
+         </font>
+         <effect>
+            <Blend mode="COLOR_BURN" />
+         </effect>
+      </Text>
    </children>
    <stylesheets>
       <URL value="@../../../sfondo.css" />

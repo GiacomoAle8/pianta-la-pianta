@@ -36,7 +36,6 @@ public class SceltaModalitaPartiteController {
                 CampoGiocoController.indiceModalitaPartita = 0;
             } else if (event.getSource() == torneoButton) {
                 fxmlFileName = "SchermataTorneo.fxml";
-                // CampoGiocoController.indiceModalitaPartita  = 2;
             } else if (event.getSource() == caricaPartitaButton) {
                 fxmlFileName = "CaricaPartita.fxml";
                 CampoGiocoController.indiceModalitaPartita = 1;
@@ -62,9 +61,7 @@ public class SceltaModalitaPartiteController {
         currentStage.setScene(newScene);
     }
 
-//    public static int getIndice() {
-//        return indice;
-//    }
+
 
     public static void setIndice(int nuovoIndice) {
         indice = nuovoIndice;
@@ -92,7 +89,6 @@ public class SceltaModalitaPartiteController {
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();
-            // Gestisci eventuali eccezioni durante il caricamento del nuovo file FXML
         }
     }
 }

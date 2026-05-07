@@ -17,21 +17,19 @@
     import java.util.List;
 
     public class CaricaPartitaController {
-        private static final String FILE_GIOCATORI = "giocatori.txt"; //Leaderboard
         @FXML
         private TextField codiceField;
         @FXML
         private Button tornaIndietro;
-        @FXML
-        private Button handleCaricaPartita;
+
         public static List<Partecipante> listaGiocatoriPartita2 = new ArrayList<>();
 
         private static String codicePartita;
+
         private int lineCount;
 
         private String codicePartitaGenerato = "";
 
-        // Metodo per ottenere la lista condivisa
         public static List<Partecipante> getlistaGiocatoriPartita2() {
             return listaGiocatoriPartita2;
         }
@@ -39,26 +37,25 @@
         @FXML
         public void tornaIndietro(ActionEvent event) {
             try {
-                // Carica la vista precedente da un file FXML
+
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("PrimaPagina.fxml"));
                 Parent root = loader.load();
 
-                // Configura la scena
+
                 Scene scene = new Scene(root);
                 Stage stage = new Stage();
                 stage.setScene(scene);
 
-                // Chiudi la finestra corrente (AccessoGiocatori)
+
                 Stage currentStage = (Stage) tornaIndietro.getScene().getWindow();
                 currentStage.close();
 
-                // Mostra la nuova finestra della vista precedente
+
                 stage.show();
             } catch (Exception e) {
                 e.printStackTrace();
             }
         }
-
 
         public String trovaCodice(String codiceDaCercare) {
             String codiceTrovato = null;
@@ -80,6 +77,16 @@
             return codiceTrovato;
         }
 
+        public static String leggiPrimaRiga(String nomeFile) {
+            String primaRiga = null;
+            try (BufferedReader br = new BufferedReader(new FileReader(nomeFile))) {
+                primaRiga = br.readLine();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            return primaRiga;
+        }
+
         public void handleCaricaPartita(ActionEvent event) {
             codicePartita = codiceField.getText();
             String codiceTrovato = trovaCodice(codicePartita);
@@ -93,8 +100,9 @@
             else if (!codicePartita.equals(codicePartitaGenerato)) {
                 mostraAlertErrore("Codice errato", "Inserisci un codice valido.");
             }
-             else if (codicePartita.charAt(0) == 'T') mostraAlertErrore("Codice Errato", "Devi inserire il codice di un torneo,  non di una partita");
-             else if (codicePartita.charAt(0) == 'P') {
+             else if (codicePartita.charAt(0) == 'T') mostraAlertErrore("Codice Errato", "Devi inserire il codice di una partita classica, per caricare un torneo andare nella sezione 'CARICA TORNEO'");
+             else if (leggiPrimaRiga(codicePartita + ".txt").equals("PARTITA FINITA")) mostraAlertErrore("PARTITA FINITA", "La partita selezionata è già stata FINITA");
+             else if (codicePartita.startsWith("PC")) {
                 lineCount = 0;
 
                 try (BufferedReader br = new BufferedReader(new FileReader(codicePartita + ".txt"))) {
@@ -117,27 +125,23 @@
                                 partecipante = new Giocatore(nomeGiocatore);
                             }
                             listaGiocatoriPartita2.add(partecipante);
-                            System.out.println(listaGiocatoriPartita2.get(i).getUsername());//si può cancellare
                         }
                     } catch (IOException e) {
                         e.printStackTrace();
                     }
 
                     try {
-                        // Carica la vista del gioco da un file FXML
+
                         FXMLLoader loader = new FXMLLoader(getClass().getResource("campoGioco.fxml"));
                         Parent root = loader.load();
 
-                        // Configura la scena
                         Scene scene = new Scene(root);
                         Stage stage = new Stage();
                         stage.setScene(scene);
 
-                        // Chiudi la finestra corrente (AccessoGiocatori)
                         Stage currentStage = (Stage) codiceField.getScene().getWindow();
                         currentStage.close();
 
-                        // Mostra la nuova finestra del gioco
                         stage.show();
                     } catch (Exception e) {
                         e.printStackTrace();
@@ -145,6 +149,9 @@
                 } else {
                     mostraAlertErrore("Partita ancora non iniziata", "La partita non è ancora stata iniziata, per iniziarla si deve accedere alla sezione 'GIOCATORE'");
                 }
+            }
+             else {
+                 mostraAlertErrore("CODICE ERRATO", "Non puoi caricare una partita di un torneo, per accedervi devi caricare direttamente il torneo");
             }
         }
 
@@ -161,24 +168,18 @@
                 alert.showAndWait();
         }
         public void handleBtnIndietro(ActionEvent event) {
-            // Recupera la finestra attuale
             Stage stageAttuale = (Stage) ((Node) event.getSource()).getScene().getWindow();
             try {
-                // Carica la schermata precedente
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("SceltaModalitaPartite.fxml"));
                 Parent root = loader.load();
 
-                // Crea una nuova scena
                 Scene scene = new Scene(root);
 
-                // Ottieni la finestra della schermata precedente dal loader
                 Stage stagePrecedente = new Stage();
                 stagePrecedente.setScene(scene);
 
-                // Chiudi la finestra attuale
                 stageAttuale.close();
 
-                // Mostra la finestra della schermata precedente
                 stagePrecedente.show();
             } catch (IOException e) {
                 e.printStackTrace();

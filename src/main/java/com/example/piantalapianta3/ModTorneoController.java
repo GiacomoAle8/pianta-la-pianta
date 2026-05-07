@@ -95,24 +95,14 @@ public class ModTorneoController implements Initializable {
     public static int indiceTorneo;
 
 
-    // Lista dei partecipanti del torneo
     private static List<Partecipante> listaGiocatoriPartita2 = new ArrayList<>(3);
 
-    // Lista per memorizzare gli username dei vincitori delle partite
-    private List<String> vincitoriPartite = new ArrayList<>();
-
     private static String codiceTorneo;
-
-    // private static String fileNameTorneoIniziato = CampoGiocoController.getCodiceTorneoIniziato();
-
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         partita4.setVisible(false);
-        System.out.println("Labela numero 1:"+labelVincitorePartita1.getText());
-        System.out.println("LABEL NUMERO 2:"+labelVincitorePartita2.getText());
-        System.out.println(labelVincitorePartita3.getText());
-        System.out.println("INDICE DEL TORNEO" + indiceTorneo);
+        System.out.println("INDICE DEL TORNEO " + indiceTorneo);
         if(indiceTorneo == 0) {
             codiceTorneo = AccessoGiocatoriController.getCodice_della_partita();
             readFileAndSetLabels(codiceTorneo + ".txt");
@@ -122,7 +112,6 @@ public class ModTorneoController implements Initializable {
             codiceTorneo = CaricaTorneoController.getCodice_della_partita();
             readFileAndSetLabels(codiceTorneo + ".txt");
             setBottoni();
-
         }
         else{
             System.out.println("ne 0 ne 1");
@@ -135,17 +124,6 @@ public class ModTorneoController implements Initializable {
         if(!labelVincitorePartita1.getText().isEmpty() && !labelVincitorePartita2.getText().isEmpty() && !labelVincitorePartita3.getText().isEmpty() && labelVincitoreFinale.getText().isEmpty())
             partita4.setVisible(true);
     }
-
-//    public static String leggiPrimaRiga(String nomeFile) {
-//        String primaRiga = null;
-//        try (BufferedReader br = new BufferedReader(new FileReader(nomeFile))) {
-//            primaRiga = br.readLine();
-//        } catch (IOException e) {
-//            e.printStackTrace();
-//        }
-//        return primaRiga;
-//    }
-
 
     private void readFileAndSetLabels(String filePath) {
         System.out.println(codiceTorneo);
@@ -199,21 +177,19 @@ public class ModTorneoController implements Initializable {
             labelVincitorePartita2.setText(vincitore);
         else if (vincitore.equals(giocatore7Label.getText()) || vincitore.equals(giocatore8Label.getText()) || vincitore.equals(giocatore9Label.getText()))
             labelVincitorePartita3.setText(vincitore);
-        else if(vincitore.equals("TORNEO SALVATO"))
-            System.out.println("QUESTO è UN TORNEO SALVATO");
     }
     private  void aggiornaVincitoreTorneo(String vincitore){
         ModificaLeaderBoard modificaLeaderBoard = new ModificaLeaderBoard();
         if (vincitore.equals(labelVincitorePartita1.getText()) || vincitore.equals(labelVincitorePartita2.getText()) || vincitore.equals(labelVincitorePartita3.getText())){
             modificaLeaderBoard.aggiornaDatiVincitoreTorneo(vincitore);
             labelVincitoreFinale.setText(vincitore);
+            torneoFinito();
         }
     }
 
 
     @FXML
     private void handleButtonClick(ActionEvent event) {
-        System.out.println("HAI CLICCATO UN PULSANTE!");
         Button clickedButton = (Button) event.getSource();
         fileName = "";
 
@@ -272,12 +248,14 @@ public class ModTorneoController implements Initializable {
                 if (linea.equals(codiceFilePartita)) {
                     String codiceTrovato = linea;
                     System.out.println("CODICE" + codiceTrovato + "TROVATO CON SUCCESSO NELLA LISTA DELLE PARTITE");
-                    if(!partitaTorneoSalvata(fileName)) {
-                        CampoGiocoController.indiceModalitaPartita = 0;
+                    if(partitaTorneoSalvata(fileName)) {
+                        CampoGiocoController.indiceModalitaPartita = 2;
+                        partitaSalvata = true;
                     }
-                    else CampoGiocoController.indiceModalitaPartita = 2;
+                    else {
+                        CampoGiocoController.indiceModalitaPartita = 0;
 
-                    partitaSalvata=true;
+                    }
                     break;
                 }
             }
@@ -312,7 +290,7 @@ public class ModTorneoController implements Initializable {
     public boolean partitaTorneoSalvata(String nomeFile){
         boolean partita_salvata = false;
         int lineCount = 0;
-        try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(nomeFile))) {
             while (br.readLine() != null) {
                 lineCount++;
             }
@@ -391,43 +369,18 @@ public class ModTorneoController implements Initializable {
         return codiceTorneo;
     }
 
-    public void updateWinnersAndReload() {
-        readFileAndSetLabels(codiceTorneo); // Rilegge il file per aggiornare le etichette
-        reloadTournamentScreen();       // Ricarica la schermata del torneo
-    }
-
-    private void reloadTournamentScreen() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("modTorneo.fxml"));
-            Parent root = loader.load();
-            Stage stage = (Stage) codiceTorneoLabel.getScene().getWindow();
-            stage.setScene(new Scene(root));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-
     public static void aggiornaSchermataTorneo(String giocatore_vincente){
-        // torneoIniziato = true;
-        System.out.println(giocatore_vincente + "prima del try");
+
         ModificaLeaderBoard modificaLeaderBoard = new ModificaLeaderBoard();
         modificaLeaderBoard.aggiornaDatiVincitore(giocatore_vincente);
-        System.out.println("METODO AGGIORNASCHERMATATORNEO arrivo al metodo aggiornaschermatatorneo");
         try{
             BufferedWriter scrivo = new BufferedWriter(new FileWriter(codiceTorneo + ".txt", true));
             System.out.println(codiceTorneo + ".txt");
             scrivo.write(giocatore_vincente + "\n");
-            System.out.println(giocatore_vincente + " dentro il try");
-            System.out.println("METODO AGGIORNASCHERMATATORNEO Entrato nel try");
             scrivo.close();
         }catch (IOException e){
-            System.out.println("METODO AGGIORNASCHERMATATORNEO errore nella lettura file");
             e.printStackTrace();
         }
-        System.out.println(giocatore_vincente + "dopo il try");
-
-
     }
 
     @FXML
@@ -437,6 +390,21 @@ public class ModTorneoController implements Initializable {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("LeaderBoard.fxml"));
             Parent root = loader.load();
             // Configura la scena
+            Scene scene = new Scene(root);
+            Stage stage = new Stage();
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    public void handleRegole(ActionEvent event) {
+        try {
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("Regole.fxml"));
+            Parent root = loader.load();
             Scene scene = new Scene(root);
             Stage stage = new Stage();
             stage.setScene(scene);
@@ -469,6 +437,28 @@ public class ModTorneoController implements Initializable {
         Platform.exit();
 
         }
+    @FXML
+    private void torneoFinito(){
+        System.out.println(codiceTorneo + ".txt");
+        String newFirstLine = "TORNEO FINITO";
+
+        try {
+            List<String> lines = Files.readAllLines(Paths.get(codiceTorneo + ".txt"));
+
+            // Modifica la prima riga
+            if (!lines.isEmpty()) {
+                lines.set(0, newFirstLine);
+            }
+
+            // Scrivi nuovamente tutte le righe nel file
+            Files.write(Paths.get(codiceTorneo + ".txt"), lines, StandardOpenOption.TRUNCATE_EXISTING); //StandardOpenOption.TRUNCATE_EXISTING serve a cancellare tutto il vecchio contenuto del file così da essere sicuri che ci sarà solo il nuovo
+
+            System.out.println("La prima riga è stata aggiornata con successo.");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
     }
+}
 
 

@@ -1,6 +1,5 @@
 package com.example.piantalapianta3;
 
-import javafx.scene.image.ImageView;
 
 public class Imprevisto extends Carta {
 

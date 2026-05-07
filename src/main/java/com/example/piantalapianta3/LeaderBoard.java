@@ -30,11 +30,6 @@ public class LeaderBoard implements Initializable {
     private TableColumn<Giocatore, Integer> columnT_Vinti;
     @FXML
     private TableColumn<Giocatore, Integer> columnV_Totali;
-
-    private ObservableList<Giocatore> giocatori;
-    private Stage stage;
-    private Scene scene;
-    private Parent root;
     private ArrayList<Giocatore> GIOCATORI = new ArrayList<Giocatore>();
 
     @Override
@@ -64,41 +59,9 @@ public class LeaderBoard implements Initializable {
         columnV_Totali.setCellValueFactory(new PropertyValueFactory<>("vittorieTotali"));
         TableView.setItems(listaGiocatori);
 
-        // Imposta l'ordinamento sulla colonna delle partite vinte
-        TableView.getSortOrder().add(columnP_Vinte);
-        columnP_Vinte.setSortType(TableColumn.SortType.DESCENDING); // Ordine decrescente
+        // Imposta l'ordinamento sulla colonna delle Vittorie Totali
+        TableView.getSortOrder().add(columnV_Totali);
+        columnV_Totali.setSortType(TableColumn.SortType.DESCENDING); // Ordine decrescente
         TableView.sort();
-    }
-
-
-    // Metodo per visualizzare il contenuto del file
-    // Metodo per visualizzare il contenuto della TableView in un Alert
-    @FXML
-    public void visualizzaContenutoTableView() {
-        ObservableList<TableColumn<Giocatore, ?>> colonne = TableView.getColumns();
-        StringBuilder contenuto = new StringBuilder();
-
-        // Recupera il nome delle colonne
-        for (TableColumn<Giocatore, ?> colonna : colonne) {
-            contenuto.append(colonna.getText()).append("\t");
-        }
-        contenuto.append("\n");
-
-        // Recupera i dati della TableView
-        ObservableList<Giocatore> righe = TableView.getItems();
-        for (Giocatore giocatore : righe) {
-            contenuto.append(giocatore.getUsername()).append("\t")
-                    .append(giocatore.getPartiteVinte()).append("\t")
-                    .append(giocatore.getPartiteGiocate()).append("\n")
-                    .append(giocatore.getTorneiVinti()).append("\t")
-                    .append(giocatore.getVittorieTotali()).append("\t");
-        }
-
-        // Mostra il contenuto in un Alert
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Contenuto della LeaderBoard");
-        alert.setHeaderText(null);
-        alert.setContentText(contenuto.toString());
-        alert.showAndWait();
     }
 }

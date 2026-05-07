@@ -38,7 +38,7 @@
             <Font name="Algerian" size="14.0" />
          </font>
       </Button>
-      <Text fill="#0dff00" layoutX="125.0" layoutY="54.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="PANNELLO AMMINISTRAZIONE" textAlignment="CENTER" wrappingWidth="349.6000160217286">
+      <Text fill="#0dff00" layoutX="125.0" layoutY="54.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="SCELTA MODALITà DI GIOCO" textAlignment="CENTER" wrappingWidth="349.6000160217286">
          <font>
             <Font name="Algerian" size="36.0" />
          </font>
@@ -46,12 +46,12 @@
             <Blend mode="COLOR_BURN" />
          </effect>
       </Text>
-      <Button fx:id="gestisciGiocatori" layoutX="200.0" layoutY="346.0" mnemonicParsing="false" onAction="#cambiaScena" prefHeight="40.0" prefWidth="200.0" text="gestisci giocatore" textFill="#0c8e19">
+      <Button fx:id="gestisciGiocatori" layoutX="200.0" layoutY="346.0" mnemonicParsing="false" onAction="#cambiaScena" prefHeight="40.0" prefWidth="200.0" text="amministrazione" textFill="#0c8e19">
          <font>
             <Font name="Algerian" size="14.0" />
          </font>
       </Button>
-      <Button fx:id="logoutButton" layoutX="475.0" layoutY="345.0" mnemonicParsing="false" onAction="#HandlelogOut" prefWidth="100.0" text="Logout" textFill="#0c8e19" underline="true">
+      <Button fx:id="logoutButton" layoutX="475.0" layoutY="346.0" mnemonicParsing="false" onAction="#HandlelogOut" prefWidth="100.0" text="Logout" textFill="#0c8e19" underline="true">
          <font>
             <Font name="Algerian" size="16.0" />
          </font>

@@ -6,6 +6,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
@@ -33,13 +34,12 @@ public class GestioneGiocatoriController {
     @FXML
     Label giocatore3;
     private int prossimaLabel = 1;
-
+    @FXML
+    private Button buttonAdmin;
     @FXML
     public void generaCodice() {
         codicePartitaGenerato = generareCodiceCasuale();
         codicePartitaField.setText(codicePartitaGenerato);
-        // Stampa il valore di codicePartitaGenerato per il debug
-        System.out.println("Codice partita generato: " + codicePartitaGenerato);
     }
 
     public String generareCodiceCasuale() {
@@ -48,7 +48,7 @@ public class GestioneGiocatoriController {
         Random random = new Random();
         StringBuilder codiceCasuale = new StringBuilder();
 
-        // Aggiungi la lettera "P" come primo carattere del codice casuale
+        // Aggiungi la lettera "PC" come primo carattere del codice casuale
         codiceCasuale.append("PC");
 
         for (int i = 0; i < lunghezzaCodice; i++) {
@@ -68,6 +68,26 @@ public class GestioneGiocatoriController {
     }
 
     @FXML
+    private void aggiungiAdmin(){
+        String usernameAdmin = "admin";
+        Giocatore giocatoreAdmin = new Giocatore(usernameAdmin);
+        if (listaGiocatoriPartita.size() == MAX_GIOCATORI){
+            mostraMessaggioErrore("La partita ha già il numero max di giocatori");
+        }else {
+            listaGiocatoriPartita.add(giocatoreAdmin);
+            if(giocatore1.getText().equalsIgnoreCase("aggiungi")){
+                giocatore1.setText(usernameAdmin);
+                prossimaLabel++;
+            }else if (giocatore2.getText().equalsIgnoreCase( "aggiungi")){
+                giocatore2.setText(usernameAdmin);
+                prossimaLabel++;
+            }else giocatore3.setText(usernameAdmin);
+        }
+        System.out.println("Admin aggiunto");
+        buttonAdmin.setVisible(false);
+    }
+
+    @FXML
     private void aggiungiAllaPartita() {
         usernameGiocatore = usernameField.getText().trim();
         if (listaGiocatoriPartita.size() == MAX_GIOCATORI) {
@@ -83,21 +103,20 @@ public class GestioneGiocatoriController {
         } else if (usernameGiocatore.substring(0, 3).equalsIgnoreCase("bot")) {
             mostraMessaggioErrore("L'username non puo' iniziare con 'bot'");
             usernameField.clear();
-        } else {
+        }else if(usernameGiocatore.equalsIgnoreCase("admin".trim())){
+            mostraMessaggioErrore("Il tuo username non piò essere 'admin'");
+        }
+        else {
             boolean contains = false;
             for (Partecipante partecipante : listaGiocatoriPartita) {
-                if (partecipante.getUsername().equals(usernameField.getText())) {
+                if (partecipante.getUsername().equalsIgnoreCase(usernameField.getText())) {
                     contains = true;
                     break;
                 }
             }
-
             if (contains) {
                 mostraMessaggioErrore("L'username scelto è già in utilizzo");
             }
-//        } else if (listaGiocatoriPartita.get(0).getUsername().contains(usernameField.getText())) {
-//            mostraMessaggioErrore("L'username scelto è già in utilizzo");
-//            usernameField.clear();
             else {
                 Giocatore giocatoreAggiunto = new Giocatore(usernameGiocatore);
                 listaGiocatoriPartita.add(giocatoreAggiunto);
@@ -150,30 +169,23 @@ public class GestioneGiocatoriController {
             } else mostraMessaggioErrore("La partita ha già il numero massimo di giocatori");
         }
 
-    // Metodo per impostare il riferimento al controller della LeaderBoard
     @FXML
     public void CreaPartitaButton() {
-        setLeaderboardController(this.leaderboard);
         CreaPartita(codicePartitaGenerato, listaGiocatoriPartita);
-    }
-
-    private void setLeaderboardController(LeaderBoard leaderboard) {
-        this.leaderboard = leaderboard;
     }
 
     // Metodo per creare e salvare un file di testo con il codice della partita e l'elenco dei giocatori
     public void CreaPartita(String codicePartita, List<Partecipante> giocatori) {
-            if (codicePartita != null && giocatori.size() == MAX_GIOCATORI) {
-                if(!cercaCodice(codicePartita)) {
+        if (codicePartita != null && giocatori.size() == MAX_GIOCATORI) {
+            if(!cercaCodice(codicePartita)) {
                 String nomeFile = codicePartita + ".txt"; // Nome del file basato sul codice della partita
-
                 try (BufferedWriter writer = new BufferedWriter(new FileWriter(nomeFile))) {
                     //scrittura dei dati su file
                     writer.write(codicePartita);
-                    writer.newLine(); // Vai a capo dopo il codice della partita
+                    writer.newLine();
                     for (Partecipante giocatore : giocatori) {
                         writer.write(giocatore.getUsername());
-                        writer.newLine(); // Vai a capo dopo il codice della partita
+                        writer.newLine();
                         new ModificaLeaderBoard().aggiungiGiocatoreLeaderBoard(giocatore.getUsername());
                     }
                     System.out.println("Partita salvata con successo nel file: " + nomeFile);
@@ -262,31 +274,25 @@ public class GestioneGiocatoriController {
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();
-            // Gestisci eventuali eccezioni durante il caricamento del nuovo file FXML
         }
     }
 
     public void handleBtnIndietro(ActionEvent event) {
         listaGiocatoriPartita.clear();
         codicePartitaGenerato = null;
-        // Recupera la finestra attuale
+
         Stage stageAttuale = (Stage) ((Node) event.getSource()).getScene().getWindow();
         try {
-            // Carica la schermata precedente
             FXMLLoader loader = new FXMLLoader(getClass().getResource("SceltaModalitaPartite.fxml"));
             Parent root = loader.load();
 
-            // Crea una nuova scena
             Scene scene = new Scene(root);
 
-            // Ottieni la finestra della schermata precedente dal loader
             Stage stagePrecedente = new Stage();
             stagePrecedente.setScene(scene);
 
-            // Chiudi la finestra attuale
             stageAttuale.close();
 
-            // Mostra la finestra della schermata precedente
             stagePrecedente.show();
         } catch (IOException e) {
             e.printStackTrace();

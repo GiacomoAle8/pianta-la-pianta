@@ -10,22 +10,25 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-
+import javafx.application.Application;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.stage.Stage;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Scanner;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.Files;
+import java.io.IOException;
 
 public class EliminaModificaGiocatore {
     @FXML
     private TextField nomeGiocatoreTextField;
     @FXML
-    private TextField nuovoNomeGiocatoreTextField;
-    @FXML
     private Button eliminaGiocatoreButton;
-    @FXML
-    private Button aggiornaNome;
     @FXML
     private Button cambiaScenaButton;
     @FXML
@@ -56,78 +59,75 @@ public class EliminaModificaGiocatore {
 
     // Metodo per eliminare un giocatore dalla leaderboa
     public void eliminaGiocatore(String nomeGiocatore) {
-        Iterator<Giocatore> iterator = giocatoriCorrenti.iterator();
+    Iterator<Giocatore> iterator = giocatoriCorrenti.iterator();
+    boolean nomeTrovato = false;
         while (iterator.hasNext()) {
             Giocatore giocatore = iterator.next();
-            if (giocatore.getUsername().equals(nomeGiocatore)) {
-                iterator.remove(); // Usa l'iteratore per rimuovere l'elemento in modo sicuro
+             if (giocatore.getUsername().equalsIgnoreCase(nomeGiocatore)) {
+                 iterator.remove(); // Usa l'iteratore per rimuovere l'elemento in modo sicuro
+                 mostraInfo("ELIMINAZIONE CONFERMATA", "Il giocatore è stato eliminato con successo");
+                 nomeTrovato = true;
             }
+        }
+        if(!nomeTrovato){
+            mostraAlertErrore("ERRORE!", "Non esiste un giocatore con questo username");
         }
         aggiornaLeaderBoardSuFile(giocatoriCorrenti);
     }
 
-    public void eliminaPartita( String parolaDaRimuovere) {
+    public void eliminaPartita(String parolaDaRimuovere) {
+        boolean partitaTrovata = false;
         List<String> righeModificate = new ArrayList<>();
+        if (!partitaDaEliminare.getText().startsWith("PT")) {
+            // Leggi il file e modifica le righe
+            try (BufferedReader reader = new BufferedReader(new FileReader("LISTA DELLE PARTITE.txt"))) {
+                String riga;
+                while ((riga = reader.readLine()) != null) {
+                    if (!riga.contains(parolaDaRimuovere)) {
+                        righeModificate.add(riga);
+                    }
+                    else{
+                        eliminaFile(parolaDaRimuovere + ".txt");
+                        partitaTrovata = true;
 
-        // Leggi il file e modifica le righe
-        try (BufferedReader reader = new BufferedReader(new FileReader("LISTA DELLE PARTITE.txt"))) {
-            String riga;
-            while ((riga = reader.readLine()) != null) {
-                if (!riga.contains(parolaDaRimuovere)) {
-                    righeModificate.add(riga);
+                    }
+                }
+                reader.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+
+            if(partitaTrovata) {
+                // Scrive il file con le righe modificate
+                try (BufferedWriter writer = new BufferedWriter(new FileWriter("LISTA DELLE PARTITE.txt"))) {
+                    for (String riga : righeModificate) {
+                        writer.write(riga);
+                        writer.newLine();
+                    }
+                    writer.close();
+                    mostraInfo("ELIMINAZIONE CONFERMATA", "La partita è stata eliminata con successo");
+                } catch (IOException e) {
+                    e.printStackTrace();
                 }
             }
-            reader.close();
-        } catch (IOException e) {
-            e.printStackTrace();
+            else mostraAlertErrore("ERRORE", "Non esiste una partita con questo codice.");
         }
-
-        // Scrivi il file con le righe modificate
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter("LISTA DELLE PARTITE.txt"))) {
-            for (String riga : righeModificate) {
-                writer.write(riga);
-                writer.newLine();
-            }
-            writer.close();
-        } catch (IOException e) {
-            e.printStackTrace();
+        else {
+            mostraAlertErrore("ERRORE","Non puoi eliminare una partita appartenente a un torneo. Per farlo dovrai eliminare direttamente il torneo.");
         }
 
     }
 
-
-
-
-//    // Metodo per modificare il nome di un giocatore nella leaderboard
-//    @FXML public void aggiornaNomeButtonClicked(){
-//        String nomeGiocatore = nomeGiocatoreTextField.getText();
-//        System.out.println(nomeGiocatore);
-//        String nuovoNomeGiocatore = nuovoNomeGiocatoreTextField.getText();
-//        System.out.println(nuovoNomeGiocatore);
-//        modificaNomeGiocatore(nomeGiocatore,nuovoNomeGiocatore);
-//    }
-
-
-//    @FXML public void modificaNomeGiocatore(String vecchioNome, String nuovoNome) {
-//        ModificaLeaderBoard modificaLeaderBoard = new ModificaLeaderBoard();
-//        List<Giocatore> giocatoriCorrenti = modificaLeaderBoard.caricaLeaderBoardDaFile();
-//        Iterator<Giocatore> iterator = giocatoriCorrenti.iterator();
-//        while (iterator.hasNext()) {
-//            Giocatore giocatore = iterator.next();
-//            if (giocatore.getUsername().equals(vecchioNome)) {
-//                giocatore.setUsername(nuovoNome);
-//                System.out.println(giocatore.getUsername());
-//            }
-//        }
-//        aggiornaLeaderBoardSuFile( giocatoriCorrenti.iterator());
-//        LeaderBoard leaderBoard = new LeaderBoard();
-//        //leaderBoard.refreshTableView(giocatoriCorrenti);
-//
-//
-//        // modificaLeaderBoard.caricaLeaderBoardDaFile();
-//    }
-
-    // Metodo per caricare i dati della leaderboard da file
+    private void eliminaFile(String nomeFile){
+        Path path = Paths.get(nomeFile);
+        try{
+            Files.delete(path);
+            System.out.println("File partita eliminato con successo");
+        }
+        catch(IOException e){
+            System.out.println("Errore nell'eliminazione del file" + e.getMessage());
+        }
+    }
 
 
     // Metodo per aggiornare i dati della leaderboard su file
@@ -164,29 +164,42 @@ public class EliminaModificaGiocatore {
     }
 
     public void handleBtnIndietro(ActionEvent event) {
-        // Recupera la finestra attuale
+
         Stage stageAttuale = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
         try {
-            // Carica la schermata precedente
+
             FXMLLoader loader = new FXMLLoader(getClass().getResource("SceltaModalitaPartite.fxml"));
             Parent root = loader.load();
 
-            // Crea una nuova scena
+
             Scene scene = new Scene(root);
 
-            // Ottieni la finestra della schermata precedente dal loader
             Stage stagePrecedente = new Stage();
             stagePrecedente.setScene(scene);
 
-            // Chiudi la finestra attuale
             stageAttuale.close();
 
-            // Mostra la finestra della schermata precedente
             stagePrecedente.show();
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public void mostraInfo(String titolo, String messaggio) {
+        Alert alert = new Alert(AlertType.INFORMATION);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
+    }
+
+    private void mostraAlertErrore(String titolo, String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(titolo);
+        alert.setHeaderText(null);
+        alert.setContentText(messaggio);
+        alert.showAndWait();
     }
 
 }

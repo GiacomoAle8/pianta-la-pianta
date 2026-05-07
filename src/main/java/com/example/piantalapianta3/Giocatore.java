@@ -51,14 +51,12 @@ public class Giocatore  extends Partecipante {
     public int getPartiteVinte() {
         return partiteVinte;
     }
-
-    public int getVittorieTotali() {
-        return  getPartiteVinte()+getTorneiVinti();
-    }
-    public void setVittorieTotali(int vittorieTotali){this.VittorieTotali = vittorieTotali;}
-
     public int getTorneiVinti() {
         return TVinte;
+    }
+
+    public int getVittorieTotali() {
+        return getPartiteVinte() + getTorneiVinti();
     }
 
     public String toCSVFormat() {

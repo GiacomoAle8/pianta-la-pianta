@@ -14,10 +14,6 @@ public class CartaInvisibile {
         return this.id;
     }
 
-    /*public ImageView getImageView() {
-        return this.imageView;
-    }*/
-
     private String determinaPercorsoImmagineInvisibile(String nomeCarta) {
         switch (nomeCarta) {
             case "ACQUA":

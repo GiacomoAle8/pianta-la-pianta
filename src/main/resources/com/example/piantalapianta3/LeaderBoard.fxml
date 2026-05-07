@@ -13,7 +13,7 @@
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" stylesheets="@../../../sfondo_pag_iniziale.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.piantalapianta3.LeaderBoard">
    <children>
-      <Text fill="#0dff00" layoutX="106.0" layoutY="130.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="leaderboard" textAlignment="CENTER" wrappingWidth="439.2000610351563">
+      <Text fill="#0dff00" layoutX="106.0" layoutY="122.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="leaderboard" textAlignment="CENTER" wrappingWidth="439.2000610351563">
          <font>
             <Font name="Algerian" size="58.0" />
          </font>
@@ -21,7 +21,7 @@
             <Blend mode="COLOR_BURN" />
          </effect>
       </Text>
-      <TableView fx:id="TableView" editable="true" fixedCellSize="0.0" layoutX="49.5" layoutY="149.5" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="250.0" prefWidth="552.0" stylesheets="@../../../leaderboard.css">
+      <TableView fx:id="TableView" editable="true" fixedCellSize="0.0" layoutX="25.0" layoutY="135.0" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="250.0" prefWidth="550.0" stylesheets="@../../../leaderboard.css">
         <columns>
           <TableColumn fx:id="columnUsername" prefWidth="111.0" text="Username " />
           <TableColumn fx:id="columnP_Giocate" prefWidth="110.0" text="partite g." />
@@ -33,21 +33,6 @@
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
       </TableView>
-      <ImageView fitHeight="25.0" fitWidth="35.0" layoutX="20.0" layoutY="188.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../../medaglia_primo_posto.png" />
-         </image>
-      </ImageView>
-      <ImageView fitHeight="25.0" fitWidth="35.0" layoutX="20.0" layoutY="220.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../../medaglia_secondo_posto.png" />
-         </image>
-      </ImageView>
-      <ImageView fitHeight="25.0" fitWidth="35.0" layoutX="20.0" layoutY="252.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../../medaglia_terzo_posto.png" />
-         </image>
-      </ImageView>
       <Text fill="#0dff00" layoutX="30.0" layoutY="66.0" stroke="#208912" strokeType="OUTSIDE" strokeWidth="4.0" text="S.P.A.C.C.A." textAlignment="CENTER" wrappingWidth="346.4000465393067">
          <font>
             <Font name="Algerian" size="58.0" />

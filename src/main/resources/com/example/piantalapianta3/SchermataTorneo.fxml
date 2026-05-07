@@ -78,6 +78,11 @@
             <Font name="Algerian" size="16.0" />
          </font>
       </Button>
+      <Button fx:id="buttonAdmin" layoutX="40.0" layoutY="239.0" mnemonicParsing="false" onAction="#aggiungiAdmin" prefWidth="132.0" stylesheets="@../../../button_rotondi.css" text="admin" wrapText="true">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Button>
     </children>
    <stylesheets>
       <URL value="@../../../sfondo.css" />

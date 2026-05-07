@@ -17,47 +17,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CaricaTorneoController {
-    private static final String FILE_GIOCATORI = "giocatori.txt"; //Leaderboard
     @FXML
     private TextField codiceField;
     @FXML
     private Button tornaIndietro;
-    @FXML
-    private Button handleCaricaTorneo;
+
     public static List<Partecipante> listaGiocatoriPartita2 = new ArrayList<>();
 
     private static String codiceTorneo;
-    private int lineCount;
 
     private String codiceTorneoGenerato = "";
-
-    // Metodo per ottenere la lista condivisa
-    public static List<Partecipante> getlistaGiocatoriPartita2() {
-        return listaGiocatoriPartita2;
-    }
-
-    @FXML
-    public void tornaIndietro(ActionEvent event) {
-        try {
-            // Carica la vista precedente da un file FXML
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("PrimaPagina.fxml"));
-            Parent root = loader.load();
-
-            // Configura la scena
-            Scene scene = new Scene(root);
-            Stage stage = new Stage();
-            stage.setScene(scene);
-
-            // Chiudi la finestra corrente (AccessoGiocatori)
-            Stage currentStage = (Stage) tornaIndietro.getScene().getWindow();
-            currentStage.close();
-
-            // Mostra la nuova finestra della vista precedente
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
 
 
     public String trovaCodice(String codiceDaCercare) {
@@ -94,9 +63,9 @@ public class CaricaTorneoController {
         else if (!codiceTorneo.equals(codiceTorneoGenerato)) {
             mostraAlertErrore("Codice errato", "Inserisci un codice valido.");
         }
-        else if (codiceTorneo.charAt(0) == 'P') mostraAlertErrore("Codice Errato", "Devi inserire il codice di un torneo,  non di una partita");
-        else if (leggiPrimaRiga(codiceTorneo + ".txt").equals("TORNEO SALVATO")) {
-           // lineCount = 0;
+        else if (codiceTorneo.charAt(0) == 'P') mostraAlertErrore("Codice Errato", "Devi inserire il codice di un torneo, per caricare una partita andare nella sezione 'CARICA PARTITA'");
+        else if (leggiPrimaRiga(codiceTorneo + ".txt").equals("TORNEO SALVATO") || leggiPrimaRiga(codiceTorneo + ".txt").equals("TORNEO FINITO") ) {
+
             System.out.println("CODICE GIUSTO, INDICE=1");
             ModTorneoController.indiceTorneo = 1;
 

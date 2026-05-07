@@ -36,3 +36,11 @@ build/
 
 ### Mac OS ###
 .DS_Store
+### Output directories ###
+out/
+.idea/
+
+### Runtime data files ###
+*.txt
+*.csv
+dependency-reduced-pom.xml

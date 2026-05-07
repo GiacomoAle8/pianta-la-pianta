@@ -19,10 +19,10 @@ public class Mazzo {
         aggiungiCarte(14, "ACQUA");
         aggiungiCarte(10, "LUCE");
         aggiungiCarte(5, "CESOIE");
-        aggiungiCarte(7, "FERTILIZZANTE");
-        aggiungiCarte(5, "SEME");
+        aggiungiCarte(6, "FERTILIZZANTE");
+        aggiungiCarte(6, "SEME");
         aggiungiCarte(5, "CASSA");
-        aggiungiCarte(5, "PALA");
+        aggiungiCarte(6, "PALA");
         mescolaMazzo();
     }
 
@@ -35,8 +35,8 @@ public class Mazzo {
 
     private void aggiungiImprevisti() {
         aggiungiCarteImprevisto(7, "JOLLY");
-        aggiungiCarteImprevisto(30, "MEGABOOST");
-        aggiungiCarteImprevisto(7, "CAMBIACARTE");
+        aggiungiCarteImprevisto(5, "MEGABOOST");
+        aggiungiCarteImprevisto(6, "CAMBIACARTE");
 
     }
 
@@ -97,7 +97,7 @@ public class Mazzo {
             while ((riga = lettura.readLine()) != null && lineNumber < 43) {
                 lineNumber++;
                 if (lineNumber == 43) {
-                    String[] elements = riga.split(",");
+                    String[] elements = riga.split(delims);
                     System.out.print("MAZZO CARICATO: ");
                     for (String element : elements) {
                         System.out.print(element + " -- ");

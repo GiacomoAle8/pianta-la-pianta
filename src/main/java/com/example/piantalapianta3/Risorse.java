@@ -1,6 +1,5 @@
 package com.example.piantalapianta3;
 
-import javafx.scene.image.Image;
 
 public class Risorse {
     public static final String PERCORSO_IMMAGINE_PALA = "pala_carta_finita.png";
