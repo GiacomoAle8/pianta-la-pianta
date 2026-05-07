@@ -44,7 +44,7 @@ When the deck runs out, discarded cards are reshuffled automatically.
 - 💾 Save and load games in progress
 - 🏅 Tournament bracket management
 - 👤 Player profile management (add, edit, delete)
-- 🔐 Admin login for leaderboard, creating game, and player management
+- 🔐 Admin login for leaderboard and player management
 
 ---
 
@@ -62,22 +62,32 @@ When the deck runs out, discarded cards are reshuffled automatically.
 
 ## 🚀 How to Run
 
-### Option 1 — Run the JAR directly (Windows)
+> ⚠️ **This application requires JavaFX 16 to run.** A standard Java installation is not enough — follow the steps below.
 
-Double-click `run_SPACCA.bat`, or run from terminal:
+### Step 1 — Install Java 16 and JavaFX 16
+
+1. Download and install **Java 16** from [adoptium.net](https://adoptium.net)
+2. Download **JavaFX 16 SDK** from [gluonhq.com/products/javafx](https://gluonhq.com/products/javafx) (choose SDK, Windows, version 16)
+3. Extract the JavaFX SDK somewhere on your PC, e.g. `C:\javafx-sdk-16`
+
+### Option 1 — Run the JAR (Windows)
+
+From terminal, replacing the path with where you extracted JavaFX:
 
 ```bash
-java -jar out/artifacts/PiantaLaPianta3_jar/PiantaLaPianta3.jar
+java --module-path "C:\javafx-sdk-16\lib" --add-modules javafx.controls,javafx.fxml -jar PiantaLaPianta3.jar
 ```
 
 ### Option 2 — Build from source with Maven
 
+If you have Maven installed, JavaFX is handled automatically via `pom.xml`:
+
 ```bash
 mvn clean package
-java -jar target/piantalapianta3-1.0-SNAPSHOT.jar
+mvn javafx:run
 ```
 
-> **Requirements:** Java 16 or higher must be installed.
+> **Requirements:** Java 16, JavaFX 16, Maven 3.6+
 
 ---
 
