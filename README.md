@@ -116,7 +116,7 @@ src/
 
 ## 👨‍💻 Authors
 
-Developed in 2024 as a Java course project at the **University of Bologna**.
+Developed in 2024 by **Giacomo Aleotti** as a Java course project at the **University of Bologna**.
 
 ---
 
